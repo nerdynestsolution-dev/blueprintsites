@@ -1,0 +1,94 @@
+{
+  "happyHour": {
+    "title": "Happy Hour @ Your Company Name",
+    "schedule": "Monday – Friday | 3:00 PM – 6:00 PM",
+    "subtitle": "St. Louis's best weekday clock-out ritual from 3PM until 6PM. Ice-cold beers, rail pours, bombs, shots, and $7.99 Happy Hour bites across 54+ HD screens.",
+    "drinkDeals": [
+      {
+        "item": "Bottled Beer — $3.59",
+        "detail": "Yuengling Flight • Coors Light • Yuengling Lager • Miller High Life • Natural Light (16 oz)"
+      },
+      {
+        "item": "Draft Beer Specials",
+        "detail": "Modelo: $5.59 • Busch Light: $4.59"
+      },
+      {
+        "item": "Rail Liquor — $4.59",
+        "detail": "House rail spirits & mixers"
+      },
+      {
+        "item": "Select Specialty Shots — $3.99",
+        "detail": "Ask your bartender for today's featured specialty shot lineup"
+      },
+      {
+        "item": "Redbull House Bomb — $4.99",
+        "detail": "High-energy house bomb special"
+      }
+    ],
+    "foodDeals": [
+      {
+        "item": "Big Easy Sweet Potato Tots",
+        "price": "$7.99",
+        "detail": "Happy Hour Food Special (3PM – 6PM)"
+      },
+      {
+        "item": "Creole Chicken Tenders",
+        "price": "$7.99",
+        "detail": "Happy Hour Food Special (3PM – 6PM)"
+      },
+      {
+        "item": "Cajun Bacon Mac & Cheese Bites",
+        "price": "$7.99",
+        "detail": "Happy Hour Food Special (3PM – 6PM)"
+      }
+    ]
+  },
+  "gameDaySpecials": [
+    {
+      "id": "nfl-game-day",
+      "day": "NFL Sundays & Game Days",
+      "badge": "🏈 NFL Sunday Ticket + RedZone",
+      "title": "NFL Game Day Specials",
+      "timing": "All NFL Games • Sunday Ticket & RedZone Live",
+      "description": "Every single NFL game live across 54+ HD TVs with NFL Sunday Ticket and NFL RedZone, paired with unbeatable gameday beer bucket, ice-cold pitcher, draft, and smash burger specials.",
+      "highlights": [
+        "Gameday Domestic & Seltzer Beer Buckets",
+        "Ice-Cold Draft Pitchers & Table Towers",
+        "Draft Specials Starting at $3.99 (including ice-cold 34°F Busch Light)",
+        "$9.99 1/4 LB Smash Burger & Fries",
+        "Every Out-of-Market Game on NFL Sunday Ticket + Dedicated RedZone Screens"
+      ]
+    }
+  ],
+  "kitchenHoursSummary": {
+    "sundayToThursday": "Until 9:00 PM",
+    "fridayToSaturday": "Until 11:00 PM"
+  },
+  "hours": [
+    { "day": "Monday", "hours": "3:00 PM – Midnight", "kitchen": "3:00 PM – 9:00 PM (Until 9PM)" },
+    { "day": "Tuesday", "hours": "3:00 PM – Midnight", "kitchen": "3:00 PM – 9:00 PM (Until 9PM)" },
+    { "day": "Wednesday", "hours": "11:00 AM – Midnight", "kitchen": "11:00 AM – 9:00 PM (Until 9PM)" },
+    { "day": "Thursday", "hours": "11:00 AM – Midnight", "kitchen": "11:00 AM – 9:00 PM (Until 9PM)" },
+    { "day": "Friday", "hours": "11:00 AM – 1:30 AM", "kitchen": "11:00 AM – 11:00 PM (Until 11PM)" },
+    { "day": "Saturday", "hours": "11:00 AM – 1:30 AM", "kitchen": "11:00 AM – 11:00 PM (Until 11PM)" },
+    { "day": "Sunday", "hours": "11:00 AM – Midnight", "kitchen": "11:00 AM – 9:00 PM (Until 9PM)" }
+  ],
+  "location": {
+    "name": "Your Company Name",
+    "subtitle": "Sports Bar & Watch Party Venue",
+    "street": "123 Main Street",
+    "neighborhood": "St. Louis",
+    "city": "St. Louis",
+    "state": "MO",
+    "zip": "63101",
+    "fullAddress": "123 Main Street, St. Louis, MO 63101",
+    "phone": "(314) 555-0100",
+    "phoneHref": "tel:+13145550100",
+    "email": "info@yourcompanyname.com",
+    "instagramHandle": "@yourcompany",
+    "instagramUrl": "https://instagram.com/yourcompany",
+    "squareOrderUrl": "#order-demo",
+    "googleMapsDirectionsUrl": "https://maps.google.com/?q=St+Louis+MO",
+    "googleMapsEmbedUrl": "https://maps.google.com/?q=St+Louis+MO&output=embed"
+  }
+}

@@ -1,0 +1,452 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import MenuCard from "../components/MenuCard.astro";
+import { BAR_INFO } from "../data/barInfo";
+
+const allMenuItems = await getCollection("menu");
+
+// Categorized items sorted by order
+const koreanFood = allMenuItems
+  .filter((item) => item.data.category === "korean-fusion")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const houseDrinks = allMenuItems
+  .filter((item) => item.data.category === "house-drinks")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const sipSpecials = allMenuItems
+  .filter((item) => item.data.category === "sip-specials")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const shots = allMenuItems
+  .filter((item) => item.data.category === "shots")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const essentials = allMenuItems
+  .filter((item) => item.data.category === "essentials")
+  .sort((a, b) => a.data.order - b.data.order);
+
+const wineCooler = allMenuItems
+  .filter((item) => item.data.category === "wine")
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout
+  title="Menu & Drink List | Your Company Name"
+  description="Explore the fusion kitchen menu, $9 house cocktails, sip specials, shots, cold beer buckets, and essentials at Your Company Name. Cash only."
+>
+  <!-- Page Header -->
+  <section
+    class="py-12 sm:py-16 bg-dive-900 border-b border-dive-800 text-center relative overflow-hidden"
+  >
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="stamp-badge px-3 py-1 rounded bg-amber-500/20 text-neon-amber-400 font-mono text-xs font-bold uppercase tracking-wider mb-3"
+      >
+        💵 Cash Bar Only • Low-Fee ATM Inside
+      </div>
+      <h1
+        class="font-display text-4xl sm:text-6xl md:text-7xl text-white tracking-wider"
+      >
+        FOOD & DRINK MENU
+      </h1>
+      <p
+        class="font-sans text-base sm:text-lg text-dive-300 max-w-2xl mx-auto mt-2"
+      >
+        Authentic Korean wok creations, double-fried wings, $9 house craft
+        drinks, sip specials, and ice-cold bottles.
+      </p>
+
+      <!-- Late Night Notice Pill -->
+      <div
+        class="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dive-950 border border-purple-500/40 text-xs font-mono text-purple-300"
+      >
+        <span>🌙</span>
+        <span
+          >Kitchen fires until <strong>01:00 AM</strong> Fri-Sat, <strong
+            >12:00 AM Midnight</strong
+          > Sun-Thu. Bar open till 1:30 AM!</span
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Happy Hour Spotlight Banner -->
+  <section class="py-8 bg-dive-950 border-b border-dive-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="rounded-xl bg-gradient-to-r from-amber-950/40 via-dive-900 to-amber-950/30 border border-amber-500/40 p-5 sm:p-6 shadow-[0_0_20px_rgba(245,158,11,0.15)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+      >
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span
+              class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500 text-dive-950 uppercase"
+            >
+              Happy Hour
+            </span>
+            <span class="font-mono text-xs text-neon-amber-400 font-semibold">
+              {BAR_INFO.happyHour.schedule}
+            </span>
+          </div>
+          <h2
+            class="font-display text-2xl sm:text-3xl text-white tracking-wide"
+          >
+            THE NEIGHBORHOOD GOLDEN HOUR
+          </h2>
+          <p class="text-xs text-dive-300 mt-1 font-sans">
+            $1 off Draft & Wells • $3 Fireball • $4.00 Jameson and Espolon
+          </p>
+        </div>
+        <div class="shrink-0 text-center">
+          <div
+            class="stamp-badge px-4 py-2 rounded bg-dive-950 border-amber-500 text-neon-amber-400 font-mono text-xs font-bold uppercase"
+          >
+            Best Deal in Town
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section with Filters & Interactive Tabs -->
+  <section class="py-12 bg-dive-950 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Interactive Category Switcher Grid / Tabs -->
+      <div
+        class="sticky top-[104px] sm:top-[108px] z-30 bg-dive-950/95 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3 mb-10 border-b border-dive-800 backdrop-blur-md shadow-md"
+      >
+        <div
+          class="flex items-center justify-start md:justify-center gap-2 sm:gap-2.5 overflow-x-auto md:overflow-visible no-scrollbar flex-nowrap md:flex-wrap py-0.5"
+        >
+          <button
+            type="button"
+            data-target="all"
+            class="menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-amber-500 text-dive-950 font-bold transition-all shadow-sm"
+          >
+            All Items ({allMenuItems.length})
+          </button>
+          <button
+            type="button"
+            data-target="food"
+            class="menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white hover:border-dive-500 transition-all"
+          >
+            Korean Fusion Kitchen ({koreanFood.length})
+          </button>
+          <button
+            type="button"
+            data-target="house-drinks"
+            class="menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white hover:border-dive-500 transition-all"
+          >
+            House Drinks $9 ({houseDrinks.length})
+          </button>
+          <button
+            type="button"
+            data-target="sip-specials"
+            class="menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white hover:border-dive-500 transition-all"
+          >
+            Sip Specials ({sipSpecials.length})
+          </button>
+          <button
+            type="button"
+            data-target="shots"
+            class="menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white hover:border-dive-500 transition-all"
+          >
+            Shots ({shots.length})
+          </button>
+          <button
+            type="button"
+            data-target="essentials"
+            class="menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white hover:border-dive-500 transition-all"
+          >
+            Essentials & Beer ({essentials.length})
+          </button>
+          <button
+            type="button"
+            data-target="wine"
+            class="menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white hover:border-dive-500 transition-all"
+          >
+            Wine & Cooler ({wineCooler.length})
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Section 1: Korean Fusion Kitchen -->
+      <div id="section-food" class="menu-section mb-16 scroll-mt-36">
+        <div class="flex items-center gap-3 mb-6 pb-2 border-b border-dive-800">
+          <span class="text-2xl">🔥</span>
+          <div>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-white tracking-wide"
+            >
+              KOREAN FUSION KITCHEN
+            </h2>
+            <p class="font-mono text-xs text-neon-amber-400">
+              Double-Fried, Wok-Charred, Late Night Staples
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {
+            koreanFood.map((item) => (
+              <MenuCard
+                title={item.data.title}
+                koreanTitle={item.data.koreanTitle}
+                price={item.data.price}
+                description={item.body ?? ""}
+                spicyLevel={item.data.spicyLevel}
+                isPopular={item.data.isPopular}
+                isLateNight={item.data.isLateNight}
+                tags={item.data.tags}
+                dietary={item.data.dietary}
+                category={item.data.category}
+                isDrink={false}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Menu Section 2: House Drinks ALL $9 -->
+      <div id="section-house-drinks" class="menu-section mb-16 scroll-mt-36">
+        <div class="flex items-center gap-3 mb-6 pb-2 border-b border-dive-800">
+          <span class="text-2xl">🍸</span>
+          <div>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-white tracking-wide"
+            >
+              HOUSE DRINKS <span class="text-neon-amber-400">ALL $9</span>
+            </h2>
+            <p class="font-mono text-xs text-neon-amber-400">
+              Signature Cocktails, Sake-Infusions & Sunday Bloody Specials
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            houseDrinks.map((item) => (
+              <MenuCard
+                title={item.data.title}
+                koreanTitle={item.data.koreanTitle}
+                price={item.data.price}
+                description={item.body ?? ""}
+                isPopular={item.data.isPopular}
+                isLateNight={item.data.isLateNight}
+                tags={item.data.tags}
+                dietary={item.data.dietary}
+                category={item.data.category}
+                isDrink={true}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Menu Section 3: Sip Specials -->
+      <div id="section-sip-specials" class="menu-section mb-16 scroll-mt-36">
+        <div class="flex items-center gap-3 mb-6 pb-2 border-b border-dive-800">
+          <span class="text-2xl">🍹</span>
+          <div>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-white tracking-wide"
+            >
+              SIP SPECIALS
+            </h2>
+            <p class="font-mono text-xs text-neon-amber-400">
+              Custom Spritzes, Korean Somaek, Neighborhood Combos & Dirty Soda
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            sipSpecials.map((item) => (
+              <MenuCard
+                title={item.data.title}
+                koreanTitle={item.data.koreanTitle}
+                price={item.data.price}
+                description={item.body ?? ""}
+                isPopular={item.data.isPopular}
+                isLateNight={item.data.isLateNight}
+                tags={item.data.tags}
+                dietary={item.data.dietary}
+                category={item.data.category}
+                isDrink={true}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Menu Section 4: Shots -->
+      <div id="section-shots" class="menu-section mb-16 scroll-mt-36">
+        <div class="flex items-center gap-3 mb-6 pb-2 border-b border-dive-800">
+          <span class="text-2xl">⚡</span>
+          <div>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-white tracking-wide"
+            >
+              SHOTS
+            </h2>
+            <p class="font-mono text-xs text-neon-amber-400">
+              Jello Shots, Tequila Espresso, Spiced Apple Pie & Yoju Deals
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            shots.map((item) => (
+              <MenuCard
+                title={item.data.title}
+                koreanTitle={item.data.koreanTitle}
+                price={item.data.price}
+                description={item.body ?? ""}
+                isPopular={item.data.isPopular}
+                isLateNight={item.data.isLateNight}
+                tags={item.data.tags}
+                dietary={item.data.dietary}
+                category={item.data.category}
+                isDrink={true}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Menu Section 5: Essentials -->
+      <div id="section-essentials" class="menu-section mb-16 scroll-mt-36">
+        <div class="flex items-center gap-3 mb-6 pb-2 border-b border-dive-800">
+          <span class="text-2xl">🍺</span>
+          <div>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-white tracking-wide"
+            >
+              ESSENTIALS & BEER
+            </h2>
+            <p class="font-mono text-xs text-neon-amber-400">
+              Domestic Bottles, $3 Stag/PBR Bottles, Ice-Cold Buckets & Honest
+              Wells
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {
+            essentials.map((item) => (
+              <MenuCard
+                title={item.data.title}
+                price={item.data.price}
+                description={item.body ?? ""}
+                isPopular={item.data.isPopular}
+                isLateNight={item.data.isLateNight}
+                tags={item.data.tags}
+                dietary={item.data.dietary}
+                category={item.data.category}
+                isDrink={true}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Menu Section 6: Wine & Cooler -->
+      <div id="section-wine" class="menu-section mb-16 scroll-mt-36">
+        <div class="flex items-center gap-3 mb-6 pb-2 border-b border-dive-800">
+          <span class="text-2xl">🍷</span>
+          <div>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-white tracking-wide"
+            >
+              WINE & COOLER SPECIALS
+            </h2>
+            <p class="font-mono text-xs text-neon-amber-400">
+              House Wines $8 • Sparkling, White, Red & Rosé • Rotating Craft
+              Cooler
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {
+            wineCooler.map((item) => (
+              <MenuCard
+                title={item.data.title}
+                price={item.data.price}
+                description={item.body ?? ""}
+                isPopular={item.data.isPopular}
+                isLateNight={item.data.isLateNight}
+                tags={item.data.tags}
+                dietary={item.data.dietary}
+                category={item.data.category}
+                isDrink={true}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Flat-file Decoupled Management Callout -->
+      <div
+        class="mt-12 p-6 rounded-xl bg-dive-900 border border-dive-800 text-center max-w-2xl mx-auto"
+      >
+        <div
+          class="font-mono text-xs text-neon-amber-400 uppercase font-semibold mb-1"
+        >
+          📁 Flat-File Content Management
+        </div>
+        <p class="text-xs text-dive-300 font-sans leading-relaxed">
+          All food and drink items above are loaded directly from decoupled
+          Markdown files in <code class="text-neon-amber-400"
+            >src/content/menu/</code
+          >. Prices, specials, and tags can be edited at any time with zero HTML
+          code changes.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>(".menu-tab-btn");
+  const sections: Record<string, HTMLElement | null> = {
+    food: document.getElementById("section-food"),
+    "house-drinks": document.getElementById("section-house-drinks"),
+    "sip-specials": document.getElementById("section-sip-specials"),
+    shots: document.getElementById("section-shots"),
+    essentials: document.getElementById("section-essentials"),
+    wine: document.getElementById("section-wine"),
+  };
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-target") || "all";
+
+      // Update button styling
+      tabBtns.forEach((b) => {
+        b.className =
+          "menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white hover:border-dive-500 transition-all";
+      });
+      btn.className =
+        "menu-tab-btn shrink-0 whitespace-nowrap min-h-[40px] px-3.5 py-2 rounded-lg font-mono text-xs uppercase tracking-wider bg-amber-500 text-dive-950 font-bold transition-all shadow-sm";
+
+      // Scroll active button into view on mobile
+      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+      // Show/hide sections
+      if (target === "all") {
+        Object.values(sections).forEach(
+          (sec) => sec && (sec.style.display = "block"),
+        );
+      } else {
+        Object.entries(sections).forEach(([key, sec]) => {
+          if (sec) {
+            sec.style.display = key === target ? "block" : "none";
+          }
+        });
+      }
+    });
+  });
+</script>

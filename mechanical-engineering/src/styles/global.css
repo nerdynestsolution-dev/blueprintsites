@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@theme {
+  /* Architectural Precision Engineering — Color Tokens */
+  --color-primary: #0f172a;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #131b2e;
+  --color-on-primary-container: #7c839b;
+  --color-primary-fixed: #dae2fd;
+  --color-primary-fixed-dim: #bec6e0;
+  --color-on-primary-fixed: #131b2e;
+  --color-on-primary-fixed-variant: #3f465c;
+
+  --color-secondary: #006398;
+  --color-secondary-bright: #0284c7;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #5bb8fe;
+  --color-on-secondary-container: #00476e;
+  --color-secondary-fixed: #cce5ff;
+  --color-secondary-fixed-dim: #93ccff;
+
+  --color-tertiary: #00201d;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #00201d;
+  --color-on-tertiary-container: #0c9488;
+  --color-tertiary-fixed: #89f5e7;
+  --color-tertiary-fixed-dim: #6bd8cb;
+
+  --color-surface: #f8f9ff;
+  --color-surface-alabaster: #f8fafc;
+  --color-surface-card: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #eff4ff;
+  --color-surface-container: #e5eeff;
+  --color-surface-container-high: #dce9ff;
+  --color-surface-container-highest: #d3e4fe;
+  --color-surface-tint: #565e74;
+
+  --color-on-surface: #0b1c30;
+  --color-on-surface-variant: #45464d;
+  --color-slate-heavy: #1e293b;
+  --color-border-steel: #e2e8f0;
+  --color-outline: #76777d;
+  --color-outline-variant: #c6c6cd;
+  --color-accent-red: #e8362a;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface-alabaster);
+    color: var(--color-on-surface);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.credential-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.code-label {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+/* Custom Range Slider */
+input[type="range"].engineering-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-surface-container-high);
+  border-radius: 9999px;
+  height: 0.5rem;
+}
+
+input[type="range"].engineering-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  background: var(--color-secondary);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+  cursor: pointer;
+}
+
+input[type="range"].engineering-slider::-moz-range-thumb {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.25rem;
+  background: var(--color-secondary);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+  cursor: pointer;
+}
+
+/* Clean Markdown Bio Prose inside Modals/Sections */
+.bio-prose p {
+  margin-bottom: 1rem;
+  line-height: 1.65;
+  color: var(--color-on-surface-variant);
+}
+
+.bio-prose h3,
+.bio-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-on-surface);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.bio-prose ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--color-on-surface-variant);
+}
+
+.bio-prose li {
+  margin-bottom: 0.35rem;
+  line-height: 1.55;
+}

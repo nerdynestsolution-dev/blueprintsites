@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" fill="none">
+  <rect width="420" height="110" rx="6" fill="#121110"/>
+  <rect x="3" y="3" width="414" height="104" rx="4" stroke="#b91c1c" stroke-width="3"/>
+  <line x1="16" y1="70" x2="404" y2="70" stroke="#d97706" stroke-width="1.5" stroke-opacity="0.6"/>
+  <text x="210" y="55" text-anchor="middle" fill="#f5f2eb" font-family="Oswald, Impact, sans-serif" font-weight="700" font-size="34" letter-spacing="3">YOUR COMPANY NAME</text>
+  <text x="210" y="92" text-anchor="middle" fill="#d97706" font-family="Oswald, Impact, sans-serif" font-weight="600" font-size="16" letter-spacing="4">CLASSIC TAVERN &amp; EVENT ROOM</text>
+</svg>

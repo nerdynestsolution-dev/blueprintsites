@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MarketVisual from '../components/MarketVisual.astro';
+import siteConfig from '../data/siteConfig.json';
+import { getCollection, render } from 'astro:content';
+
+const marketsRaw = (await getCollection('markets')).sort((a, b) => a.data.order - b.data.order);
+const markets = await Promise.all(
+  marketsRaw.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { entry, Content };
+  })
+);
+---
+
+<BaseLayout
+  title="Market Sectors"
+  description="Your Company Name — Mechanical Engineering & Consulting Firm serving Commercial & Corporate Interiors, Higher Education & K-12, Labs & Healthcare, Hospitality & Multi-Family, and Industrial & Manufacturing in St. Louis, MO."
+>
+  <!-- Page Header -->
+  <section class="w-full bg-surface-card border-b border-border-steel py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 font-mono text-xs text-on-surface-variant">
+        <span class="credential-chip bg-surface-container-low border border-border-steel text-on-surface px-2.5 py-1 rounded">
+          [PRACTICE DIRECTORY · SECTOR SPECIALIZATION]
+        </span>
+        <span>MIDWEST LICENSURE ({siteConfig.licensure.states.join(', ')}) · 100% PE-LED</span>
+      </div>
+
+      <span class="credential-chip text-secondary block mb-2">Specialized Industry Practice Groups</span>
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-on-surface tracking-tight leading-[1.1] max-w-3xl">
+        Proven Performance Across Demanding Environments.
+      </h1>
+      <p class="text-base sm:text-lg text-on-surface-variant mt-4 max-w-2xl leading-relaxed">
+        Every building typology demands a distinct mechanical strategy. Explore our sector-tailored engineering frameworks designed for regulatory compliance, acoustic comfort, and lifecycle reliability across St. Louis and the Midwest.
+      </p>
+
+      <!-- Quick Sector Navigation -->
+      <div class="mt-8 pt-6 border-t border-border-steel flex flex-wrap gap-2">
+        {markets.map(({ entry }) => (
+          <a
+            href={`#${entry.id}`}
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-alabaster hover:bg-slate-heavy hover:text-on-primary border border-border-steel text-xs font-mono font-semibold text-on-surface transition-colors"
+          >
+            <span class="text-secondary">0{entry.data.order}</span>
+            <span>{entry.data.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Market Sectors -->
+  <section class="w-full py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 space-y-16 lg:space-y-24">
+      {markets.map(({ entry, Content }, index) => {
+        const isReversed = index % 2 === 1;
+        return (
+          <article
+            id={entry.id}
+            class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+          >
+            <!-- Sector Visual Card -->
+            <div class:list={['lg:col-span-5', isReversed && 'lg:order-2']}>
+              <div class="bg-surface-card border border-border-steel rounded-xl overflow-hidden shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
+                <div class="relative aspect-[16/10] bg-primary-container overflow-hidden">
+                  <MarketVisual
+                    image={entry.data.image}
+                    title={entry.data.title}
+                    sectorCode={entry.data.sectorCode}
+                    icon={entry.data.icon}
+                  />
+                  <div class="absolute top-3 left-3 flex flex-wrap gap-2">
+                    <span class="bg-slate-heavy/90 text-on-primary credential-chip px-2.5 py-1 rounded">
+                      {entry.data.sectorCode ?? `SECTOR // 0${entry.data.order}`}
+                    </span>
+                    {entry.data.complianceBadge && (
+                      <span class="bg-surface-card/95 text-on-surface credential-chip px-2.5 py-1 rounded">
+                        {entry.data.complianceBadge}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {entry.data.imageCaption && (
+                  <div class="p-4 bg-surface-alabaster border-t border-border-steel">
+                    <div class="font-display text-sm font-bold text-on-surface">{entry.data.title}</div>
+                    <div class="font-mono text-xs text-on-surface-variant mt-1">{entry.data.imageCaption}</div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <!-- Sector Details & Typical Project Scopes -->
+            <div class:list={['lg:col-span-7 space-y-5', isReversed && 'lg:order-1']}>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-lg">
+                  {entry.data.icon ?? 'domain'}
+                </span>
+                <span class="credential-chip text-secondary">
+                  {entry.data.sectorCode ?? `SECTOR // 0${entry.data.order}`} · {entry.data.sectorTag ?? 'MARKET SECTOR'}
+                </span>
+              </div>
+
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+                {entry.data.title}
+              </h2>
+
+              <div class="bio-prose text-base">
+                <Content />
+              </div>
+
+              <!-- Typical Project Scopes -->
+              <div class="bg-surface-card border border-border-steel rounded-xl p-5 sm:p-6 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-border-steel">
+                  <span class="credential-chip text-on-surface">TYPICAL PROJECT SCOPES</span>
+                  <span class="font-mono text-[11px] text-secondary font-semibold">ST. LOUIS &amp; MIDWEST</span>
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {entry.data.typicalProjects.map((scope) => (
+                    <li class="flex items-start gap-2 text-sm text-on-surface leading-snug bg-surface-alabaster p-3 rounded border border-border-steel/70">
+                      <span class="material-symbols-outlined text-on-tertiary-container text-base shrink-0 mt-0.5">
+                        check_circle
+                      </span>
+                      <span>{scope}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {entry.data.standards && entry.data.standards.length > 0 && (
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="credential-chip text-on-surface-variant mr-1">Standards:</span>
+                  {entry.data.standards.map((std) => (
+                    <span class="font-mono text-xs bg-surface-card border border-border-steel text-on-surface px-2.5 py-1 rounded">
+                      {std}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div class="pt-2">
+                <a
+                  href={`/contact?market=${encodeURIComponent(entry.data.title)}`}
+                  class="inline-flex items-center justify-center gap-2 bg-slate-heavy hover:bg-secondary text-on-primary text-xs font-bold uppercase tracking-wider px-5 py-3 rounded transition-colors group"
+                >
+                  <span>Discuss a {entry.data.title.split('&')[0].trim()} Project</span>
+                  <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Technical Benchmark Matrix Table -->
+  <section class="w-full bg-surface-card border-t border-border-steel py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="credential-chip text-secondary block mb-1.5">Cross-Typology Design Criteria</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+            Market Sector Technical Benchmark Matrix
+          </h2>
+          <p class="text-sm text-on-surface-variant mt-1.5">
+            Side-by-side comparison of mechanical ventilation rates, redundancy strategies, acoustic thresholds, and target energy intensity.
+          </p>
+        </div>
+        <span class="font-mono text-xs text-secondary font-semibold shrink-0">
+          ASHRAE CLIMATE ZONE 4A · ST. LOUIS, MO
+        </span>
+      </div>
+
+      <div class="bg-surface-alabaster border border-border-steel rounded-xl overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="bg-primary-container text-on-primary">
+              <th class="py-3.5 px-5 credential-chip">Market Sector</th>
+              <th class="py-3.5 px-5 credential-chip">Typical Air Changes</th>
+              <th class="py-3.5 px-5 credential-chip">System Redundancy</th>
+              <th class="py-3.5 px-5 credential-chip">Acoustic Criteria</th>
+              <th class="py-3.5 px-5 credential-chip">Target EUI Range</th>
+              <th class="py-3.5 px-5 credential-chip">Primary Standard</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-steel text-sm bg-surface-card">
+            {markets
+              .filter((m) => m.entry.data.benchmark)
+              .map(({ entry }) => (
+                <tr class="hover:bg-surface-alabaster transition-colors">
+                  <td class="py-4 px-5 font-semibold text-on-surface">{entry.data.title}</td>
+                  <td class="py-4 px-5 font-mono text-xs text-on-surface-variant">{entry.data.benchmark?.ach}</td>
+                  <td class="py-4 px-5">
+                    <span class="font-mono text-xs bg-surface-container-low text-secondary font-semibold px-2.5 py-1 rounded">
+                      {entry.data.benchmark?.redundancy}
+                    </span>
+                  </td>
+                  <td class="py-4 px-5 font-mono text-xs text-on-surface-variant">{entry.data.benchmark?.acoustics}</td>
+                  <td class="py-4 px-5 font-mono text-xs font-semibold text-on-surface tabular-nums">
+                    {entry.data.benchmark?.euiRange}
+                  </td>
+                  <td class="py-4 px-5 font-mono text-xs text-on-surface-variant">{entry.data.benchmark?.primaryStandard}</td>
+                </tr>
+              ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="font-mono text-[11px] text-on-surface-variant mt-3">
+        * Benchmarks reflect ASHRAE Climate Zone 4A (St. Louis, MO) baseline design criteria. All construction documents are sealed by licensed Missouri/Illinois Professional Engineers.
+      </p>
+    </div>
+  </section>
+
+  <!-- Partner RFP CTA Banner -->
+  <section class="w-full bg-primary-container text-on-primary py-14">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-8">
+        <span class="credential-chip text-secondary-container block mb-2">
+          CONSULTING SERVICES · OFFICE OF RFP RESPONSE &amp; PARTNERSHIPS
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Partner With {siteConfig.firmName} on Your Upcoming Architectural RFP / RFQ
+        </h2>
+        <p class="text-sm sm:text-base text-primary-fixed-dim mt-2.5 max-w-2xl leading-relaxed">
+          Whether preparing a design-build competition, campus master plan, or tenant build-out, our principals personally lead every proposal response and schematic feasibility review.
+        </p>
+        <div class="mt-6">
+          <a
+            href="/contact"
+            class="inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondary-bright text-on-primary text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded transition-colors"
+          >
+            <span>Initiate Project RFP Discussion</span>
+            <span class="material-symbols-outlined text-base">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-slate-heavy border border-white/10 rounded-xl p-5 font-mono text-xs space-y-2.5">
+        <div class="credential-chip text-tertiary-fixed">DIRECT ENGINEERING DESK</div>
+        <div class="font-sans text-base font-bold text-on-primary">St. Louis RFP Response Desk</div>
+        <div class="text-primary-fixed-dim">✓ Guaranteed 24–48 hr RFP review turnaround</div>
+        <div class="text-primary-fixed-dim">✓ Clear fee schedules &amp; deliverable matrices</div>
+        <div class="pt-2 border-t border-white/10 text-secondary-container">{siteConfig.contact.rfpEmail}</div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

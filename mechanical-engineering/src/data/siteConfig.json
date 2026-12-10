@@ -1,0 +1,49 @@
+{
+  "firmName": "Your Company Name",
+  "legalName": "Your Company Name",
+  "shortSubtitle": "Mechanical Engineering & Consulting Firm",
+  "tagline": "Precision Mechanical Engineering for the Built Environment.",
+  "description": "Your Company Name — Mechanical Engineering & Consulting Firm located at 123 Main Street, St. Louis, MO 63101, delivering principal-led HVAC, hydronic, building systems design, energy audits, and LOD 400 Revit BIM coordination.",
+  "siteUrl": "https://yourcompanyname.com",
+  "address": {
+    "street": "123 Main Street",
+    "city": "St. Louis",
+    "state": "MO",
+    "stateFull": "Missouri",
+    "postalCode": "63101",
+    "country": "US",
+    "neighborhood": "123 Main Street, St. Louis, MO 63101",
+    "coordinates": {
+      "lat": 38.6270,
+      "lng": -90.1994
+    }
+  },
+  "contact": {
+    "phone": "(314) 555-0100",
+    "phoneHref": "+13145550100",
+    "email": "info@yourcompanyname.com",
+    "rfpEmail": "info@yourcompanyname.com",
+    "officeHours": "Monday – Friday: 7:30 AM – 5:30 PM CST"
+  },
+  "social": {
+    "instagram": "https://instagram.com/yourcompany"
+  },
+  "formspreeId": "YOUR_FORMSPREE_ID",
+  "licensure": {
+    "states": ["MO", "IL", "KS", "IA", "IN"],
+    "primarySeal": "MO P.E. #000001 & IL #000-000001",
+    "areaServed": "St. Louis, MO"
+  },
+  "hero": {
+    "locationBadge": "Mechanical Engineering & Consulting Firm · St. Louis, MO",
+    "availabilityBadge": "Accepting Select 2026/2027 RFPs",
+    "headline": "Precision Mechanical Engineering for the Built Environment.",
+    "subheadline": "Delivering innovative, energy-optimized HVAC, hydronic, plumbing, and 3D BIM building system solutions engineered directly by licensed principals for peak lifecycle performance across St. Louis and the Midwest."
+  },
+  "stats": [
+    { "value": "15+", "label": "Years Regional Experience", "accent": "default" },
+    { "value": "100%", "label": "Principal-Led PE Review", "accent": "secondary" },
+    { "value": "$450M+", "label": "Built Value Engineered", "accent": "default" },
+    { "value": "PE / LEED", "label": "ASHRAE & LEED Accredited", "accent": "tertiary", "verified": true }
+  ]
+}

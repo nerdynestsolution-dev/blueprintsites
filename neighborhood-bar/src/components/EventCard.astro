@@ -1,0 +1,70 @@
+---
+interface Props {
+  title: string;
+  dayOfWeek?: string;
+  date?: string;
+  time: string;
+  category?: 'weekly' | 'special' | string;
+  specials?: string;
+  isFeatured?: boolean;
+  badge?: string;
+  description?: string;
+}
+
+const {
+  title,
+  dayOfWeek,
+  date,
+  time,
+  category = 'special',
+  specials = '',
+  isFeatured = false,
+  badge = '',
+  description = "",
+} = Astro.props;
+
+const displayBadge = badge || dayOfWeek || date || 'Event';
+---
+
+<div class={`rounded-xl bg-dive-900 border p-5 sm:p-6 transition-all duration-200 flex flex-col justify-between overflow-hidden ${
+  isFeatured ? 'border-amber-500/50 shadow-[0_0_20px_rgba(245,158,11,0.15)]' : 'border-dive-800 hover:border-dive-700'
+}`}>
+  <div>
+    <!-- Top badge & time indicator -->
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <span class="px-2.5 py-1 rounded text-xs font-mono font-bold tracking-wider uppercase border bg-amber-500/10 text-neon-amber-400 border-amber-500/30">
+        {displayBadge}
+      </span>
+
+      <span class="text-xs font-mono text-dive-400">
+        {time}
+      </span>
+    </div>
+
+    <!-- Title -->
+    <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wide mb-1 break-words">
+      {title}
+    </h3>
+
+    {date && (
+      <div class="font-mono text-xs text-neon-blue font-semibold mb-3">
+        📅 {date}
+      </div>
+    )}
+
+    <!-- Description -->
+    <p class="text-sm text-dive-300 font-sans leading-relaxed mt-2 mb-4">
+      {description}
+    </p>
+  </div>
+
+  <!-- Specials callout box (only shown if specials exist) -->
+  {specials && specials.trim() !== "" && (
+    <div class="mt-2 pt-3 border-t border-dive-800 bg-dive-950/60 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 p-4 rounded-b-xl">
+      <div class="flex items-start gap-2 text-xs">
+        <span class="text-neon-amber-400 font-bold shrink-0 font-mono">🍻 SPECIALS:</span>
+        <span class="text-dive-200 font-sans font-medium">{specials}</span>
+      </div>
+    </div>
+  )}
+</div>

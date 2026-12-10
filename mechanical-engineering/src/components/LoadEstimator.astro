@@ -1,0 +1,466 @@
+---
+// Interactive St. Louis Climate Zone 4A Preliminary Mechanical Load & Energy Savings Estimator
+import siteConfig from '../data/siteConfig.json';
+---
+
+<section class="w-full bg-surface-card border-y border-border-steel py-16 lg:py-20" id="load-estimator">
+  <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto">
+    <div class="max-w-3xl mb-10">
+      <div class="inline-flex items-center gap-2 bg-primary-container text-on-primary px-3 py-1 rounded mb-3">
+        <span class="material-symbols-outlined text-sm text-secondary-container">calculate</span>
+        <span class="credential-chip text-[11px] tracking-widest">
+          [INTERACTIVE PRE-DESIGN BENCHMARK TOOL // ASHRAE 90.1 &amp; IECC ENGINE]
+        </span>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-on-surface tracking-tight">
+        Preliminary Mechanical Load &amp; Energy Savings Estimator
+      </h2>
+      <p class="text-base text-on-surface-variant mt-2 leading-relaxed">
+        Calculate ballpark thermal tonnage, peak CFM airflow requirements, projected annual operational savings, and carbon abatement for St. Louis / Midwest Climate Zone 4A developments.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Controls (7 cols) -->
+      <div class="lg:col-span-7 bg-surface-alabaster border border-border-steel rounded-xl p-6 sm:p-7 space-y-6">
+        <!-- 1. Facility Typology -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="credential-chip text-on-surface font-bold">1. Select Facility Typology</span>
+            <span class="code-label text-[11px] text-secondary font-semibold">CLIMATE ZONE 4A (ST. LOUIS)</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="typology-selector">
+            <button
+              type="button"
+              data-typology="commercial"
+              class="typology-btn active text-left p-3.5 rounded-lg border-2 border-secondary bg-surface-container-low transition-all"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="material-symbols-outlined text-secondary text-xl">apartment</span>
+                <span class="font-mono text-[10px] text-secondary font-bold">~320 SF/TON</span>
+              </div>
+              <div class="text-sm font-bold text-on-surface">Commercial / Office</div>
+              <div class="text-xs text-on-surface-variant mt-0.5">Class-A interiors &amp; mixed-use</div>
+            </button>
+
+            <button
+              type="button"
+              data-typology="healthcare"
+              class="typology-btn text-left p-3.5 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 transition-all"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="material-symbols-outlined text-secondary text-xl">biotech</span>
+                <span class="font-mono text-[10px] text-on-surface-variant font-bold">~160 SF/TON</span>
+              </div>
+              <div class="text-sm font-bold text-on-surface">Labs &amp; Healthcare</div>
+              <div class="text-xs text-on-surface-variant mt-0.5">High ACH, ASHRAE 170 &amp; cleanrooms</div>
+            </button>
+
+            <button
+              type="button"
+              data-typology="education"
+              class="typology-btn text-left p-3.5 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 transition-all"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="material-symbols-outlined text-secondary text-xl">school</span>
+                <span class="font-mono text-[10px] text-on-surface-variant font-bold">~240 SF/TON</span>
+              </div>
+              <div class="text-sm font-bold text-on-surface">Higher Ed &amp; K-12</div>
+              <div class="text-xs text-on-surface-variant mt-0.5">Campus classrooms &amp; STEM labs</div>
+            </button>
+
+            <button
+              type="button"
+              data-typology="hospitality"
+              class="typology-btn text-left p-3.5 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 transition-all"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="material-symbols-outlined text-secondary text-xl">hotel</span>
+                <span class="font-mono text-[10px] text-on-surface-variant font-bold">~350 SF/TON</span>
+              </div>
+              <div class="text-sm font-bold text-on-surface">Hospitality / Multi-Fam</div>
+              <div class="text-xs text-on-surface-variant mt-0.5">Low-noise VRF &amp; corridor ERV</div>
+            </button>
+
+            <button
+              type="button"
+              data-typology="industrial"
+              class="typology-btn text-left p-3.5 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 transition-all sm:col-span-2"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="material-symbols-outlined text-secondary text-xl">factory</span>
+                <span class="font-mono text-[10px] text-on-surface-variant font-bold">~460 SF/TON</span>
+              </div>
+              <div class="text-sm font-bold text-on-surface">Industrial &amp; Manufacturing</div>
+              <div class="text-xs text-on-surface-variant mt-0.5">High-bay process cooling, makeup air &amp; thermal destratification</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Floor Area -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="area-slider" class="credential-chip text-on-surface font-bold">
+              2. Gross Conditioned Floor Area
+            </label>
+            <div class="flex items-center gap-1.5 bg-surface-card border border-border-steel px-3 py-1.5 rounded">
+              <input
+                id="area-number"
+                type="number"
+                min="10000"
+                max="500000"
+                step="5000"
+                value="75000"
+                aria-label="Gross conditioned floor area in square feet"
+                class="w-24 bg-transparent border-0 p-0 text-right font-mono text-sm font-bold text-on-surface tabular-nums focus:outline-none"
+              />
+              <span class="credential-chip text-on-surface-variant">SQ FT</span>
+            </div>
+          </div>
+          <input
+            id="area-slider"
+            type="range"
+            min="10000"
+            max="500000"
+            step="5000"
+            value="75000"
+            class="w-full engineering-slider cursor-pointer"
+          />
+          <div class="flex justify-between font-mono text-[11px] text-on-surface-variant">
+            <span>10,000 SF (Tenant Fit-Out)</span>
+            <span class="font-semibold text-on-surface">Default: 75,000 SF</span>
+            <span>500,000 SF (Campus Scale)</span>
+          </div>
+        </div>
+
+        <!-- 3. Proposed System Architecture -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="credential-chip text-on-surface font-bold">3. Proposed HVAC System Architecture</span>
+            <span class="font-mono text-[11px] text-on-surface-variant">VS. CONVENTIONAL VAV BASELINE</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="system-selector">
+            <button
+              type="button"
+              data-system="vrf"
+              class="system-btn active text-left p-3.5 rounded-lg border-2 border-secondary bg-surface-container-low transition-all"
+            >
+              <div class="text-sm font-bold text-on-surface mb-0.5">VRF w/ DOAS</div>
+              <div class="text-xs text-on-surface-variant leading-snug">Heat recovery VRF + enthalpy dedicated outdoor air</div>
+              <div class="mt-2 credential-chip text-[10px] text-on-tertiary-container bg-on-tertiary-container/10 px-2 py-1 rounded inline-block">
+                +32% EFFICIENCY
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-system="geothermal"
+              class="system-btn text-left p-3.5 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 transition-all"
+            >
+              <div class="text-sm font-bold text-on-surface mb-0.5">Geothermal Loop</div>
+              <div class="text-xs text-on-surface-variant leading-snug">Vertical borefield with centralized water-to-water heat pumps</div>
+              <div class="mt-2 credential-chip text-[10px] text-on-tertiary-container bg-on-tertiary-container/10 px-2 py-1 rounded inline-block">
+                +46% EFFICIENCY
+              </div>
+            </button>
+
+            <button
+              type="button"
+              data-system="magbearing"
+              class="system-btn text-left p-3.5 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 transition-all"
+            >
+              <div class="text-sm font-bold text-on-surface mb-0.5">Mag-Bearing Chiller</div>
+              <div class="text-xs text-on-surface-variant leading-snug">Oil-free centrifugal plant with condensing boilers</div>
+              <div class="mt-2 credential-chip text-[10px] text-on-tertiary-container bg-on-tertiary-container/10 px-2 py-1 rounded inline-block">
+                +28% EFFICIENCY
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Sustainability Tier -->
+        <div class="space-y-2.5">
+          <span class="credential-chip text-on-surface font-bold block">4. Target Sustainability &amp; Energy Tier</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="tier-selector">
+            <button
+              type="button"
+              data-tier="code"
+              class="tier-btn p-3 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 text-center transition-all"
+            >
+              <div class="text-sm font-semibold text-on-surface">Standard Code</div>
+              <div class="font-mono text-[11px] text-on-surface-variant">ASHRAE 90.1 / IECC</div>
+            </button>
+
+            <button
+              type="button"
+              data-tier="leed"
+              class="tier-btn active p-3 rounded-lg border-2 border-secondary bg-surface-container-low text-center transition-all"
+            >
+              <div class="text-sm font-bold text-on-surface">LEED Gold Decarb</div>
+              <div class="font-mono text-[11px] text-secondary font-semibold">30%+ Beyond ASHRAE</div>
+            </button>
+
+            <button
+              type="button"
+              data-tier="netzero"
+              class="tier-btn p-3 rounded-lg border border-border-steel bg-surface-card hover:border-slate-heavy/40 text-center transition-all"
+            >
+              <div class="text-sm font-semibold text-on-surface">Net-Zero Ready</div>
+              <div class="font-mono text-[11px] text-on-surface-variant">Full Electrification</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-border-steel flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-on-surface-variant">
+          <span class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-sm text-secondary">info</span>
+            Modeled with St. Louis 1% summer 95°F DB / 76°F WB design parameters
+          </span>
+          <span class="font-semibold text-on-surface">ENGINEERING PROTOCOL REV 4.2</span>
+        </div>
+      </div>
+
+      <!-- Right Live Calculated Dashboard (5 cols) -->
+      <div class="lg:col-span-5 bg-slate-heavy text-on-primary rounded-xl shadow-xl p-6 sm:p-7 space-y-6 border border-white/10 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-60 h-60 bg-secondary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <span class="credential-chip text-secondary-fixed block">PRE-DESIGN TELEMETRY</span>
+            <h3 class="font-display text-xl font-bold text-on-primary mt-1">Preliminary Load Matrix</h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-tertiary-container text-tertiary-fixed font-mono text-[11px] font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed animate-pulse"></span>
+            LIVE MODEL
+          </span>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-2 gap-3.5">
+          <div class="bg-primary-container/85 p-4 rounded-lg border border-white/5 space-y-1">
+            <div class="credential-chip text-[10px] text-primary-fixed-dim">Estimated Peak Cooling</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="metric-tonnage" class="font-display text-2xl sm:text-3xl font-extrabold text-on-primary tabular-nums">234</span>
+              <span class="font-mono text-xs text-secondary-container font-bold">TONS</span>
+            </div>
+            <div id="metric-tonnage-breakdown" class="font-mono text-[11px] text-primary-fixed-dim">
+              176 Sensible · 58 Latent
+            </div>
+          </div>
+
+          <div class="bg-primary-container/85 p-4 rounded-lg border border-white/5 space-y-1">
+            <div class="credential-chip text-[10px] text-primary-fixed-dim">Total Design Airflow</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="metric-cfm" class="font-display text-2xl sm:text-3xl font-extrabold text-on-primary tabular-nums">67,500</span>
+              <span class="font-mono text-xs text-secondary-container font-bold">CFM</span>
+            </div>
+            <div id="metric-cfm-rate" class="font-mono text-[11px] text-primary-fixed-dim">
+              0.90 CFM / SQ FT
+            </div>
+          </div>
+
+          <div class="bg-primary-container/85 p-4 rounded-lg border border-white/5 space-y-1">
+            <div class="credential-chip text-[10px] text-secondary-fixed">Annual OpEx Savings</div>
+            <div class="flex items-baseline gap-1">
+              <span id="metric-savings" class="font-display text-2xl sm:text-3xl font-extrabold text-tertiary-fixed tabular-nums">$43,747</span>
+              <span class="font-mono text-xs text-tertiary-fixed">/ YR</span>
+            </div>
+            <div id="metric-savings-pct" class="font-mono text-[11px] text-on-tertiary-container font-semibold">
+              -34% vs ASHRAE Base
+            </div>
+          </div>
+
+          <div class="bg-primary-container/85 p-4 rounded-lg border border-white/5 space-y-1">
+            <div class="credential-chip text-[10px] text-primary-fixed-dim">Carbon Abatement</div>
+            <div class="flex items-baseline gap-1.5">
+              <span id="metric-carbon" class="font-display text-2xl sm:text-3xl font-extrabold text-on-primary tabular-nums">122</span>
+              <span class="font-mono text-xs text-secondary-container font-bold">MT CO₂e</span>
+            </div>
+            <div id="metric-roi" class="font-mono text-[11px] text-primary-fixed-dim">
+              Est. Payback: 3.2 Yrs
+            </div>
+          </div>
+        </div>
+
+        <!-- EUI Comparison Gauge -->
+        <div class="relative z-10 bg-primary-container/90 p-4 rounded-lg border border-white/5 space-y-3">
+          <div class="flex items-center justify-between font-mono text-[11px] uppercase">
+            <span class="text-primary-fixed-dim">Energy Intensity (kBTU/SF/yr)</span>
+            <span id="metric-eui-delta" class="text-tertiary-fixed font-bold">34% LOWER EUI</span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono text-[11px]">
+              <span class="text-primary-fixed-dim">Baseline Code (ASHRAE 90.1):</span>
+              <span id="baseline-eui" class="text-on-primary font-bold tabular-nums">62.0 kBTU/SF</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-slate-500 rounded-full w-full"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between font-mono text-[11px]">
+              <span class="text-tertiary-fixed font-semibold">{siteConfig.firmName} Engineered Scheme:</span>
+              <span id="proposed-eui" class="text-tertiary-fixed font-bold tabular-nums">40.9 kBTU/SF</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div
+                id="eui-bar"
+                class="h-full bg-gradient-to-r from-secondary-container to-on-tertiary-container rounded-full transition-all duration-300"
+                style="width: 66%"
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEPS Compliance Callout -->
+        <div class="relative z-10 p-3.5 rounded-lg bg-secondary-container/10 border border-secondary-container/30 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-secondary-container text-lg shrink-0 mt-0.5">verified</span>
+          <p class="text-xs text-primary-fixed-dim leading-relaxed">
+            <strong class="text-on-primary">St. Louis BEPS Aligned:</strong> Preliminary parameters align with St. Louis Building Energy Performance Standard targets, protecting asset value against compliance penalties.
+          </p>
+        </div>
+
+        <div class="relative z-10 pt-1 flex flex-col sm:flex-row gap-3">
+          <a
+            id="btn-send-estimate"
+            href="/contact"
+            class="flex-1 inline-flex items-center justify-center gap-2 bg-secondary hover:bg-secondary-bright text-on-primary text-xs font-semibold uppercase tracking-wider px-4 py-3.5 rounded transition-colors"
+          >
+            <span>Request P.E. Design Review</span>
+            <span class="material-symbols-outlined text-base">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const typologies: Record<string, { label: string; market: string; sfPerTon: number; cfmPerSf: number; baseEui: number; sensibleRatio: number }> = {
+      commercial: { label: 'Commercial / Office', market: 'Commercial & Corporate Interiors', sfPerTon: 320, cfmPerSf: 0.90, baseEui: 62.0, sensibleRatio: 0.75 },
+      healthcare: { label: 'Labs & Healthcare', market: 'Labs, Healthcare & STEM Facilities', sfPerTon: 160, cfmPerSf: 1.85, baseEui: 138.0, sensibleRatio: 0.70 },
+      education: { label: 'Higher Ed & K-12', market: 'Higher Education & K-12', sfPerTon: 240, cfmPerSf: 1.25, baseEui: 78.0, sensibleRatio: 0.72 },
+      hospitality: { label: 'Hospitality / Multi-Family', market: 'Hospitality & Multi-Family Housing', sfPerTon: 350, cfmPerSf: 0.80, baseEui: 56.0, sensibleRatio: 0.73 },
+      industrial: { label: 'Industrial & Manufacturing', market: 'Industrial & Manufacturing', sfPerTon: 460, cfmPerSf: 0.65, baseEui: 82.0, sensibleRatio: 0.80 },
+    };
+
+    const systems: Record<string, { label: string; efficiencyBonus: number; roiYears: number }> = {
+      vrf: { label: 'VRF w/ DOAS', efficiencyBonus: 0.32, roiYears: 3.4 },
+      geothermal: { label: 'Geothermal Loop', efficiencyBonus: 0.46, roiYears: 4.8 },
+      magbearing: { label: 'Mag-Bearing Chiller', efficiencyBonus: 0.28, roiYears: 3.8 },
+    };
+
+    const tiers: Record<string, { label: string; savingsMult: number; carbonFactor: number }> = {
+      code: { label: 'Standard Code', savingsMult: 0.75, carbonFactor: 0.70 },
+      leed: { label: 'LEED Gold Decarb', savingsMult: 1.05, carbonFactor: 1.00 },
+      netzero: { label: 'Net-Zero Ready', savingsMult: 1.30, carbonFactor: 1.35 },
+    };
+
+    let currentTypology = 'commercial';
+    let currentSystem = 'vrf';
+    let currentTier = 'leed';
+    let currentArea = 75000;
+
+    const areaSlider = document.getElementById('area-slider') as HTMLInputElement | null;
+    const areaNumber = document.getElementById('area-number') as HTMLInputElement | null;
+    const typologyButtons = document.querySelectorAll<HTMLButtonElement>('.typology-btn');
+    const systemButtons = document.querySelectorAll<HTMLButtonElement>('.system-btn');
+    const tierButtons = document.querySelectorAll<HTMLButtonElement>('.tier-btn');
+    const sendLink = document.getElementById('btn-send-estimate') as HTMLAnchorElement | null;
+
+    function calculateAndRender() {
+      const typo = typologies[currentTypology];
+      const sys = systems[currentSystem];
+      const tier = tiers[currentTier];
+
+      const tons = Math.round(currentArea / typo.sfPerTon);
+      const sensibleTons = Math.round(tons * typo.sensibleRatio);
+      const latentTons = Math.max(1, tons - sensibleTons);
+      const cfm = Math.round(currentArea * typo.cfmPerSf);
+
+      const baseEnergyCost = currentArea * (typo.baseEui / 10) * 0.28;
+      const cappedDelta = Math.min(0.60, sys.efficiencyBonus * tier.savingsMult);
+      const annualSavings = Math.round(baseEnergyCost * cappedDelta);
+      const savingsPercent = Math.round(cappedDelta * 100);
+      const metricCarbon = Math.round(currentArea * typo.baseEui * 0.000078 * cappedDelta * tier.carbonFactor);
+      const payback = (sys.roiYears / tier.savingsMult).toFixed(1);
+
+      const baseEui = typo.baseEui.toFixed(1);
+      const proposedEui = (typo.baseEui * (1 - cappedDelta)).toFixed(1);
+      const barPct = Math.round((1 - cappedDelta) * 100);
+
+      const setText = (id: string, val: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('metric-tonnage', tons.toLocaleString());
+      setText('metric-tonnage-breakdown', `${sensibleTons} Sensible · ${latentTons} Latent`);
+      setText('metric-cfm', cfm.toLocaleString());
+      setText('metric-cfm-rate', `${typo.cfmPerSf.toFixed(2)} CFM / SQ FT`);
+      setText('metric-savings', '$' + annualSavings.toLocaleString());
+      setText('metric-savings-pct', `-${savingsPercent}% vs ASHRAE Base`);
+      setText('metric-carbon', metricCarbon.toLocaleString());
+      setText('metric-roi', `Est. Payback: ${payback} Yrs`);
+      setText('baseline-eui', `${baseEui} kBTU/SF`);
+      setText('proposed-eui', `${proposedEui} kBTU/SF`);
+      setText('metric-eui-delta', `${savingsPercent}% LOWER EUI`);
+
+      const euiBar = document.getElementById('eui-bar');
+      if (euiBar) euiBar.style.width = `${barPct}%`;
+
+      if (sendLink) {
+        const params = new URLSearchParams({
+          market: typo.market,
+          estimate: `${currentArea.toLocaleString()} SF ${typo.label} | ${sys.label} (${tier.label}) — Est. ${tons.toLocaleString()} Tons / ${cfm.toLocaleString()} CFM`,
+        });
+        sendLink.href = `/contact?${params.toString()}`;
+      }
+    }
+
+    function bindGroup(buttons: NodeListOf<HTMLButtonElement>, onSelect: (btn: HTMLButtonElement) => void) {
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => {
+            b.classList.remove('border-2', 'border-secondary', 'bg-surface-container-low', 'active');
+            b.classList.add('border', 'border-border-steel', 'bg-surface-card');
+          });
+          btn.classList.remove('border', 'border-border-steel', 'bg-surface-card');
+          btn.classList.add('border-2', 'border-secondary', 'bg-surface-container-low', 'active');
+          onSelect(btn);
+          calculateAndRender();
+        });
+      });
+    }
+
+    if (areaSlider && areaNumber) {
+      areaSlider.addEventListener('input', () => {
+        currentArea = parseInt(areaSlider.value, 10) || 75000;
+        areaNumber.value = String(currentArea);
+        calculateAndRender();
+      });
+      areaNumber.addEventListener('input', () => {
+        let val = parseInt(areaNumber.value, 10);
+        if (Number.isNaN(val)) val = 10000;
+        val = Math.min(500000, Math.max(10000, val));
+        currentArea = val;
+        areaSlider.value = String(currentArea);
+        calculateAndRender();
+      });
+    }
+
+    bindGroup(typologyButtons, (btn) => {
+      if (btn.dataset.typology) currentTypology = btn.dataset.typology;
+    });
+    bindGroup(systemButtons, (btn) => {
+      if (btn.dataset.system) currentSystem = btn.dataset.system;
+    });
+    bindGroup(tierButtons, (btn) => {
+      if (btn.dataset.tier) currentTier = btn.dataset.tier;
+    });
+
+    calculateAndRender();
+  })();
+</script>

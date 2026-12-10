@@ -1,0 +1,532 @@
+---
+import { Image } from 'astro:assets';
+import fs from 'node:fs';
+import path from 'node:path';
+import { GALLERY_METADATA } from '../data/galleryMetadata';
+
+// Dynamically load all images from src/assets/images/gallery and its subfolders
+const imageModules = import.meta.glob<{ default: ImageMetadata }>('../assets/images/gallery/**/*.{jpeg,jpg,png,gif,webp,avif}', { eager: true });
+
+interface GalleryItem {
+  id: string;
+  src: ImageMetadata;
+  title: string;
+  category: string;
+  categoryLabel: string;
+  badge: string;
+  caption: string;
+  isEvent: boolean;
+  eventSlug?: string;
+}
+
+function formatEventLabel(slug: string): { label: string; icon: string } {
+  const lower = slug.toLowerCase();
+  let icon = '🗓️';
+  if (lower.includes('halloween')) icon = '🎃';
+  else if (lower.includes('trivia')) icon = '🧠';
+  else if (lower.includes('pool') || lower.includes('billiard')) icon = '🎱';
+  else if (lower.includes('karaoke')) icon = '🎤';
+  else if (lower.includes('new-year')) icon = '🍾';
+  else if (lower.includes('st-patrick') || lower.includes('patrick')) icon = '🍀';
+  else if (lower.includes('crawl') || lower.includes('block-party')) icon = '🍻';
+  else if (lower.includes('bbq') || lower.includes('cookout')) icon = '🍖';
+
+  const label = slug
+    .split(/[-_]+/)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+
+  return { label, icon };
+}
+
+const galleryItems: GalleryItem[] = Object.entries(imageModules).map(([filePath, mod]) => {
+  // Normalize path relative to gallery folder
+  const relPath = filePath.replace(/^.*\/assets\/images\/gallery\//, '');
+  const parts = relPath.split('/');
+  const filename = parts.pop()?.replace(/\.[^/.]+$/, '') || '';
+  
+  let title = filename
+    .split(/[-_]+/)
+    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+  
+  let category = 'bar';
+  let categoryLabel = 'The Bar & Atmosphere';
+  let badge = 'The Bar & Atmosphere';
+  let caption = 'Inside Your Company Name';
+  let isEvent = false;
+  let eventSlug: string | undefined = undefined;
+
+  const lowerFilename = filename.toLowerCase();
+
+  // 1. Folder-based category detection
+  if (parts.length > 0) {
+    if (parts[0] === 'events') {
+      isEvent = true;
+      eventSlug = parts[1] || 'events';
+      category = eventSlug;
+      const { label, icon } = formatEventLabel(eventSlug);
+      categoryLabel = label;
+      badge = `${icon} ${label}`;
+    } else if (parts[0] === 'kitchen' || parts[0] === 'food') {
+      category = 'kitchen';
+      categoryLabel = 'Korean Fusion Kitchen';
+      badge = 'Korean Fusion Kitchen';
+    } else if (parts[0] === 'patio' || parts[0] === 'patio-games') {
+      category = 'patio-games';
+      categoryLabel = 'Patio & Game Room';
+      badge = 'Patio & Game Room';
+    } else if (parts[0] === 'bar') {
+      category = 'bar';
+      categoryLabel = 'The Bar & Atmosphere';
+      badge = 'The Bar & Atmosphere';
+    } else {
+      // Any other custom subfolder (e.g. gallery/halloween-2026)
+      isEvent = true;
+      eventSlug = parts[0];
+      category = eventSlug;
+      const { label, icon } = formatEventLabel(eventSlug);
+      categoryLabel = label;
+      badge = `${icon} ${label}`;
+    }
+  } else {
+    // 2. Root files: Smart keyword fallback
+    if (
+      lowerFilename.includes('wing') ||
+      lowerFilename.includes('food') ||
+      lowerFilename.includes('korean') ||
+      lowerFilename.includes('burger') ||
+      lowerFilename.includes('quesadilla') ||
+      lowerFilename.includes('fries') ||
+      lowerFilename.includes('nugg') ||
+      lowerFilename.includes('sandwich') ||
+      lowerFilename.includes('potsticker') ||
+      lowerFilename.includes('bulgogi') ||
+      lowerFilename.includes('kitchen') ||
+      lowerFilename.includes('dish')
+    ) {
+      category = 'kitchen';
+      categoryLabel = 'Korean Fusion Kitchen';
+      badge = 'Korean Fusion Kitchen';
+    } else if (
+      lowerFilename.includes('patio') ||
+      lowerFilename.includes('pool') ||
+      lowerFilename.includes('game') ||
+      lowerFilename.includes('billiards') ||
+      lowerFilename.includes('outdoor') ||
+      lowerFilename.includes('backyard')
+    ) {
+      category = 'patio-games';
+      categoryLabel = 'Patio & Game Room';
+      badge = 'Patio & Game Room';
+    } else if (lowerFilename.includes('halloween')) {
+      isEvent = true;
+      eventSlug = 'halloween-2026';
+      category = 'halloween-2026';
+      categoryLabel = 'Halloween 2026';
+      badge = '🎃 Halloween 2026';
+    }
+  }
+
+  // Set descriptive caption
+  if (isEvent) {
+    if (lowerFilename.includes('decor')) {
+      caption = 'Spooky decorations, glowing jack-o\'-lanterns, and festive dive bar vibes inside Your Company Name.';
+    } else if (lowerFilename.includes('bonfire') || lowerFilename.includes('patio')) {
+      caption = 'Halloween bonfire pit, s\'mores, and costume party on our open-air back patio.';
+    } else if (lowerFilename.includes('costume')) {
+      caption = 'Costume contest participants and neighborhood friends celebrating Halloween at Your Company Name.';
+    } else {
+      caption = `${title} during ${categoryLabel} at Your Company Name.`;
+    }
+  } else if (category === 'kitchen') {
+    caption = lowerFilename.includes('wing') 
+      ? 'Double-fried Korean wings with sticky sweet-spicy gochujang glaze & pickled daikon' 
+      : `${title} freshly prepared in the Your Company Name fusion kitchen.`;
+  } else if (category === 'patio-games') {
+    caption = lowerFilename.includes('patio') || lowerFilename.includes('outdoor') || lowerFilename.includes('backyard')
+      ? 'Back patio beer garden under warm bistro string lights'
+      : 'Classic 8-ball billiards pool table under vintage stained glass lighting';
+  } else if (lowerFilename.includes('exterior') || lowerFilename.includes('sign') || lowerFilename.includes('front')) {
+    caption = 'Neighborhood exterior signage glowing after dark in St. Louis';
+  } else if (lowerFilename.includes('interior') || lowerFilename.includes('bar') || lowerFilename.includes('draft')) {
+    caption = 'Classic wooden bar counter, vintage neon signs, and friendly neighborhood atmosphere';
+  } else {
+    caption = `${title} at Your Company Name`;
+  }
+
+  // Check for manual overrides from src/data/galleryMetadata.ts
+  const customMeta = GALLERY_METADATA[filename];
+  if (customMeta?.title) {
+    title = customMeta.title;
+  }
+  if (customMeta?.caption) {
+    caption = customMeta.caption;
+  }
+  if (customMeta?.badge) {
+    badge = customMeta.badge;
+  }
+
+  return {
+    id: filename,
+    src: mod.default,
+    title,
+    category,
+    categoryLabel,
+    badge,
+    caption,
+    isEvent,
+    eventSlug,
+  };
+});
+
+// Dynamic event category map
+const eventCategoriesMap = new Map<string, { label: string; icon: string; count: number }>();
+
+galleryItems.forEach(item => {
+  if (item.isEvent && item.eventSlug) {
+    const existing = eventCategoriesMap.get(item.eventSlug);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      const { label, icon } = formatEventLabel(item.eventSlug);
+      eventCategoriesMap.set(item.eventSlug, { label, icon, count: 1 });
+    }
+  }
+});
+
+// Also scan events directory on disk for any newly created event folders
+try {
+  const eventsDir = path.resolve('src/assets/images/gallery/events');
+  if (fs.existsSync(eventsDir)) {
+    const dirs = fs.readdirSync(eventsDir, { withFileTypes: true })
+      .filter(d => d.isDirectory())
+      .map(d => d.name);
+
+    dirs.forEach(slug => {
+      if (!eventCategoriesMap.has(slug)) {
+        const { label, icon } = formatEventLabel(slug);
+        eventCategoriesMap.set(slug, { label, icon, count: 0 });
+      }
+    });
+  }
+} catch {
+  // Graceful fallback
+}
+
+const eventCategories = Array.from(eventCategoriesMap.entries()).map(([id, data]) => ({
+  id,
+  ...data,
+}));
+---
+
+<div class="gallery-wrapper">
+  <!-- Category Filter Buttons -->
+  <div class="flex items-center justify-start sm:justify-center gap-2 mb-8 px-2 overflow-x-auto sm:overflow-visible no-scrollbar flex-nowrap sm:flex-wrap">
+    <button
+      type="button"
+      data-filter="all"
+      class="filter-btn shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-amber-500 text-dive-950 font-bold shadow-sm transition-all"
+    >
+      All Photos
+    </button>
+    <button
+      type="button"
+      data-filter="bar"
+      class="filter-btn shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white transition-all"
+    >
+      The Bar & Atmosphere
+    </button>
+    <button
+      type="button"
+      data-filter="kitchen"
+      class="filter-btn shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white transition-all"
+    >
+      Korean Fusion Kitchen
+    </button>
+    <button
+      type="button"
+      data-filter="patio-games"
+      class="filter-btn shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white transition-all"
+    >
+      Patio & Game Room
+    </button>
+
+    {eventCategories.map((cat) => (
+      <button
+        type="button"
+        data-filter={cat.id}
+        class="filter-btn shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white transition-all"
+      >
+        {cat.icon} {cat.label}
+      </button>
+    ))}
+  </div>
+
+  <!-- Empty State (Shown when selected category has no images yet) -->
+  <div id="gallery-empty-state" class="hidden text-center py-16 px-4 rounded-2xl bg-dive-900/40 border border-dashed border-dive-800 my-8 max-w-xl mx-auto">
+    <div class="text-4xl mb-3">📸</div>
+    <h3 class="font-display text-2xl text-white tracking-wide mb-2">PHOTOS COMING SOON</h3>
+    <p class="text-xs text-dive-300 font-sans leading-relaxed">
+      Photos for this event or party haven't been added yet. Stay tuned or check back right after the event!
+    </p>
+  </div>
+
+  <!-- Photo Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="photo-grid">
+    {galleryItems.map((item, index) => (
+      <div
+        class="gallery-item group relative rounded-xl overflow-hidden bg-dive-900 border border-dive-800 hover:border-amber-500/60 transition-all duration-300 shadow-md cursor-pointer aspect-4/3"
+        data-category={item.category}
+        data-is-event={item.isEvent ? 'true' : 'false'}
+        data-index={index}
+        data-src={item.src.src}
+        data-title={item.title}
+        data-caption={item.caption}
+        data-label={item.badge}
+      >
+        <Image
+          src={item.src}
+          alt={item.title}
+          width={800}
+          height={600}
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          loading="lazy"
+        />
+
+        <!-- Hover overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+          <span class="font-mono text-[11px] text-neon-amber-400 uppercase tracking-widest mb-1">
+            {item.badge}
+          </span>
+          <h3 class="font-display text-2xl text-white tracking-wide">
+            {item.title}
+          </h3>
+          <p class="text-xs text-dive-300 line-clamp-2 mt-1">
+            {item.caption}
+          </p>
+          <span class="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-white/90">
+            <svg class="w-4 h-4 text-neon-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+            Click to expand
+          </span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {/* Easy Drop-In Note for Staff / Maintainer (Preserved in code, invisible to end users):
+  <div class="mt-12 p-4 rounded-xl bg-dive-900/60 border border-dashed border-dive-800 text-center max-w-xl mx-auto">
+    <p class="text-xs text-dive-400 font-mono leading-relaxed">
+      💡 <strong class="text-dive-300">Photo Maintenance:</strong> Drop bar & food photos into <code class="text-neon-amber-400">src/assets/images/gallery/</code>, or create an event folder in <code class="text-neon-amber-400">src/assets/images/gallery/events/&lt;event-name&gt;/</code> (like <code class="text-neon-amber-400">halloween-2026</code>) to automatically generate a dedicated category filter tab!
+    </p>
+  </div>
+  */}
+</div>
+
+<!-- Lightbox Modal -->
+<div
+  id="lightbox-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-md p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Photo Lightbox"
+>
+  <!-- Close Button -->
+  <button
+    id="lightbox-close"
+    type="button"
+    class="absolute top-5 right-5 z-20 p-3 rounded-full bg-dive-900/80 text-white hover:text-neon-amber-400 hover:bg-dive-800 transition-colors"
+    aria-label="Close photo"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  </button>
+
+  <!-- Prev Button -->
+  <button
+    id="lightbox-prev"
+    type="button"
+    class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-dive-900/80 text-white hover:text-neon-amber-400 hover:bg-dive-800 transition-colors"
+    aria-label="Previous photo"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </button>
+
+  <!-- Next Button -->
+  <button
+    id="lightbox-next"
+    type="button"
+    class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-dive-900/80 text-white hover:text-neon-amber-400 hover:bg-dive-800 transition-colors"
+    aria-label="Next photo"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+
+  <!-- Main Image Container -->
+  <div class="relative max-w-5xl max-h-[85vh] w-full flex flex-col items-center justify-center">
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="max-w-full max-h-[72vh] object-contain rounded-lg shadow-2xl border border-dive-800"
+    />
+    <!-- Caption text -->
+    <div class="mt-4 text-center max-w-2xl px-4">
+      <span id="lightbox-label" class="font-mono text-xs text-neon-amber-400 uppercase tracking-widest block mb-1"></span>
+      <h4 id="lightbox-title" class="font-display text-2xl text-white tracking-wide"></h4>
+      <p id="lightbox-caption" class="text-xs text-dive-300 mt-1"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Filter logic
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const items = document.querySelectorAll<HTMLElement>('.gallery-item');
+  const emptyState = document.getElementById('gallery-empty-state');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter') || 'all';
+
+      // Update button active states
+      filterBtns.forEach(b => {
+        b.className = 'filter-btn shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-dive-900 border border-dive-700 text-dive-300 hover:text-white transition-all';
+      });
+      btn.className = 'filter-btn shrink-0 whitespace-nowrap min-h-[44px] px-4 py-2 rounded-full font-mono text-xs uppercase tracking-wider bg-amber-500 text-dive-950 font-bold shadow-sm transition-all';
+
+      // Scroll active button into view on mobile
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+      // Filter gallery cards
+      let visibleCount = 0;
+      items.forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        const isEvent = item.getAttribute('data-is-event') === 'true';
+        if (filter === 'all' || itemCat === filter || (filter === 'events' && isEvent)) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // Toggle empty state
+      if (emptyState) {
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+    });
+  });
+
+  // Lightbox logic
+  const modal = document.getElementById('lightbox-modal');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxLabel = document.getElementById('lightbox-label');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+
+  let currentIndex = 0;
+  const visibleItems = () => Array.from(items).filter(item => item.style.display !== 'none');
+
+  function openLightbox(index: number) {
+    const list = visibleItems();
+    if (!list[index]) return;
+    currentIndex = index;
+    const item = list[index];
+
+    const src = item.getAttribute('data-src') || '';
+    const title = item.getAttribute('data-title') || '';
+    const caption = item.getAttribute('data-caption') || '';
+    const label = item.getAttribute('data-label') || '';
+
+    if (lightboxImg) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+    }
+    if (lightboxTitle) lightboxTitle.textContent = title;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+    if (lightboxLabel) lightboxLabel.textContent = label;
+
+    modal?.classList.remove('hidden');
+    modal?.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function showNext() {
+    const list = visibleItems();
+    if (list.length === 0) return;
+    currentIndex = (currentIndex + 1) % list.length;
+    openLightbox(currentIndex);
+  }
+
+  function showPrev() {
+    const list = visibleItems();
+    if (list.length === 0) return;
+    currentIndex = (currentIndex - 1 + list.length) % list.length;
+    openLightbox(currentIndex);
+  }
+
+  items.forEach((item, idx) => {
+    item.addEventListener('click', () => {
+      const list = visibleItems();
+      const actualIndex = list.indexOf(item);
+      openLightbox(actualIndex !== -1 ? actualIndex : idx);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  prevBtn?.addEventListener('click', showPrev);
+  nextBtn?.addEventListener('click', showNext);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeLightbox();
+  });
+
+  // Touch Swipe Gesture for Mobile & iPad
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  modal?.addEventListener('touchstart', (e: TouchEvent) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  modal?.addEventListener('touchend', (e: TouchEvent) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0) {
+        showNext(); // Swipe left -> Next
+      } else {
+        showPrev(); // Swipe right -> Previous
+      }
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (modal?.classList.contains('flex')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') showNext();
+      if (e.key === 'ArrowLeft') showPrev();
+    }
+  });
+</script>

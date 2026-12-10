@@ -1,0 +1,182 @@
+---
+import "../styles/global.css";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import MobileQuickBar from "../components/MobileQuickBar.astro";
+import ContactModal from "../components/ContactModal.astro";
+import { BAR_INFO } from "../data/barInfo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalUrl?: string;
+}
+
+const {
+  title = "Your Company Name | Neighborhood Bar & Fusion Kitchen",
+  description = "Neighborhood Bar & Fusion Kitchen at 123 Main Street, St. Louis, MO 63101. Fusion kitchen, back patio, pool table, and ice-cold drafts. Cash only with indoor ATM.",
+  image = "/images/hero/hero-bar.jpg",
+  canonicalUrl = Astro.url.href,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const siteUrl = "https://yourcompanyname.com";
+const fullImageUrl = image.startsWith("http") ? image : `${siteUrl}${image}`;
+
+// Schema.org JSON-LD Structured Data
+const schemaData = {
+  "@context": "https://schema.org",
+  "@type": ["BarOrPub", "Restaurant"],
+  "@id": `${siteUrl}/#establishment`,
+  name: BAR_INFO.name,
+  alternateName: [
+    "Your Company Name",
+    "Neighborhood Bar & Fusion Kitchen",
+  ],
+  description: BAR_INFO.shortDesc,
+  url: siteUrl,
+  telephone: "+13145550100",
+  priceRange: "$",
+  paymentAccepted: "Cash",
+  currenciesAccepted: "USD",
+  servesCuisine: ["Bar Food", "Korean Fusion"],
+  image: fullImageUrl,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: BAR_INFO.address.street,
+    addressLocality: BAR_INFO.address.city,
+    addressRegion: BAR_INFO.address.state,
+    postalCode: BAR_INFO.address.zip,
+    addressCountry: "US",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: BAR_INFO.geo.latitude,
+    longitude: BAR_INFO.geo.longitude,
+  },
+  hasMap: BAR_INFO.maps.directionsUrl,
+  hasMenu: `${siteUrl}/menu`,
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+      opens: "16:00",
+      closes: "01:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Friday"],
+      opens: "15:00",
+      closes: "01:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Saturday"],
+      opens: "14:00",
+      closes: "01:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Sunday"],
+      opens: "14:00",
+      closes: "00:00",
+    },
+  ],
+  sameAs: [BAR_INFO.contact.instagram, BAR_INFO.contact.facebook],
+  amenityFeature: [
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Pool Table",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Back Patio",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Indoor ATM",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Korean Fusion Kitchen",
+      value: true,
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      name: "Late Night Food",
+      value: true,
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="neighborhood bar, dive bar, fusion kitchen, late night food St. Louis, pool table bar, Your Company Name, Neighborhood Bar & Fusion Kitchen, St. Louis bars"
+    />
+    <meta name="author" content="Your Company Name" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullImageUrl} />
+    <meta property="og:site_name" content="Your Company Name" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalUrl} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={fullImageUrl} />
+
+    <!-- Preconnect Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local Business Structured Data JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="bg-dive-950 text-dive-100 flex flex-col min-h-screen">
+    <!-- Header Navigation -->
+    <Navigation currentPath={currentPath} />
+
+    <!-- Main Page Content -->
+    <main class="flex-grow pb-24 md:pb-0">
+      <slot />
+    </main>
+
+    <!-- Global Footer -->
+    <Footer />
+
+    <!-- Mobile Sticky Quick Action Bar -->
+    <MobileQuickBar />
+
+    <!-- Global Contact & Patio Modal -->
+    <ContactModal />
+  </body>
+</html>

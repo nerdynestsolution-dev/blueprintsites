@@ -1,0 +1,446 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TeamPortrait from '../components/TeamPortrait.astro';
+import siteConfig from '../data/siteConfig.json';
+import { getCollection, render } from 'astro:content';
+
+const peopleRaw = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const people = await Promise.all(
+  peopleRaw.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { entry, Content };
+  })
+);
+
+const departments = ['All', 'Leadership', 'Mechanical', 'BIM & Design'] as const;
+const countByDept = (dept: string) =>
+  dept === 'All' ? people.length : people.filter((p) => p.entry.data.department === dept).length;
+---
+
+<BaseLayout
+  title="Our People"
+  description="Meet the licensed Professional Engineers, mechanical systems specialists, and Autodesk Revit BIM leaders at Your Company Name in St. Louis, MO."
+>
+  <!-- Header & Filter Strip -->
+  <section class="w-full bg-surface-card border-b border-border-steel py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <span class="credential-chip bg-surface-container-high text-on-surface px-2.5 py-1 rounded">
+              [DISCIPLINARY PRACTICE MATRIX]
+            </span>
+            <span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+            <span class="code-label text-xs text-on-surface-variant">
+              {siteConfig.firmName} PERSONNEL DOSSIER
+            </span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-on-surface tracking-tight uppercase leading-[1.1]">
+            Our Engineering Leadership &amp; Technical Talent
+          </h1>
+          <p class="mt-3 text-base sm:text-lg text-on-surface-variant max-w-2xl leading-relaxed">
+            A dedicated team of licensed Professional Engineers, mechanical designers, and BIM specialists grounded in St. Louis craftsmanship and direct principal accountability.
+          </p>
+        </div>
+
+        <!-- Quick Licensure Metrics -->
+        <div class="flex items-center gap-6 bg-surface-container-low border border-border-steel p-5 rounded-xl shrink-0">
+          <div class="flex flex-col">
+            <span class="credential-chip text-on-surface-variant">Licensure Coverage</span>
+            <span class="font-display text-2xl font-extrabold text-on-surface mt-1 tabular-nums">
+              {siteConfig.licensure.states.length} States
+            </span>
+            <span class="font-mono text-xs text-secondary font-semibold mt-0.5">
+              {siteConfig.licensure.states.join(' · ')}
+            </span>
+          </div>
+          <div class="w-px h-12 bg-border-steel"></div>
+          <div class="flex flex-col">
+            <span class="credential-chip text-on-surface-variant">Leadership Model</span>
+            <span class="font-display text-2xl font-extrabold text-on-surface mt-1">100% PE</span>
+            <span class="font-mono text-xs text-on-tertiary-container font-semibold mt-0.5">
+              Principal-Led QA
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Category Filter Pills -->
+      <div class="mt-10 pt-6 border-t border-border-steel flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="team-filter-group" role="tablist" aria-label="Filter team by department">
+          {departments.map((dept, index) => {
+            const isAll = index === 0;
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isAll ? 'true' : 'false'}
+                data-filter={dept}
+                class:list={[
+                  'filter-pill px-4 py-2.5 rounded text-xs font-semibold uppercase tracking-wider transition-all duration-150 cursor-pointer border',
+                  isAll
+                    ? 'bg-slate-heavy text-on-primary border-slate-heavy shadow-sm'
+                    : 'bg-surface-alabaster text-on-surface border-border-steel hover:border-secondary hover:text-secondary',
+                ]}
+              >
+                {dept} <span class="font-mono opacity-80 ml-1">({countByDept(dept)})</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div class="flex items-center gap-2 text-on-surface-variant font-mono text-xs uppercase">
+          <span class="material-symbols-outlined text-base text-secondary">tune</span>
+          <span id="visible-team-count">Showing {people.length} of {people.length} Team Members</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Grid -->
+  <section class="w-full py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="team-cards-grid">
+        {people.map(({ entry, Content }) => (
+          <article
+            class="team-card flex flex-col bg-surface-card rounded-xl border border-border-steel shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] overflow-hidden transition-all duration-200 hover:shadow-[0_4px_12px_rgba(15,23,42,0.08)] hover:border-secondary/50"
+            data-department={entry.data.department}
+          >
+            <!-- Headshot / Portrait Fallback -->
+            <div class="relative w-full aspect-[4/3] bg-primary-container overflow-hidden">
+              <TeamPortrait
+                headshot={entry.data.headshot}
+                name={entry.data.name}
+                credentials={entry.data.credentials}
+                department={entry.data.department}
+              />
+              <div class="absolute top-3 left-3 flex flex-col items-start gap-1.5">
+                <span class="bg-surface-card/95 backdrop-blur-sm px-2.5 py-1 rounded credential-chip text-on-surface shadow-sm">
+                  [{entry.data.badge ?? entry.data.department.toUpperCase()}]
+                </span>
+                {entry.data.yearsExperience && (
+                  <span class="bg-on-tertiary-container text-on-primary px-2 py-0.5 rounded credential-chip shadow-sm">
+                    {entry.data.yearsExperience}
+                  </span>
+                )}
+              </div>
+              <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-heavy/90 via-slate-heavy/40 to-transparent p-3.5 flex items-end justify-between">
+                <span class="font-mono text-xs text-on-primary">
+                  {entry.data.dossierId ?? `${entry.data.department.toUpperCase()} · ST. LOUIS`}
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 flex flex-col flex-1 justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="credential-chip text-secondary">{entry.data.credentials}</span>
+                  <span class="material-symbols-outlined text-on-tertiary-container text-lg" title="Verified Credentials">
+                    verified
+                  </span>
+                </div>
+                <h2 class="font-display text-xl font-bold text-on-surface uppercase tracking-tight">
+                  {entry.data.name}
+                </h2>
+                <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider mt-1 mb-4">
+                  {entry.data.role}
+                </p>
+                {entry.data.shortBio && (
+                  <p class="text-sm text-on-surface-variant leading-relaxed mb-5">
+                    {entry.data.shortBio}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <div class="bg-surface-alabaster border border-border-steel rounded-lg p-3.5 mb-4 space-y-2">
+                  <div>
+                    <div class="credential-chip text-[10px] text-on-surface-variant mb-0.5">Education</div>
+                    <div class="text-xs text-on-surface font-medium leading-snug">{entry.data.education}</div>
+                  </div>
+                  <div class="pt-2 border-t border-border-steel">
+                    <div class="credential-chip text-[10px] text-on-surface-variant mb-0.5">Registration &amp; Seals</div>
+                    <div class="font-mono text-xs text-on-surface font-medium">{entry.data.registration}</div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  data-open-modal={`bio-modal-${entry.id}`}
+                  class="open-bio-btn w-full bg-slate-heavy hover:bg-secondary text-on-primary text-xs font-semibold py-3 px-4 rounded uppercase tracking-wider transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>View Complete Bio</span>
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Accessible Bio Modal Template (Pre-rendered Markdown Body) -->
+            <div
+              id={`bio-modal-${entry.id}`}
+              class="bio-modal hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-primary/70 backdrop-blur-sm"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={`bio-title-${entry.id}`}
+            >
+              <div class="bio-modal-panel bg-surface-card border border-slate-heavy rounded-xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+                <!-- Modal Header -->
+                <div class="bg-primary-container text-on-primary px-6 py-5 flex items-start justify-between gap-4">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                      <span class="credential-chip bg-slate-heavy text-secondary-container px-2 py-0.5 rounded border border-secondary-container/30">
+                        {entry.data.department}
+                      </span>
+                      <span class="credential-chip text-tertiary-fixed">{entry.data.credentials}</span>
+                    </div>
+                    <h3 id={`bio-title-${entry.id}`} class="font-display text-2xl font-extrabold text-on-primary">
+                      {entry.data.name}
+                    </h3>
+                    <p class="text-xs font-mono text-primary-fixed-dim uppercase tracking-wider mt-1">
+                      {entry.data.role}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-close-modal
+                    aria-label="Close biography modal"
+                    class="w-9 h-9 rounded bg-slate-heavy hover:bg-secondary text-on-primary flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                  >
+                    <span class="material-symbols-outlined text-xl">close</span>
+                  </button>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="p-6 overflow-y-auto space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-surface-alabaster border border-border-steel rounded-lg p-4">
+                    <div>
+                      <div class="credential-chip text-[10px] text-on-surface-variant mb-1">Education</div>
+                      <div class="text-xs font-medium text-on-surface">{entry.data.education}</div>
+                    </div>
+                    <div>
+                      <div class="credential-chip text-[10px] text-on-surface-variant mb-1">Registration</div>
+                      <div class="font-mono text-xs font-medium text-on-surface">{entry.data.registration}</div>
+                    </div>
+                  </div>
+
+                  {entry.data.specializations && entry.data.specializations.length > 0 && (
+                    <div>
+                      <div class="credential-chip text-on-surface-variant mb-2">Core Technical Specializations</div>
+                      <div class="flex flex-wrap gap-2">
+                        {entry.data.specializations.map((spec) => (
+                          <span class="font-mono text-xs bg-surface-container-low border border-secondary/20 text-on-surface px-2.5 py-1 rounded">
+                            {spec}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div class="bio-prose text-sm pt-2 border-t border-border-steel">
+                    <Content />
+                  </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="px-6 py-4 bg-surface-alabaster border-t border-border-steel flex items-center justify-between gap-3">
+                  <a
+                    href="/contact"
+                    class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-secondary hover:underline uppercase"
+                  >
+                    <span>Discuss a Project with Our Team</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                  </a>
+                  <button
+                    type="button"
+                    data-close-modal
+                    class="px-4 py-2 rounded bg-slate-heavy hover:bg-secondary text-on-primary text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-team-state" class="hidden text-center py-12 bg-surface-card border border-border-steel rounded-xl">
+        <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">group</span>
+        <p class="font-display text-lg font-bold text-on-surface">No team members in this department yet.</p>
+        <p class="text-sm text-on-surface-variant mt-1">Select "All" to view our full St. Louis engineering roster.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Qualifications Registry -->
+  <section class="w-full bg-surface-card border-t border-border-steel py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <span class="credential-chip text-secondary block mb-2">[FIRM DISCIPLINE INTEGRATION]</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight uppercase">
+            Engineered for Seamless Multi-Trade Coordination
+          </h2>
+          <p class="text-sm sm:text-base text-on-surface-variant mt-3 leading-relaxed">
+            Every mechanical system undergoes cross-functional internal review where thermal loads, electrical power demands, architectural ceilings, and piping clearances are synchronized inside unified 3D Revit models.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-surface-alabaster border border-border-steel rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-secondary text-xl">verified_user</span>
+              <h3 class="font-display text-sm font-bold uppercase text-on-surface">Licensure Compliance</h3>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              Active P.E. seals maintained across MO, IL, KS, IA, and IN with NCEES Model Law Engineer records for rapid reciprocal licensure nationwide.
+            </p>
+          </div>
+
+          <div class="bg-surface-alabaster border border-border-steel rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-secondary text-xl">view_in_ar</span>
+              <h3 class="font-display text-sm font-bold uppercase text-on-surface">BIM Level 2 / LOD 400</h3>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              Full-suite Autodesk Construction Cloud coordination with automated Navisworks clash detection and contractor-ready spatial clearances.
+            </p>
+          </div>
+
+          <div class="bg-surface-alabaster border border-border-steel rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-on-tertiary-container text-xl">eco</span>
+              <h3 class="font-display text-sm font-bold uppercase text-on-surface">Energy &amp; Decarbonization</h3>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              ASHRAE 90.1, IECC, St. Louis BEPS, and LEED BD+C accredited modelers utilizing Trane TRACE 3D Plus and EnergyPlus for ROI clarity.
+            </p>
+          </div>
+
+          <div class="bg-surface-alabaster border border-border-steel rounded-xl p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="material-symbols-outlined text-secondary text-xl">school</span>
+              <h3 class="font-display text-sm font-bold uppercase text-on-surface">Mentorship Standard</h3>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">
+              100% of our Engineers-in-Training (E.I.T.) work side-by-side with licensed Principals with direct sponsorship toward P.E. licensure.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- St. Louis Careers CTA Band -->
+  <section class="w-full bg-primary-container text-on-primary py-14">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="max-w-2xl">
+        <span class="credential-chip bg-tertiary-container text-tertiary-fixed px-2.5 py-1 rounded inline-block mb-3">
+          CAREERS · ST. LOUIS, MO
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight">
+          Looking to Build Your Engineering Career in St. Louis?
+        </h2>
+        <p class="text-sm sm:text-base text-primary-fixed-dim mt-2.5 leading-relaxed">
+          Join a growing, principal-led consulting firm built around technical excellence, Revit mastery, PE exam sponsorship, and meaningful local projects.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a
+          href="/contact?topic=careers"
+          class="inline-flex items-center justify-center bg-secondary hover:bg-secondary-bright text-on-primary text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded transition-colors"
+        >
+          Connect With Our Principals
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (() => {
+    // 1. Instant Department Filter Pills
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-pill');
+    const teamCards = document.querySelectorAll<HTMLElement>('.team-card');
+    const countLabel = document.getElementById('visible-team-count');
+    const emptyState = document.getElementById('empty-team-state');
+    const totalCount = teamCards.length;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter || 'All';
+
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          if (active) {
+            b.classList.add('bg-slate-heavy', 'text-on-primary', 'border-slate-heavy', 'shadow-sm');
+            b.classList.remove('bg-surface-alabaster', 'text-on-surface', 'border-border-steel');
+          } else {
+            b.classList.remove('bg-slate-heavy', 'text-on-primary', 'border-slate-heavy', 'shadow-sm');
+            b.classList.add('bg-surface-alabaster', 'text-on-surface', 'border-border-steel');
+          }
+        });
+
+        let visible = 0;
+        teamCards.forEach((card) => {
+          const dept = card.dataset.department || '';
+          const match = selected === 'All' || dept === selected;
+          card.classList.toggle('hidden', !match);
+          if (match) visible += 1;
+        });
+
+        if (countLabel) {
+          countLabel.textContent = `Showing ${visible} of ${totalCount} Team Members`;
+        }
+        if (emptyState) {
+          emptyState.classList.toggle('hidden', visible > 0);
+        }
+      });
+    });
+
+    // 2. Accessible Bio Modals
+    let activeModal: HTMLElement | null = null;
+
+    function openModal(modalId: string) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      activeModal = modal;
+      const closeBtn = modal.querySelector<HTMLButtonElement>('[data-close-modal]');
+      closeBtn?.focus();
+    }
+
+    function closeModal() {
+      if (!activeModal) return;
+      activeModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      activeModal = null;
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-open-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.openModal;
+        if (targetId) openModal(targetId);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>('.bio-modal').forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      modal.querySelectorAll('[data-close-modal]').forEach((closeTrigger) => {
+        closeTrigger.addEventListener('click', closeModal);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeModal) {
+        closeModal();
+      }
+    });
+  })();
+</script>

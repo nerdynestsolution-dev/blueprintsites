@@ -1,0 +1,558 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../data/siteConfig.json';
+import { getCollection } from 'astro:content';
+
+const markets = (await getCollection('markets')).sort((a, b) => a.data.order - b.data.order);
+
+const serviceOptions = [
+  'Mechanical/HVAC Design',
+  'Energy Audit',
+  'BIM',
+  'Design-Assist',
+  'Other',
+];
+
+const faqs = [
+  {
+    q: 'What is your typical turnaround time for preliminary design-assist proposals?',
+    a: 'For commercial and institutional projects with schematic floor plans or an RFP package, our St. Louis office delivers formal technical fee proposals and scoping milestones within 24 to 48 hours. For complex healthcare or laboratory campuses, we schedule a 30-minute principal intake call within one business day.',
+  },
+  {
+    q: 'Are your mechanical engineers licensed to stamp drawings in both Missouri and Illinois?',
+    a: 'Yes. Our engineering principals maintain active Professional Engineer (P.E.) licenses across Missouri, Illinois, Kansas, Iowa, and Indiana, along with NCEES Model Law Engineer records for rapid reciprocal licensure in additional states.',
+  },
+  {
+    q: `Can ${siteConfig.firmName} integrate directly into our Revit / Autodesk Construction Cloud (ACC) environment?`,
+    a: 'Absolutely. 100% of our mechanical engineering is authored natively in Autodesk Revit. We collaborate directly inside our architectural partners’ BIM 360 / ACC workspaces with automated Navisworks clash detection up to LOD 350–400.',
+  },
+  {
+    q: 'Do you perform on-site building assessments and St. Louis BEPS energy audits?',
+    a: 'Yes. We conduct ASHRAE Level I, II, and III energy audits, pre-acquisition mechanical due diligence, retro-commissioning (RCx), and St. Louis Building Energy Performance Standard (BEPS) compliance studies for existing buildings across Greater St. Louis.',
+  },
+];
+
+const formAction = `https://formspree.io/f/${siteConfig.formspreeId}`;
+const { lat, lng } = siteConfig.address.coordinates;
+const bbox = `${lng - 0.02},${lat - 0.014},${lng + 0.02},${lat + 0.014}`;
+const osmEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
+const directionsUrl = 'https://maps.google.com/?q=St+Louis+MO';
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Connect with Your Company Name, a Mechanical Engineering & Consulting Firm at 123 Main Street, St. Louis, MO 63101, for HVAC design, design-assist, BIM coordination, and energy audits."
+>
+  <!-- Top Intake Telemetry Strip -->
+  <div class="w-full bg-surface-card border-b border-border-steel">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-on-surface-variant uppercase">
+      <span class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+        DIRECT DISPATCH: {siteConfig.contact.phone} · PE SEAL AUTHORITY: {siteConfig.licensure.primarySeal}
+      </span>
+      <span class="text-secondary font-semibold">PROPOSAL RESPONSE: 24–48 HRS</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <section class="w-full bg-surface-card border-b border-border-steel py-12">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <span class="credential-chip text-secondary block mb-2">
+        ST. LOUIS HQ · {lat.toFixed(4)}° N, {Math.abs(lng).toFixed(4)}° W
+      </span>
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-on-surface tracking-tight leading-[1.1]">
+        Connect with Our St. Louis Engineering Office
+      </h1>
+      <p class="text-base sm:text-lg text-on-surface-variant mt-3 max-w-2xl leading-relaxed">
+        Discuss your upcoming RFP, schematic design-assist needs, or existing building assessment directly with a licensed Principal Engineer.
+      </p>
+
+      <!-- Quick Credentials Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+        <div class="bg-surface-alabaster border border-border-steel rounded-lg p-4">
+          <div class="credential-chip text-[10px] text-on-surface-variant">Jurisdictions</div>
+          <div class="font-display text-xl font-bold text-on-surface mt-1">{siteConfig.licensure.states.length} States</div>
+          <div class="font-mono text-[11px] text-secondary">{siteConfig.licensure.states.join(' · ')}</div>
+        </div>
+        <div class="bg-surface-alabaster border border-border-steel rounded-lg p-4">
+          <div class="credential-chip text-[10px] text-on-surface-variant">BIM Standard</div>
+          <div class="font-display text-xl font-bold text-on-surface mt-1">LOD 350–400</div>
+          <div class="font-mono text-[11px] text-on-surface-variant">REVIT / ACC NATIVE</div>
+        </div>
+        <div class="bg-surface-alabaster border border-border-steel rounded-lg p-4">
+          <div class="credential-chip text-[10px] text-on-surface-variant">Proposal Turnaround</div>
+          <div class="font-display text-xl font-bold text-on-surface mt-1">24–48h</div>
+          <div class="font-mono text-[11px] text-on-surface-variant">PRELIMINARY SCOPING</div>
+        </div>
+        <div class="bg-surface-alabaster border border-border-steel rounded-lg p-4">
+          <div class="credential-chip text-[10px] text-on-surface-variant">Leadership</div>
+          <div class="font-display text-xl font-bold text-on-surface mt-1">100% P.E.</div>
+          <div class="font-mono text-[11px] text-on-tertiary-container">PRINCIPAL ACCOUNTABILITY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main 2-Column Contact Layout -->
+  <section class="w-full py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Office Info, Regional Licensure, St. Louis Map (5 cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Office Details Card -->
+        <div class="bg-surface-card border border-border-steel rounded-xl p-6 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="credential-chip text-secondary block">PRIMARY PRACTICE OFFICE</span>
+              <h2 class="font-display text-xl font-bold text-on-surface mt-1">{siteConfig.legalName}</h2>
+            </div>
+            <span class="material-symbols-outlined text-secondary text-2xl">location_city</span>
+          </div>
+
+          <address class="not-italic text-sm text-on-surface-variant space-y-1.5 border-t border-border-steel pt-4">
+            <div class="font-semibold text-on-surface">{siteConfig.address.street}</div>
+            <div>{siteConfig.address.city}, {siteConfig.address.stateFull} {siteConfig.address.postalCode}</div>
+            <div class="text-xs text-secondary font-medium pt-1">{siteConfig.address.neighborhood}</div>
+          </address>
+
+          <div class="space-y-3 border-t border-border-steel pt-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="credential-chip text-on-surface-variant">Direct Phone</span>
+              <a href={`tel:${siteConfig.contact.phoneHref}`} class="font-mono text-sm font-semibold text-on-surface hover:text-secondary">
+                {siteConfig.contact.phone}
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="credential-chip text-on-surface-variant">General Inquiries</span>
+              <a href={`mailto:${siteConfig.contact.email}`} class="font-mono text-sm font-semibold text-secondary hover:underline">
+                {siteConfig.contact.email}
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="credential-chip text-on-surface-variant">RFP Desk</span>
+              <a href={`mailto:${siteConfig.contact.rfpEmail}`} class="font-mono text-sm font-semibold text-secondary hover:underline">
+                {siteConfig.contact.rfpEmail}
+              </a>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="credential-chip text-on-surface-variant">Instagram</span>
+              <a
+                href={siteConfig.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-secondary hover:underline"
+              >
+                <span>@yourcompany</span>
+                <span class="material-symbols-outlined text-sm">open_in_new</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-surface-alabaster border border-border-steel rounded-lg p-3.5 font-mono text-xs text-on-surface-variant flex items-center justify-between">
+            <span>OFFICE HOURS</span>
+            <span class="text-on-surface font-semibold">{siteConfig.contact.officeHours}</span>
+          </div>
+        </div>
+
+        <!-- Regional Licensure Card -->
+        <div class="bg-surface-card border border-border-steel rounded-xl p-6 shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="material-symbols-outlined text-on-tertiary-container text-xl">verified</span>
+            <h3 class="font-display text-base font-bold text-on-surface">Licensing &amp; Regional Authority</h3>
+          </div>
+          <p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+            Licensed Professional Engineers on staff across Missouri and neighboring Midwest states, backed by NCEES records for rapid comity licensure.
+          </p>
+          <div class="grid grid-cols-5 gap-2">
+            {siteConfig.licensure.states.map((st, idx) => (
+              <div class="bg-surface-alabaster border border-border-steel rounded p-2 text-center">
+                <div class="font-display text-sm font-bold text-on-surface">{st}</div>
+                <div class:list={['font-mono text-[9px] font-semibold', idx === 0 ? 'text-secondary' : 'text-on-tertiary-container']}>
+                  {idx === 0 ? 'HOME' : 'ACTIVE'}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Embedded Clean Map Centered on St. Louis, MO -->
+        <div class="bg-surface-card border border-border-steel rounded-xl overflow-hidden shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
+          <div class="px-5 py-3.5 bg-surface-alabaster border-b border-border-steel flex items-center justify-between">
+            <div>
+              <span class="credential-chip text-on-surface-variant block">METROPOLITAN ACCESS</span>
+              <span class="font-display text-sm font-bold text-on-surface">St. Louis Office Location</span>
+            </div>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-secondary hover:underline"
+            >
+              <span>Directions</span>
+              <span class="material-symbols-outlined text-sm">open_in_new</span>
+            </a>
+          </div>
+          <div class="relative w-full h-64 bg-surface-container-low">
+            <iframe
+              title={`Map of ${siteConfig.firmName} Office in St. Louis, Missouri`}
+              src={osmEmbedUrl}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-full h-full border-0"
+            ></iframe>
+          </div>
+          <div class="px-5 py-3 bg-primary-container text-on-primary flex items-center justify-between text-xs font-mono">
+            <span>{siteConfig.address.street}</span>
+            <span class="text-tertiary-fixed">{siteConfig.address.city.toUpperCase()}, {siteConfig.address.state} {siteConfig.address.postalCode}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Formspree Project Inquiry Form (7 cols) -->
+      <div class="lg:col-span-7 bg-surface-card border border-border-steel rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] overflow-hidden">
+        <div class="px-6 sm:px-8 py-6 bg-surface-alabaster border-b border-border-steel flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-sm bg-secondary"></span>
+              <span class="credential-chip text-secondary">PROJECT CONSULTATION &amp; RFP INTAKE</span>
+            </div>
+            <h2 class="font-display text-2xl font-bold text-on-surface">Start a Project Inquiry</h2>
+            <p class="text-sm text-on-surface-variant mt-1">
+              Share your building parameters or project scope. Inquiries route directly to our St. Louis engineering principals.
+            </p>
+          </div>
+          <span class="credential-chip bg-surface-card border border-border-steel text-on-surface-variant px-2.5 py-1 rounded">
+            DOC: YCN-INQ
+          </span>
+        </div>
+
+        <form
+          id="project-inquiry-form"
+          action={formAction}
+          method="POST"
+          class="p-6 sm:p-8 space-y-6"
+          novalidate
+        >
+          <!-- Honeypot anti-spam field for Formspree -->
+          <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="_subject" value={`New Project Inquiry — ${siteConfig.firmName} (St. Louis)`} />
+
+          <!-- Row 1: Full Name & Company -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="full-name" class="block text-xs font-semibold uppercase tracking-wider text-on-surface mb-1.5">
+                Full Name <span class="text-accent-red">*</span>
+              </label>
+              <input
+                id="full-name"
+                name="fullName"
+                type="text"
+                required
+                placeholder="e.g. Jordan Ellis, AIA"
+                class="w-full bg-surface-card border border-border-steel rounded px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="company" class="block text-xs font-semibold uppercase tracking-wider text-on-surface mb-1.5">
+                Company / Firm Name
+              </label>
+              <input
+                id="company"
+                name="company"
+                type="text"
+                placeholder="e.g. Architecture Studio or Facility Owner"
+                class="w-full bg-surface-card border border-border-steel rounded px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Row 2: Email & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-on-surface mb-1.5">
+                Email Address <span class="text-accent-red">*</span>
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="name@company.com"
+                class="w-full bg-surface-card border border-border-steel rounded px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-xs font-semibold uppercase tracking-wider text-on-surface mb-1.5">
+                Phone Number
+              </label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="(314) 555-0100"
+                class="w-full bg-surface-card border border-border-steel rounded px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Row 3: Market Sector, Location & Timeline -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="market-sector" class="block text-xs font-semibold uppercase tracking-wider text-on-surface mb-1.5">
+                Market Sector
+              </label>
+              <select
+                id="market-sector"
+                name="marketSector"
+                class="w-full bg-surface-card border border-border-steel rounded px-3.5 py-2.5 text-sm text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+              >
+                <option value="">Select Market Sector...</option>
+                {markets.map((market) => (
+                  <option value={market.data.title}>{market.data.title}</option>
+                ))}
+                <option value="Other / Mixed-Use">Other / Mixed-Use</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="location-timeline" class="block text-xs font-semibold uppercase tracking-wider text-on-surface mb-1.5">
+                Project Location &amp; Estimated Timeline
+              </label>
+              <input
+                id="location-timeline"
+                name="locationAndTimeline"
+                type="text"
+                placeholder="e.g. St. Louis, MO · Q3 Design Start"
+                class="w-full bg-surface-card border border-border-steel rounded px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Service Needed Checkboxes -->
+          <fieldset>
+            <div class="flex items-center justify-between mb-2">
+              <legend class="text-xs font-semibold uppercase tracking-wider text-on-surface">
+                Service Needed
+              </legend>
+              <span class="font-mono text-[11px] text-on-surface-variant">SELECT ALL APPLICABLE</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+              {serviceOptions.map((svc, i) => (
+                <label
+                  for={`svc-opt-${i}`}
+                  class="flex items-center gap-2.5 p-3 rounded border border-border-steel bg-surface-alabaster hover:border-secondary/60 cursor-pointer transition-colors"
+                >
+                  <input
+                    id={`svc-opt-${i}`}
+                    type="checkbox"
+                    name="servicesNeeded"
+                    value={svc}
+                    class="w-4 h-4 rounded border-outline-variant text-slate-heavy focus:ring-secondary accent-slate-heavy"
+                  />
+                  <span class="text-xs font-semibold text-on-surface">{svc}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <!-- Project Details / Message -->
+          <div>
+            <label for="project-details" class="block text-xs font-semibold uppercase tracking-wider text-on-surface mb-1.5">
+              Project Details / Message <span class="text-accent-red">*</span>
+            </label>
+            <textarea
+              id="project-details"
+              name="message"
+              rows="5"
+              required
+              placeholder="Tell us about your facility square footage, renovation vs. ground-up scope, HVAC/energy goals, or upcoming RFP deadline..."
+              class="w-full bg-surface-card border border-border-steel rounded px-3.5 py-2.5 text-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Inline Status Feedback Box -->
+          <div id="form-feedback" class="hidden rounded-lg p-4 text-sm border" role="status" aria-live="polite"></div>
+
+          <!-- Submit Button -->
+          <div class="space-y-2.5">
+            <button
+              id="submit-inquiry-btn"
+              type="submit"
+              class="w-full inline-flex items-center justify-center gap-2 bg-slate-heavy hover:bg-secondary disabled:opacity-60 disabled:cursor-not-allowed text-on-primary text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-4 rounded transition-colors cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-base" id="submit-icon">send</span>
+              <span id="submit-label">Submit Project Inquiry to Principals</span>
+            </button>
+            <p class="text-center font-mono text-[11px] text-on-surface-variant">
+              NDA-COMPLIANT · ALL PROJECT DETAILS ARE TREATED AS STRICTLY CONFIDENTIAL.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Consultation FAQ Section -->
+  <section class="w-full bg-surface-card border-t border-border-steel py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="text-center mb-10">
+        <span class="credential-chip text-secondary block mb-2">FREQUENT PROCEDURAL INQUIRIES</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+          Consultation &amp; Project Intake FAQ
+        </h2>
+        <p class="text-sm text-on-surface-variant mt-2">
+          Clear answers regarding proposal turnaround, MO/IL PE stamping, and collaborative Revit BIM integration.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        {faqs.map((item, idx) => (
+          <details
+            open={idx === 0}
+            class="group bg-surface-alabaster border border-border-steel rounded-xl overflow-hidden"
+          >
+            <summary class="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-display font-bold text-sm sm:text-base text-on-surface hover:text-secondary transition-colors">
+              <span>{item.q}</span>
+              <span class="material-symbols-outlined text-secondary transition-transform group-open:rotate-180 shrink-0">
+                expand_more
+              </span>
+            </summary>
+            <div class="px-6 pb-5 pt-1 text-sm text-on-surface-variant leading-relaxed border-t border-border-steel/60">
+              {item.a}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (() => {
+    const form = document.getElementById('project-inquiry-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('submit-inquiry-btn') as HTMLButtonElement | null;
+    const submitLabel = document.getElementById('submit-label');
+    const submitIcon = document.getElementById('submit-icon');
+    const feedback = document.getElementById('form-feedback');
+
+    // Hydrate fields from query params (e.g., from /markets, /services, or Home Load Estimator)
+    const params = new URLSearchParams(window.location.search);
+    const marketParam = params.get('market');
+    const estimateParam = params.get('estimate');
+    const serviceParam = params.get('service');
+
+    if (marketParam) {
+      const marketSelect = document.getElementById('market-sector') as HTMLSelectElement | null;
+      if (marketSelect) {
+        const match = Array.from(marketSelect.options).find(
+          (opt) => opt.value.toLowerCase() === marketParam.toLowerCase()
+        );
+        if (match) marketSelect.value = match.value;
+      }
+    }
+
+    if (estimateParam) {
+      const detailsEl = document.getElementById('project-details') as HTMLTextAreaElement | null;
+      if (detailsEl && !detailsEl.value) {
+        detailsEl.value = `Preliminary Load Estimator Summary:\n${estimateParam}\n\nAdditional Project Notes:\n`;
+      }
+    }
+
+    if (serviceParam) {
+      const checkboxes = document.querySelectorAll<HTMLInputElement>('input[name="servicesNeeded"]');
+      const lower = serviceParam.toLowerCase();
+      checkboxes.forEach((cb) => {
+        if (
+          (lower.includes('hvac') && cb.value.includes('HVAC')) ||
+          (lower.includes('audit') && cb.value.includes('Audit')) ||
+          (lower.includes('bim') && cb.value.includes('BIM')) ||
+          (lower.includes('design-assist') && cb.value.includes('Design-Assist'))
+        ) {
+          cb.checked = true;
+        }
+      });
+    }
+
+    function showFeedback(type: 'success' | 'error' | 'info', message: string) {
+      if (!feedback) return;
+      feedback.className = 'rounded-lg p-4 text-sm border';
+      if (type === 'success') {
+        feedback.classList.add('bg-on-tertiary-container/10', 'border-on-tertiary-container/40', 'text-on-surface');
+      } else if (type === 'error') {
+        feedback.classList.add('bg-error-container', 'border-error/40', 'text-on-error-container');
+      } else {
+        feedback.classList.add('bg-surface-container-low', 'border-secondary/40', 'text-on-surface');
+      }
+      feedback.textContent = message;
+      feedback.classList.remove('hidden');
+    }
+
+    if (form && submitBtn) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          showFeedback('error', 'Please complete all required fields (Full Name, Email Address, and Project Details).');
+          return;
+        }
+
+        const actionUrl = form.getAttribute('action') || '';
+        const originalText = submitLabel?.textContent || 'Submit Project Inquiry to Principals';
+
+        submitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = 'Transmitting Inquiry...';
+        if (submitIcon) submitIcon.textContent = 'hourglass_top';
+
+        // Helpful message if Formspree endpoint ID is still the starter placeholder
+        if (actionUrl.includes('YOUR_FORMSPREE_ID')) {
+          setTimeout(() => {
+            showFeedback(
+              'info',
+              'Demo mode: Replace "YOUR_FORMSPREE_ID" in src/data/siteConfig.json with your real Formspree form ID to deliver live submissions to your inbox.'
+            );
+            submitBtn.disabled = false;
+            if (submitLabel) submitLabel.textContent = originalText;
+            if (submitIcon) submitIcon.textContent = 'send';
+          }, 500);
+          return;
+        }
+
+        try {
+          const formData = new FormData(form);
+          const response = await fetch(actionUrl, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              Accept: 'application/json',
+            },
+          });
+
+          if (response.ok) {
+            form.reset();
+            showFeedback(
+              'success',
+              'Thank you — your project inquiry has been received by our St. Louis engineering principals. We will follow up within 1 business day.'
+            );
+          } else {
+            const data = await response.json().catch(() => null);
+            const errorMsg =
+              data?.errors?.map((err: { message?: string }) => err.message).join(', ') ||
+              'Unable to submit right now. Please try again or email us directly.';
+            showFeedback('error', errorMsg);
+          }
+        } catch {
+          showFeedback(
+            'error',
+            'Network error while sending your inquiry. Please check your connection or email us directly.'
+          );
+        } finally {
+          submitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = originalText;
+          if (submitIcon) submitIcon.textContent = 'send';
+        }
+      });
+    }
+  })();
+</script>

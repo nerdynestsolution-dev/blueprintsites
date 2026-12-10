@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { BAR_INFO } from '../data/barInfo';
+---
+
+<Layout
+  title="Photo Gallery | Your Company Name"
+  description="Take a visual tour inside Your Company Name. Browse our neighborhood bar atmosphere, fusion kitchen dishes, pool table, and back patio."
+>
+  <!-- Page Header -->
+  <section class="py-12 sm:py-16 bg-dive-900 border-b border-dive-800 text-center relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="stamp-badge px-3 py-1 rounded bg-amber-500/20 text-neon-amber-400 font-mono text-xs font-bold uppercase tracking-wider mb-3">
+        📸 Neighborhood Sights
+      </div>
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl text-white tracking-wider">
+        THE PHOTO GALLERY
+      </h1>
+      <p class="font-sans text-base sm:text-lg text-dive-300 max-w-2xl mx-auto mt-2">
+        A look inside your favorite neighborhood dive. Cold beers, glowing neons, pool cues, and sizzling fusion plates.
+      </p>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Component Section -->
+  <section class="py-12 bg-dive-950 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PhotoGallery />
+
+      <!-- Instagram Callout -->
+      <div class="mt-16 pt-12 border-t border-dive-900 text-center">
+        <h3 class="font-display text-2xl sm:text-3xl text-white tracking-wide">
+          TAG YOUR NIGHT OUT WITH US
+        </h3>
+        <p class="text-xs text-dive-400 font-mono mt-1 mb-4">
+          Tag <span class="text-neon-amber-400">{BAR_INFO.contact.instagramHandle}</span> on Instagram to be featured!
+        </p>
+        <a
+          href={BAR_INFO.contact.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-dive-900 border border-dive-700 hover:border-amber-500 text-xs font-mono text-white transition-colors"
+        >
+          Follow Us on Instagram →
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

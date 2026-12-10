@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Briefcase, Mail, Phone, MapPin, CheckCircle2 } from '@lucide/astro';
+---
+
+<BaseLayout
+  title="Careers & Jobs | Your Company Name — Sports Bar & Watch Party Venue"
+  description="Join the hospitality and kitchen team at Your Company Name (123 Main Street, St. Louis, MO 63101). Apply for bartending, serving, line cook, and management positions."
+>
+  <section class="relative bg-mizzou-black border-b border-mizzou-gold/30 py-14 sm:py-20">
+    <div class="absolute inset-0 bg-tiger-stripe opacity-60 pointer-events-none"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="space-y-4">
+        <span class="inline-flex items-center gap-1.5 bg-mizzou-gold/15 text-mizzou-gold border border-mizzou-gold/40 text-xs font-extrabold uppercase tracking-widest px-3.5 py-1.5 rounded-full">
+          <Briefcase class="w-3.5 h-3.5" /> Now Hiring • St. Louis, MO
+        </span>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold uppercase text-white">
+          Join Our <span class="text-mizzou-gold">Game Day Team</span>
+        </h1>
+        <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+          We're always looking for energetic bartenders, servers, barbacks, and scratch kitchen line cooks to help deliver the ultimate Sports Bar &amp; Watch Party Venue experience at <strong class="text-white">123 Main Street, St. Louis, MO 63101</strong>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-mizzou-slate900 border border-mizzou-gold/40 p-6 space-y-4">
+          <h2 class="font-display text-2xl font-bold uppercase text-white">Open Roles</h2>
+          <ul class="space-y-2.5 text-sm text-gray-200">
+            <li class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>High-Volume Game Day Bartenders</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>Hospitality Servers &amp; Floor Staff</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>Scratch Kitchen Line &amp; Prep Cooks</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>Hosts &amp; Event Coordinators</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-mizzou-slate900 border border-white/15 p-6 space-y-4">
+          <h2 class="font-display text-2xl font-bold uppercase text-white">How To Apply</h2>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Send your resume or stop by in person at 123 Main Street, St. Louis, MO 63101 during non-peak afternoon hours.
+          </p>
+          <div class="space-y-2.5 text-sm">
+            <p class="flex items-center gap-2 text-mizzou-gold font-semibold">
+              <Mail class="w-4 h-4 shrink-0" />
+              <a href="mailto:info@yourcompanyname.com" class="hover:underline">info@yourcompanyname.com</a>
+            </p>
+            <p class="flex items-center gap-2 text-gray-200 font-semibold">
+              <Phone class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <a href="tel:+13145550100" class="hover:underline">(314) 555-0100</a>
+            </p>
+            <p class="flex items-center gap-2 text-gray-300">
+              <MapPin class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>123 Main Street, St. Louis, MO 63101</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+# Build output & Astro generated types
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Local reference & agent directories
+/stitch-reference/
+/Stitch/
+.agents/
+.gemini/
+
+# Logs & environment files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #121110;
+    color: #f5f2eb;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #121110;
+    background-image: 
+      radial-gradient(rgba(217, 119, 6, 0.03) 1px, transparent 0),
+      linear-gradient(180deg, #121110 0%, #171513 50%, #121110 100%);
+    background-size: 24px 24px, 100% 100%;
+    overflow-x: hidden;
+  }
+
+  /* High-visibility keyboard focus ring for accessibility */
+  *:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Subtle vintage wood & industrial panel styling */
+  .bar-panel {
+    @apply bg-charcoal-800 border border-charcoal-600/80 shadow-xl;
+    background-image: linear-gradient(
+      145deg,
+      rgba(38, 35, 31, 0.65) 0%,
+      rgba(22, 20, 18, 0.92) 100%
+    );
+  }
+
+  .scoreboard-badge {
+    @apply font-mono uppercase tracking-widest text-xs px-2.5 py-1 bg-charcoal-950 border border-charcoal-600 text-amberGold-light inline-flex items-center gap-1.5;
+  }
+
+  .btn-primary-red {
+    @apply inline-flex items-center justify-center gap-2 bg-barRed hover:bg-barRed-light active:bg-barRed-dark text-warmWhite font-display uppercase tracking-wider font-semibold px-6 py-3 transition-all duration-150 border border-red-500/30 shadow-lg hover:shadow-red-950/60;
+  }
+
+  .btn-secondary-amber {
+    @apply inline-flex items-center justify-center gap-2 bg-charcoal-800 hover:bg-charcoal-700 text-warmWhite hover:text-amberGold-light font-display uppercase tracking-wider font-semibold px-6 py-3 transition-all duration-150 border border-amberGold/60 hover:border-amberGold-light;
+  }
+
+  .btn-outline-industrial {
+    @apply inline-flex items-center justify-center gap-2 bg-charcoal-900/90 hover:bg-charcoal-700 text-warmWhite font-display uppercase tracking-wider font-medium px-5 py-2.5 transition-all duration-150 border border-charcoal-600 hover:border-warmGray;
+  }
+
+  .input-industrial {
+    @apply w-full bg-charcoal-950 border border-charcoal-600 focus:border-amberGold text-warmWhite placeholder-warmGray/60 px-4 py-3 text-sm transition-colors;
+  }
+}

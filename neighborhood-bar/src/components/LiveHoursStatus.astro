@@ -1,0 +1,65 @@
+---
+import { BAR_INFO } from '../data/barInfo';
+---
+
+<div id="live-hours-widget" class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-dive-900/90 border border-dive-700 text-xs font-mono shadow-sm">
+  <span id="live-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+  <span id="live-status-text" class="text-dive-200">
+    Checking live status...
+  </span>
+</div>
+
+<script>
+  import { BAR_INFO } from '../data/barInfo';
+
+  function updateStatus() {
+    const textEl = document.getElementById('live-status-text');
+    const dotEl = document.getElementById('live-status-dot');
+    if (!textEl || !dotEl) return;
+
+    try {
+      // Get current St. Louis time (America/Chicago)
+      const now = new Date();
+      const stlTimeString = now.toLocaleString('en-US', { timeZone: 'America/Chicago' });
+      const stlDate = new Date(stlTimeString);
+
+      const dayIdx = stlDate.getDay(); // 0 is Sun, 1 is Mon, etc.
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const currentDayName = days[dayIdx];
+      const hoursDecimal = stlDate.getHours() + stlDate.getMinutes() / 60;
+
+      // Find today's hours definition
+      const todayHours = BAR_INFO.hours.find(h => h.day === currentDayName) || BAR_INFO.hours[0];
+
+      // Handle late night past midnight (e.g., 1:00 AM on Sunday morning is actually Saturday night's shift)
+      let effectiveHours = todayHours;
+      if (hoursDecimal < 4) {
+        const prevDayIdx = (dayIdx + 6) % 7;
+        const prevDayName = days[prevDayIdx];
+        const prevDayHours = BAR_INFO.hours.find(h => h.day === prevDayName);
+        if (prevDayHours && (hoursDecimal + 24) < prevDayHours.closeHour24) {
+          // Still open from previous day's shift
+          effectiveHours = prevDayHours;
+          dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+          textEl.innerHTML = `<strong class="text-emerald-400">OPEN NOW</strong> • Open until ${effectiveHours.bar.split('–')[1]?.trim()}`;
+          return;
+        }
+      }
+
+      const isOpen = hoursDecimal >= effectiveHours.openHour24 && hoursDecimal < effectiveHours.closeHour24;
+
+      if (isOpen) {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+        textEl.innerHTML = `<strong class="text-emerald-400">OPEN NOW</strong> • Closes at ${effectiveHours.bar.split('–')[1]?.trim()} <span class="hidden sm:inline text-dive-400">(Kitchen until ${effectiveHours.kitchen.split('–')[1]?.trim()})</span>`;
+      } else {
+        dotEl.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        textEl.innerHTML = `<strong class="text-amber-400">OPENS AT ${effectiveHours.bar.split('–')[0]?.trim()}</strong> • Today's Hours: ${effectiveHours.bar}`;
+      }
+    } catch (e) {
+      if (textEl) textEl.textContent = 'Open Daily 4 PM • 123 Main Street';
+    }
+  }
+
+  updateStatus();
+  setInterval(updateStatus, 60000);
+</script>

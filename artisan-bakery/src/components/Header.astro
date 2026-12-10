@@ -1,0 +1,149 @@
+---
+import siteConfig from '../data/siteConfig.json';
+
+const navLinks = [
+  { label: 'Specialties', href: '#specialties' },
+  { label: 'Custom Orders', href: '#orders' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Our Story', href: '#story' },
+  { label: 'Visit', href: '#visit' },
+];
+---
+
+<header class="sticky top-0 z-50 w-full shadow-[0_2px_14px_rgba(44,30,22,0.08)]">
+  <!-- Top Heritage Notice Bar -->
+  <div class="bg-olive text-flour px-4 py-2 text-center border-b border-olive-deep/30">
+    <div class="max-w-[1280px] mx-auto flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
+      <span class="inline-flex items-center px-2 py-0.5 rounded bg-olive-tint text-espresso text-[11px] font-bold uppercase tracking-[0.08em]">
+        {siteConfig.noticeBar.badge}
+      </span>
+      <p class="text-xs sm:text-[13px] font-semibold tracking-wide text-flour">
+        {siteConfig.noticeBar.text}
+        <span class="hidden md:inline text-flour/90 font-normal">
+          {' '}{siteConfig.noticeBar.desktopSuffix}
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Bar -->
+  <div class="bg-flour/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Seal & Title -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-terracotta text-flour border-2 border-amber flex flex-col items-center justify-center shadow-sm transition-transform group-hover:scale-105">
+          <span class="font-serif font-bold text-sm leading-none tracking-tight">YC</span>
+          <span class="text-[8px] font-bold uppercase tracking-widest text-amber-tint leading-none mt-0.5">STL</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif font-bold text-lg sm:text-xl text-terracotta-deep leading-tight tracking-tight">
+            {siteConfig.business.name}
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-amber-deep">
+            {siteConfig.business.shortTagline}
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="px-3.5 py-2 rounded text-sm font-semibold text-mocha hover:text-espresso hover:bg-cardstock transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Pre-Order CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Mobile & Desktop Pre-Order CTA -->
+        <a
+          href="#preorder-form"
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-terracotta hover:bg-terracotta-deep text-flour rounded font-semibold text-xs sm:text-sm shadow-[0_2px_6px_rgba(152,50,36,0.28)] transition-all hover:-translate-y-0.5 whitespace-nowrap"
+          aria-label="Go to bakery pre-order form"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+            <line x1="9" y1="16" x2="13" y2="16" />
+          </svg>
+          <span>Pre-Order</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-hairline bg-cream hover:bg-cardstock text-espresso transition-colors"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-hairline bg-flour px-4 py-4 shadow-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="mobile-nav-link px-3 py-2.5 rounded text-base font-semibold text-espresso hover:bg-cardstock transition-colors"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <div class="mt-3 pt-3 border-t border-hairline flex flex-col gap-2">
+        <a
+          href="#preorder-form"
+          class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-terracotta hover:bg-terracotta-deep text-flour font-semibold text-sm transition-colors"
+        >
+          Pre-Order Online
+        </a>
+        <p class="text-xs text-mocha text-center">
+          Or call <a href={siteConfig.business.phone.href} class="font-semibold text-terracotta-deep hover:underline">{siteConfig.business.phone.display}</a> • Cash or Check Only
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !drawer || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+</script>

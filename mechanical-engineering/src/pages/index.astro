@@ -1,0 +1,569 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LoadEstimator from '../components/LoadEstimator.astro';
+import MarketVisual from '../components/MarketVisual.astro';
+import siteConfig from '../data/siteConfig.json';
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const markets = (await getCollection('markets')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={siteConfig.firmName} description={siteConfig.description}>
+  <!-- HERO SECTION -->
+  <section class="relative w-full bg-primary-container text-on-primary overflow-hidden pt-12 pb-20 md:py-24">
+    <!-- Isometric HVAC Blueprint Grid Pattern Overlay -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.07]">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="iso-mep-grid" width="80" height="80" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <line x1="0" y1="0" x2="80" y2="0" stroke="currentColor" stroke-width="1.2" />
+            <line x1="0" y1="0" x2="0" y2="80" stroke="currentColor" stroke-width="1.2" />
+            <rect x="20" y="20" width="40" height="20" fill="none" stroke="currentColor" stroke-dasharray="4 2" stroke-width="0.8" />
+            <circle cx="40" cy="30" r="4" fill="currentColor" opacity="0.3" />
+            <path d="M10 70 L70 10" stroke="currentColor" stroke-width="0.6" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#iso-mep-grid)" />
+      </svg>
+    </div>
+
+    <div class="absolute -top-32 -right-32 w-96 h-96 bg-secondary rounded-full opacity-20 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-tertiary-container rounded-full opacity-35 blur-2xl pointer-events-none"></div>
+
+    <div class="relative w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Left (8 Cols) -->
+        <div class="lg:col-span-8 flex flex-col space-y-5 z-10">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 bg-slate-heavy/90 text-surface-alabaster px-3 py-1.5 rounded border border-white/10 credential-chip">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+              {siteConfig.hero.locationBadge}
+            </span>
+            <span class="inline-flex items-center gap-2 bg-tertiary-container/90 text-tertiary-fixed px-3 py-1.5 rounded border border-on-tertiary-container/40 credential-chip">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary-fixed opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-on-tertiary-container"></span>
+              </span>
+              {siteConfig.hero.availabilityBadge}
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-on-primary tracking-tight leading-[1.08] max-w-4xl">
+            {siteConfig.hero.headline}
+          </h1>
+
+          <p class="text-base sm:text-lg text-primary-fixed-dim max-w-2xl leading-relaxed">
+            {siteConfig.hero.subheadline}
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a
+              href="/services"
+              class="inline-flex items-center justify-center bg-surface-card hover:bg-surface-alabaster text-on-surface text-xs sm:text-sm font-bold px-6 py-3.5 rounded shadow-md transition-colors duration-150 uppercase tracking-wider group"
+            >
+              <span>Our Services</span>
+              <span class="material-symbols-outlined ml-2 text-base transition-transform group-hover:translate-x-1">tune</span>
+            </a>
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center bg-slate-heavy/80 hover:bg-secondary text-on-primary border border-white/20 hover:border-secondary text-xs sm:text-sm font-semibold px-6 py-3.5 rounded transition-colors duration-150 uppercase tracking-wider group"
+            >
+              <span>Start a Project</span>
+              <span class="material-symbols-outlined ml-2 text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Telemetry Card (4 Cols) -->
+        <div class="lg:col-span-4 z-10">
+          <div class="bg-slate-heavy/85 backdrop-blur-md p-6 rounded-xl border border-white/10 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="credential-chip text-primary-fixed-dim">SYSTEM TELEMETRY · PE REVIEW</span>
+              <span class="font-mono text-xs text-tertiary-fixed font-semibold">LOD 400 VERIFIED</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-mono text-xs text-on-primary">
+                <span>Thermal Efficiency Index</span>
+                <span class="text-tertiary-fixed font-semibold tabular-nums">98.4%</span>
+              </div>
+              <div class="w-full h-1.5 bg-primary-container rounded-full overflow-hidden">
+                <div class="h-full bg-secondary-container rounded-full" style="width: 98.4%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-mono text-xs text-on-primary">
+                <span>Pre-Bid Clash Resolution</span>
+                <span class="text-secondary-container font-semibold tabular-nums">100%</span>
+              </div>
+              <div class="w-full h-1.5 bg-primary-container rounded-full overflow-hidden">
+                <div class="h-full bg-on-tertiary-container rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <!-- Inline Architectural Isometric Ductwork Preview -->
+            <div class="relative w-full h-36 rounded-lg overflow-hidden bg-primary-container border border-white/10">
+              <svg viewBox="0 0 400 160" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <pattern id="hero-card-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" stroke="#5bb8fe" stroke-opacity="0.16" stroke-width="0.8" />
+                  </pattern>
+                </defs>
+                <rect width="400" height="160" fill="url(#hero-card-grid)" />
+                <path d="M 35 120 L 115 65 L 260 65 L 345 110" stroke="#5bb8fe" stroke-width="4" stroke-linecap="round" />
+                <path d="M 35 132 L 115 78 L 260 78 L 345 122" stroke="#0c9488" stroke-width="2.5" stroke-dasharray="6 4" />
+                <rect x="145" y="45" width="85" height="42" rx="3" fill="#006398" fill-opacity="0.35" stroke="#89f5e7" stroke-width="1.5" />
+                <circle cx="170" cy="66" r="10" stroke="#ffffff" stroke-width="1.4" />
+                <circle cx="205" cy="66" r="10" stroke="#ffffff" stroke-width="1.4" />
+                <line x1="260" y1="65" x2="260" y2="28" stroke="#89f5e7" stroke-width="2" />
+                <circle cx="260" cy="28" r="4" fill="#89f5e7" />
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-heavy/90 via-transparent to-transparent flex items-end justify-between p-3">
+                <span class="credential-chip text-[10px] text-surface-container-high">REVIT MEP · CLASH-FREE BIM</span>
+                <span class="font-mono text-[10px] text-tertiary-fixed">ST. LOUIS, MO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK STATS STRIP -->
+  <section class="w-full bg-surface-card border-b border-border-steel">
+    <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto py-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:divide-x divide-border-steel">
+        {siteConfig.stats.map((stat, idx) => (
+          <div class:list={['flex flex-col items-start py-1', idx > 0 && 'md:pl-6']}>
+            <div class="flex items-center gap-1.5">
+              <span
+                class:list={[
+                  'font-display text-2xl sm:text-3xl font-extrabold tabular-nums',
+                  stat.accent === 'secondary' && 'text-secondary',
+                  stat.accent === 'tertiary' && 'text-on-tertiary-container',
+                  stat.accent === 'default' && 'text-on-surface',
+                ]}
+              >
+                {stat.value}
+              </span>
+              {stat.verified && (
+                <span class="material-symbols-outlined text-on-tertiary-container text-xl">verified</span>
+              )}
+            </div>
+            <span class="credential-chip text-on-surface-variant mt-1">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY / VALUE PROPOSITION (Principal-Led Engineering) -->
+  <section class="w-full bg-surface-alabaster py-16 lg:py-20">
+    <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto">
+      <div class="max-w-2xl mb-10">
+        <span class="credential-chip text-secondary block mb-2">Engineering Methodology</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-on-surface tracking-tight">
+          The Principal-Led Difference
+        </h2>
+        <p class="text-base text-on-surface-variant mt-2.5 leading-relaxed">
+          Too many consulting firms hand your project to junior drafters right after the interview. At {siteConfig.firmName}, licensed Professional Engineers stay hands-on through every phase—combining proactive field-minded problem-solving with native 3D Revit BIM precision.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Core Pillars -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-surface-card p-6 rounded-xl border border-border-steel shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:border-secondary/50 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-2xl">verified_user</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <h3 class="font-display text-lg font-bold text-on-surface">Direct Principal-Level Accountability</h3>
+                  <span class="credential-chip bg-surface-alabaster border border-border-steel text-on-surface px-2 py-0.5 rounded">[PE CERTIFIED]</span>
+                </div>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                  Every load calculation, equipment schedule, and construction drawing is led and stamped by a licensed Missouri/Illinois Professional Engineer—giving architects and owners a single, responsive technical authority.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-card p-6 rounded-xl border border-border-steel shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:border-secondary/50 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined text-2xl">view_in_ar</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <h3 class="font-display text-lg font-bold text-on-surface">Native 3D BIM &amp; Revit LOD 400</h3>
+                  <span class="credential-chip bg-surface-alabaster border border-border-steel text-on-surface px-2 py-0.5 rounded">[NAVISWORKS]</span>
+                </div>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                  We engineer directly inside Autodesk Revit and Autodesk Construction Cloud, resolving duct, hydronic pipe, structural steel, and ceiling plenum clashes before bid day to minimize field change orders.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-card p-6 rounded-xl border border-border-steel shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:border-secondary/50 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-on-tertiary-container/10 flex items-center justify-center text-on-tertiary-container shrink-0">
+                <span class="material-symbols-outlined text-2xl">bolt</span>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <h3 class="font-display text-lg font-bold text-on-surface">Proactive Lifecycle Performance</h3>
+                  <span class="credential-chip bg-on-tertiary-container/10 border border-on-tertiary-container/30 text-on-tertiary-container px-2 py-0.5 rounded">[ASHRAE 90.1]</span>
+                </div>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                  Dynamic hourly energy modeling and practical constructability reviews align capital budgets with long-term operating savings, regional utility incentives, and St. Louis BEPS compliance.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Deliverable Integrity Benchmark Comparison Card -->
+        <div class="lg:col-span-6 bg-surface-card rounded-xl border border-border-steel shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] overflow-hidden">
+          <div class="bg-surface-alabaster px-6 py-4 border-b border-border-steel flex items-center justify-between">
+            <div>
+              <span class="credential-chip text-on-surface-variant block">METHODOLOGY COMPARISON</span>
+              <h3 class="font-display text-lg font-bold text-on-surface mt-0.5">Deliverable Integrity Benchmark</h3>
+            </div>
+            <span class="material-symbols-outlined text-secondary text-2xl">fact_check</span>
+          </div>
+
+          <div class="divide-y divide-border-steel">
+            <div class="p-5 sm:p-6">
+              <div class="code-label font-semibold text-on-surface mb-3">Engineering Involvement</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="bg-surface-alabaster p-3.5 rounded border border-border-steel">
+                  <div class="font-mono text-xs font-semibold text-accent-red mb-1">Conventional Firm</div>
+                  <p class="text-xs text-on-surface-variant leading-relaxed">Junior drafters execute design; principal reviews only right before permit stamp.</p>
+                </div>
+                <div class="bg-surface-container-low p-3.5 rounded border border-secondary/30">
+                  <div class="font-mono text-xs font-semibold text-on-tertiary-container mb-1">{siteConfig.firmName} Protocol</div>
+                  <p class="text-xs text-on-surface leading-relaxed">Registered P.E. directs every schematic option, load model, and field review.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="code-label font-semibold text-on-surface mb-3">BIM &amp; Spatial Coordination Depth</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="bg-surface-alabaster p-3.5 rounded border border-border-steel">
+                  <div class="font-mono text-xs font-semibold text-accent-red mb-1">Conventional Firm</div>
+                  <p class="text-xs text-on-surface-variant leading-relaxed">LOD 200 schematic diagrams; field routing clashes left to trade contractors.</p>
+                </div>
+                <div class="bg-surface-container-low p-3.5 rounded border border-secondary/30">
+                  <div class="font-mono text-xs font-semibold text-on-tertiary-container mb-1">{siteConfig.firmName} Protocol</div>
+                  <p class="text-xs text-on-surface leading-relaxed">Full LOD 350–400 Revit coordination with verified hanger, valve &amp; duct clearances.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="code-label font-semibold text-on-surface mb-3">Change Order Incidence</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="bg-surface-alabaster p-3.5 rounded border border-border-steel">
+                  <div class="font-mono text-xs font-semibold text-accent-red mb-1">Industry Average</div>
+                  <p class="text-xs text-on-surface-variant leading-relaxed">4.5% – 7.0% of MEP construction budget lost to coordination blindspots.</p>
+                </div>
+                <div class="bg-surface-container-low p-3.5 rounded border border-secondary/30">
+                  <div class="font-mono text-xs font-semibold text-on-tertiary-container mb-1">{siteConfig.firmName} Target</div>
+                  <p class="text-xs text-on-surface leading-relaxed">Sub-0.5% design-origin change order benchmark through pre-bid clash QA.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-alabaster px-6 py-3 border-t border-border-steel flex items-center justify-between font-mono text-[11px] text-on-surface-variant">
+            <span>ST. LOUIS QA/QC STANDARD</span>
+            <span class="text-secondary font-semibold">VERIFIED SPEC SHEET</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW GRID (Dynamically pulled from src/content/services/) -->
+  <section class="w-full bg-surface-card border-t border-border-steel py-16 lg:py-20">
+    <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <span class="credential-chip text-secondary block mb-2">Technical Disciplines</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-on-surface tracking-tight">
+            Core Engineering Services
+          </h2>
+          <p class="text-base text-on-surface-variant mt-2">
+            Comprehensive mechanical and building systems consulting engineered for institutional, commercial, and high-performance facilities.
+          </p>
+        </div>
+        <a
+          href="/services"
+          class="inline-flex items-center text-sm font-semibold text-secondary hover:text-on-surface transition-colors group shrink-0"
+        >
+          <span>View Detailed Specifications</span>
+          <span class="material-symbols-outlined ml-1 text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((service) => {
+          const isFeatured = Boolean(service.data.featuredDark);
+          return isFeatured ? (
+            <article class="md:col-span-2 bg-gradient-to-br from-primary-container via-slate-heavy to-tertiary-container text-on-primary p-7 rounded-xl border border-slate-heavy shadow-md flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-56 h-56 bg-on-tertiary-container/15 rounded-full blur-3xl pointer-events-none"></div>
+              <div class="relative z-10">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div class="w-11 h-11 rounded-lg bg-on-tertiary-container/20 border border-tertiary-fixed/30 flex items-center justify-center text-tertiary-fixed">
+                    <span class="material-symbols-outlined text-2xl">{service.data.icon}</span>
+                  </div>
+                  {service.data.specBadge && (
+                    <span class="credential-chip bg-on-tertiary-container/20 text-tertiary-fixed border border-tertiary-fixed/30 px-2.5 py-1 rounded">
+                      {service.data.specBadge}
+                    </span>
+                  )}
+                </div>
+                <span class="credential-chip text-secondary-fixed block mb-1.5">
+                  {service.data.disciplineCode ?? `DISCIPLINE // 0${service.data.order}`}
+                </span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-on-primary mb-2.5">
+                  {service.data.title}
+                </h3>
+                <p class="text-sm text-primary-fixed-dim leading-relaxed max-w-2xl">
+                  {service.data.shortSummary}
+                </p>
+              </div>
+              <div class="relative z-10 mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-2">
+                  {(service.data.highlights ?? service.data.deliverables.slice(0, 3)).map((item) => (
+                    <span class="font-mono text-xs text-tertiary-fixed">· {item}</span>
+                  ))}
+                </div>
+                <a
+                  href={`/services#${service.id}`}
+                  class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-secondary-container hover:text-on-primary transition-colors uppercase"
+                >
+                  <span>Explore Capability</span>
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          ) : (
+            <article class="bg-surface-alabaster hover:bg-surface-card p-6 rounded-xl border border-border-steel hover:border-secondary/50 transition-all shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] flex flex-col justify-between group">
+              <div>
+                <div class="w-11 h-11 rounded-lg bg-surface-card border border-border-steel flex items-center justify-center text-secondary mb-4 group-hover:bg-secondary group-hover:text-on-primary transition-colors">
+                  <span class="material-symbols-outlined text-2xl">{service.data.icon}</span>
+                </div>
+                <span class="credential-chip text-on-surface-variant block mb-1.5">
+                  {service.data.disciplineCode ?? `DISCIPLINE // 0${service.data.order}`}
+                </span>
+                <h3 class="font-display text-lg font-bold text-on-surface mb-2">
+                  {service.data.title}
+                </h3>
+                <p class="text-sm text-on-surface-variant leading-relaxed">
+                  {service.data.shortSummary}
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-border-steel flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] text-on-surface-variant truncate">
+                  {(service.data.highlights ?? []).join(' · ') || 'PE Stamped Deliverables'}
+                </span>
+                <a
+                  href={`/services#${service.id}`}
+                  aria-label={`Learn more about ${service.data.title}`}
+                  class="inline-flex items-center text-secondary hover:text-on-surface transition-colors shrink-0"
+                >
+                  <span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE ST. LOUIS LOAD ESTIMATOR (From Stitch Blueprint) -->
+  <LoadEstimator />
+
+  <!-- MARKET SECTORS PREVIEW GRID (Dynamically pulled from src/content/markets/) -->
+  <section class="w-full bg-surface-alabaster py-16 lg:py-20">
+    <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <span class="credential-chip text-secondary block mb-2">Proven Typologies</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-on-surface tracking-tight">
+            Market Sectors &amp; Environments
+          </h2>
+          <p class="text-base text-on-surface-variant mt-2">
+            From sterile laboratory suites to Class-A corporate interiors and heavy industrial plants, our engineering matches the physics of every building typology.
+          </p>
+        </div>
+        <a
+          href="/markets"
+          class="inline-flex items-center text-sm font-semibold text-secondary hover:text-on-surface transition-colors group shrink-0"
+        >
+          <span>Explore All Market Sectors</span>
+          <span class="material-symbols-outlined ml-1 text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {markets.map((market) => {
+          const isWide = Boolean(market.data.featuredWide);
+          return isWide ? (
+            <article class="lg:col-span-2 bg-surface-card rounded-xl border border-border-steel overflow-hidden shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:border-secondary/50 transition-all flex flex-col md:flex-row group">
+              <div class="relative md:w-1/2 h-56 md:h-auto bg-primary-container overflow-hidden">
+                <MarketVisual
+                  image={market.data.image}
+                  title={market.data.title}
+                  sectorCode={market.data.sectorCode}
+                  icon={market.data.icon}
+                  class="group-hover:scale-105 transition-transform duration-300"
+                />
+                <div class="absolute top-3 left-3 bg-secondary text-on-primary credential-chip px-2.5 py-1 rounded">
+                  {market.data.sectorTag ?? 'SECTOR'}
+                </div>
+              </div>
+              <div class="md:w-1/2 p-6 flex flex-col justify-between">
+                <div>
+                  <span class="credential-chip text-secondary block mb-1.5">
+                    {market.data.sectorCode ?? `SECTOR // 0${market.data.order}`}
+                  </span>
+                  <h3 class="font-display text-xl font-bold text-on-surface mb-2">
+                    {market.data.title}
+                  </h3>
+                  <p class="text-sm text-on-surface-variant leading-relaxed mb-4">
+                    {market.data.summary}
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-border-steel flex items-center justify-between font-mono text-xs text-on-surface-variant">
+                  <span>{market.data.complianceBadge ?? 'ASHRAE COMPLIANT'}</span>
+                  <a href={`/markets#${market.id}`} class="text-secondary font-semibold hover:underline">
+                    View Scope →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ) : (
+            <article class="bg-surface-card rounded-xl border border-border-steel overflow-hidden shadow-[0_1px_3px_0_rgba(15,23,42,0.04)] hover:border-secondary/50 transition-all flex flex-col justify-between group">
+              <div>
+                <div class="relative w-full h-48 bg-primary-container overflow-hidden">
+                  <MarketVisual
+                    image={market.data.image}
+                    title={market.data.title}
+                    sectorCode={market.data.sectorCode}
+                    icon={market.data.icon}
+                    class="group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div class="absolute top-3 left-3 bg-slate-heavy/90 text-on-primary credential-chip px-2.5 py-1 rounded">
+                    {market.data.sectorTag ?? 'SECTOR'}
+                  </div>
+                </div>
+                <div class="p-6">
+                  <h3 class="font-display text-lg font-bold text-on-surface mb-1.5">
+                    {market.data.title}
+                  </h3>
+                  <p class="text-sm text-on-surface-variant leading-relaxed">
+                    {market.data.summary}
+                  </p>
+                </div>
+              </div>
+              <div class="px-6 pb-5 pt-3 border-t border-border-steel/70 flex items-center justify-between font-mono text-xs text-on-surface-variant">
+                <span>{market.data.complianceBadge ?? 'ASHRAE COMPLIANT'}</span>
+                <a
+                  href={`/markets#${market.id}`}
+                  class="text-secondary font-semibold hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Details</span>
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ST. LOUIS REGIONAL LICENSURE BANNER -->
+  <section class="w-full bg-slate-heavy text-on-primary py-12">
+    <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 mb-1.5">
+            <span class="material-symbols-outlined text-secondary-container text-xl">verified</span>
+            <span class="credential-chip text-secondary-container">REGIONAL LICENSURE &amp; CERTIFICATION</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-primary">
+            Engineered Locally. Trusted Across the Midwest.
+          </h2>
+          <p class="text-sm text-primary-fixed-dim max-w-xl mt-1.5 leading-relaxed">
+            Headquartered at {siteConfig.address.street}, {siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.postalCode}, our engineers hold active licenses and provide full construction administration across {siteConfig.licensure.states.join(', ')}.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 w-full lg:w-auto">
+          <div class="bg-primary-container p-4 rounded-lg border border-white/10 text-center flex flex-col items-center">
+            <span class="material-symbols-outlined text-secondary-container mb-1.5">engineering</span>
+            <span class="credential-chip text-on-primary">LICENSED P.E.</span>
+            <span class="font-mono text-[11px] text-primary-fixed-dim mt-1">MO · IL · Midwest</span>
+          </div>
+          <div class="bg-primary-container p-4 rounded-lg border border-white/10 text-center flex flex-col items-center">
+            <span class="material-symbols-outlined text-on-tertiary-container mb-1.5">eco</span>
+            <span class="credential-chip text-on-primary">ASHRAE</span>
+            <span class="font-mono text-[11px] text-primary-fixed-dim mt-1">St. Louis Chapter</span>
+          </div>
+          <div class="bg-primary-container p-4 rounded-lg border border-white/10 text-center flex flex-col items-center">
+            <span class="material-symbols-outlined text-tertiary-fixed mb-1.5">workspace_premium</span>
+            <span class="credential-chip text-on-primary">USGBC LEED</span>
+            <span class="font-mono text-[11px] text-primary-fixed-dim mt-1">AP BD+C Staff</span>
+          </div>
+          <div class="bg-primary-container p-4 rounded-lg border border-white/10 text-center flex flex-col items-center">
+            <span class="material-symbols-outlined text-secondary-fixed mb-1.5">domain</span>
+            <span class="credential-chip text-on-primary">AIA ST. LOUIS</span>
+            <span class="font-mono text-[11px] text-primary-fixed-dim mt-1">Allied Member</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRE-FOOTER CTA BANNER -->
+  <section class="w-full bg-surface-card py-16">
+    <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto">
+      <div class="bg-surface-alabaster border border-border-steel rounded-2xl p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="max-w-2xl relative z-10">
+          <div class="flex flex-wrap items-center gap-2.5 mb-3">
+            <span class="credential-chip bg-slate-heavy text-on-primary px-2.5 py-1 rounded">
+              RFP &amp; PRE-CONSTRUCTION DESK
+            </span>
+            <span class="credential-chip text-secondary">GREATER ST. LOUIS REGION</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight leading-tight">
+            Ready to engineer your next project in Greater St. Louis?
+          </h2>
+          <p class="text-base text-on-surface-variant mt-2.5 leading-relaxed">
+            Partner with mechanical engineers who think like builders and design with architectural fidelity. Connect directly with our St. Louis principals to discuss schematic scopes, energy audits, or upcoming RFPs.
+          </p>
+        </div>
+        <div class="shrink-0 relative z-10 w-full md:w-auto">
+          <a
+            href="/contact"
+            class="w-full md:w-auto inline-flex items-center justify-center bg-slate-heavy hover:bg-secondary text-on-primary text-xs sm:text-sm font-bold px-7 py-4 rounded uppercase tracking-wider transition-colors group"
+          >
+            <span>Start a Project</span>
+            <span class="material-symbols-outlined ml-2 text-base transition-transform group-hover:translate-x-1">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

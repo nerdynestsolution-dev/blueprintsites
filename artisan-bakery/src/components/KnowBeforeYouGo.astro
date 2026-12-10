@@ -1,0 +1,489 @@
+---
+import siteConfig from '../data/siteConfig.json';
+---
+
+<section id="orders" class="w-full py-14 sm:py-20 bg-cardstock/70 border-y border-hairline">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+    <!-- Section Heading -->
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.12em] text-terracotta">
+        Know Before You Go
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-bold mt-1.5">
+        Counter Essentials &amp; Pre-Orders
+      </h2>
+      <p class="text-mocha text-sm sm:text-base mt-2">
+        Everything to know before stepping up to our artisan bakery &amp; carryout counter at {siteConfig.business.address.full}.
+      </p>
+    </div>
+
+    <!-- 3 Essential Policy Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <!-- Card 1: Cash or Check Only -->
+      <div class="bg-flour p-6 sm:p-7 rounded-lg border border-hairline shadow-[var(--shadow-card)] flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-full bg-terracotta-tint text-terracotta-deep flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <circle cx="12" cy="12" r="2.5" />
+              <path d="M6 12h.01M18 12h.01" />
+            </svg>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-terracotta-tint text-terracotta-deep text-[11px] font-bold uppercase tracking-[0.08em] mb-2">
+            Important Notice
+          </span>
+          <h3 class="font-serif text-xl font-bold text-espresso">
+            {siteConfig.policies.paymentShort}
+          </h3>
+          <p class="text-sm text-mocha mt-2 leading-relaxed">
+            {siteConfig.policies.paymentDetail}
+          </p>
+        </div>
+        <div class="pt-5 mt-5 border-t border-hairline/70 flex items-center gap-1.5 text-terracotta-deep text-xs font-bold uppercase tracking-wider">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span>No Credit or Debit Cards Accepted</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Carryout Counter Only -->
+      <div class="bg-flour p-6 sm:p-7 rounded-lg border border-hairline shadow-[var(--shadow-card)] flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-full bg-olive-tint text-olive-deep flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-olive-tint text-olive-deep text-[11px] font-bold uppercase tracking-[0.08em] mb-2">
+            Walk-Up Counter
+          </span>
+          <h3 class="font-serif text-xl font-bold text-espresso">
+            {siteConfig.policies.serviceStyleShort}
+          </h3>
+          <p class="text-sm text-mocha mt-2 leading-relaxed">
+            {siteConfig.policies.serviceStyleDetail}
+          </p>
+        </div>
+        <div class="pt-5 mt-5 border-t border-hairline/70 flex items-center gap-1.5 text-olive-deep text-xs font-bold uppercase tracking-wider">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span>No Dine-In Seating • Boxed to Go</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Custom Cakes & Large Tray Orders -->
+      <div class="bg-flour p-6 sm:p-7 rounded-lg border border-hairline shadow-[var(--shadow-card)] flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-full bg-amber-tint text-amber-deep flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded bg-amber-tint text-amber-deep text-[11px] font-bold uppercase tracking-[0.08em] mb-2">
+            Phone or Request Form
+          </span>
+          <h3 class="font-serif text-xl font-bold text-espresso">
+            Custom Cakes &amp; Cookie Trays
+          </h3>
+          <p class="text-sm text-mocha mt-2 leading-relaxed">
+            Planning a wedding, birthday, family supper, or holiday gathering? Call our counter or submit a pre-order request below.
+          </p>
+        </div>
+        <div class="pt-5 mt-5 border-t border-hairline/70 flex flex-wrap items-center justify-between gap-2">
+          <a
+            href={siteConfig.business.phone.href}
+            class="inline-flex items-center gap-1.5 text-sm font-bold text-terracotta hover:text-terracotta-deep transition-colors"
+          >
+            <span>Call {siteConfig.business.phone.display}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="#preorder-form"
+            class="text-xs font-bold uppercase tracking-wider text-olive-deep hover:underline"
+          >
+            Pre-Order Form ↓
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dedicated Special Order Module: Call Directly + Formspree Pre-Order Request Form -->
+    <div id="preorder-form" class="heritage-frame bg-flour rounded-lg p-6 sm:p-9 lg:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Column: What You Can Pre-Order + Direct Call Option -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-terracotta-tint text-terracotta-deep text-[11px] font-bold uppercase tracking-[0.1em] mb-3">
+              <span>Special &amp; Holiday Pre-Orders</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso leading-tight">
+              {siteConfig.customOrders.headline}
+            </h3>
+            <p class="text-mocha text-sm sm:text-base mt-2.5 leading-relaxed">
+              {siteConfig.customOrders.subheadline}
+            </p>
+          </div>
+
+          <!-- Direct Phone Call Card -->
+          <div class="bg-cardstock rounded-lg p-5 sm:p-6 border border-hairline flex flex-col gap-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-[0.1em] text-olive-deep">
+                Fastest Option • Speak With Us
+              </span>
+              <span class="px-2 py-0.5 rounded bg-flour border border-hairline text-[10px] font-bold uppercase tracking-wider text-mocha">
+                Tue–Sat
+              </span>
+            </div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-terracotta-deep leading-none">
+              {siteConfig.business.phone.display}
+            </p>
+            <p class="text-xs sm:text-[13px] text-mocha leading-relaxed">
+              {siteConfig.customOrders.leadTimeNote}
+            </p>
+            <a
+              href={siteConfig.business.phone.href}
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-terracotta hover:bg-terracotta-deep text-flour rounded font-semibold text-sm shadow-[0_4px_12px_rgba(152,50,36,0.26)] transition-all hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>Call to Order: {siteConfig.business.phone.display}</span>
+            </a>
+          </div>
+
+          <!-- Popular Pre-Order Categories -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+            {siteConfig.customOrders.items.map((orderItem) => (
+              <div class="p-3.5 rounded bg-cream border border-hairline/90">
+                <h4 class="font-serif text-base font-bold text-espresso">
+                  {orderItem.title}
+                </h4>
+                <p class="text-xs sm:text-[13px] text-mocha mt-1 leading-relaxed">
+                  {orderItem.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right Column: Formspree Pre-Order Request Form -->
+        <div class="lg:col-span-7 bg-cream rounded-lg p-5 sm:p-7 border border-hairline">
+          <div class="pb-4 mb-5 border-b border-hairline">
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-olive-deep">
+              Online Request Form
+            </span>
+            <h4 class="font-serif text-xl sm:text-2xl font-bold text-espresso mt-0.5">
+              Submit a Bakery Pre-Order Request
+            </h4>
+            <p class="text-xs sm:text-sm text-mocha mt-1">
+              No online payment is collected. After you submit, we will contact you by phone to confirm your order and pickup time.
+            </p>
+          </div>
+
+          <!-- Success State Banner -->
+          <div
+            id="preorder-success"
+            class="hidden mb-5 p-5 rounded-lg bg-olive-tint border border-olive/40 text-espresso"
+            role="status"
+            aria-live="polite"
+          >
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-olive text-flour flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <div>
+                <h5 class="font-serif text-lg font-bold text-espresso">
+                  Pre-Order Request Received!
+                </h5>
+                <p class="text-sm text-mocha mt-1 leading-relaxed">
+                  Thank you for contacting {siteConfig.business.name}. Our counter staff will call you during bakery hours ({siteConfig.hours.summary}) to confirm your order details and pickup time. Remember to bring <strong>cash or check</strong> at pickup.
+                </p>
+                <button
+                  type="button"
+                  id="preorder-reset-btn"
+                  class="mt-3 text-xs font-bold uppercase tracking-wider text-terracotta-deep hover:underline cursor-pointer"
+                >
+                  Submit another request →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error State Banner -->
+          <div
+            id="preorder-error"
+            class="hidden mb-5 p-4 rounded-lg bg-terracotta-tint border border-terracotta/40 text-terracotta-deep text-sm"
+            role="alert"
+            aria-live="assertive"
+          >
+            We couldn’t send your request right now. Please try again or call us directly at{' '}
+            <a href={siteConfig.business.phone.href} class="font-bold underline">
+              {siteConfig.business.phone.display}
+            </a>.
+          </div>
+
+          <form
+            id="bakery-preorder-form"
+            action={siteConfig.customOrders.formspreeEndpoint}
+            method="POST"
+            class="space-y-4"
+          >
+            <!-- Formspree / Demo Metadata & Honeypot -->
+            <input type="hidden" name="_subject" value={`${siteConfig.business.name} — New Pre-Order Request`} />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+            <!-- Name & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="order-name" class="block text-xs font-bold uppercase tracking-[0.06em] text-espresso mb-1.5">
+                  Full Name <span class="text-terracotta">*</span>
+                </label>
+                <input
+                  id="order-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Alex Morgan"
+                  class="w-full px-3.5 py-2.5 rounded bg-flour border border-hairline text-sm text-espresso placeholder:text-stone/75 shadow-[inset_0_1px_2px_rgba(44,30,22,0.06)] focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-amber/30 transition"
+                />
+              </div>
+
+              <div>
+                <label for="order-phone" class="block text-xs font-bold uppercase tracking-[0.06em] text-espresso mb-1.5">
+                  Phone Number <span class="text-terracotta">*</span>
+                </label>
+                <input
+                  id="order-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder="(314) 555-0100"
+                  class="w-full px-3.5 py-2.5 rounded bg-flour border border-hairline text-sm text-espresso placeholder:text-stone/75 shadow-[inset_0_1px_2px_rgba(44,30,22,0.06)] focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-amber/30 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Email & Order Category -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="order-email" class="block text-xs font-bold uppercase tracking-[0.06em] text-espresso mb-1.5">
+                  Email Address <span class="text-terracotta">*</span>
+                </label>
+                <input
+                  id="order-email"
+                  name="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="info@yourcompanyname.com"
+                  class="w-full px-3.5 py-2.5 rounded bg-flour border border-hairline text-sm text-espresso placeholder:text-stone/75 shadow-[inset_0_1px_2px_rgba(44,30,22,0.06)] focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-amber/30 transition"
+                />
+              </div>
+
+              <div>
+                <label for="order-category" class="block text-xs font-bold uppercase tracking-[0.06em] text-espresso mb-1.5">
+                  Order Type <span class="text-terracotta">*</span>
+                </label>
+                <select
+                  id="order-category"
+                  name="order_type"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded bg-flour border border-hairline text-sm text-espresso shadow-[inset_0_1px_2px_rgba(44,30,22,0.06)] focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-amber/30 transition"
+                >
+                  <option value="">Select a bakery specialty…</option>
+                  <option value="Custom Birthday / Celebration Cake">Custom Birthday / Celebration Cake</option>
+                  <option value="Wedding Cake Inquiry">Wedding Cake Inquiry</option>
+                  <option value="Italian Cookie Tray (By the Pound)">Italian Cookie Tray (By the Pound)</option>
+                  <option value="Cannoli & Italian Pastry Box">Cannoli &amp; Italian Pastry Box</option>
+                  <option value="Gooey Butter Cake & Coffee Cakes">Gooey Butter Cake &amp; Coffee Cakes</option>
+                  <option value="Fresh Italian Breads & Dinner Rolls">Fresh Italian Breads &amp; Dinner Rolls</option>
+                  <option value="Seasonal / Holiday Pre-Order">Seasonal / Holiday Pre-Order</option>
+                  <option value="Mixed Bakery Order">Mixed Bakery Order</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Preferred Pickup Date & Window -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="order-date" class="block text-xs font-bold uppercase tracking-[0.06em] text-espresso mb-1.5">
+                  Preferred Pickup Date <span class="text-terracotta">*</span>
+                </label>
+                <input
+                  id="order-date"
+                  name="pickup_date"
+                  type="date"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded bg-flour border border-hairline text-sm text-espresso shadow-[inset_0_1px_2px_rgba(44,30,22,0.06)] focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-amber/30 transition"
+                />
+                <p id="closed-day-warning" class="hidden text-xs font-semibold text-terracotta-deep mt-1.5">
+                  We are closed Sundays &amp; Mondays. Please choose a Tuesday–Saturday pickup date.
+                </p>
+              </div>
+
+              <div>
+                <label for="order-window" class="block text-xs font-bold uppercase tracking-[0.06em] text-espresso mb-1.5">
+                  Preferred Pickup Time <span class="text-terracotta">*</span>
+                </label>
+                <select
+                  id="order-window"
+                  name="pickup_window"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded bg-flour border border-hairline text-sm text-espresso shadow-[inset_0_1px_2px_rgba(44,30,22,0.06)] focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-amber/30 transition"
+                >
+                  <option value="Morning (8:00 AM – 11:00 AM)">Morning (8:00 AM – 11:00 AM)</option>
+                  <option value="Midday (11:00 AM – 2:00 PM)">Midday (11:00 AM – 2:00 PM)</option>
+                  <option value="Afternoon (2:00 PM – 4:00 PM)">Afternoon (2:00 PM – 4:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Order Details Textarea -->
+            <div>
+              <label for="order-details" class="block text-xs font-bold uppercase tracking-[0.06em] text-espresso mb-1.5">
+                Items, Quantities &amp; Special Instructions <span class="text-terracotta">*</span>
+              </label>
+              <textarea
+                id="order-details"
+                name="order_details"
+                rows="4"
+                required
+                placeholder="Example: 2 dozen Cannoli (1 doz traditional, 1 doz chocolate chip), 2 lb assorted Italian cookie tray with rainbow cookies & fig cucidati, and 1 Classic STL Gooey Butter Cake. For custom cakes, please include guest count, flavor, and inscription."
+                class="w-full px-3.5 py-2.5 rounded bg-flour border border-hairline text-sm text-espresso placeholder:text-stone/75 shadow-[inset_0_1px_2px_rgba(44,30,22,0.06)] focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-amber/30 transition resize-y"
+              ></textarea>
+            </div>
+
+            <!-- Cash or Check Policy Acknowledgment -->
+            <div class="p-3.5 rounded bg-flour border border-hairline flex items-start gap-3">
+              <input
+                id="order-cash-check"
+                name="cash_or_check_acknowledged"
+                type="checkbox"
+                value="Yes"
+                required
+                class="mt-0.5 w-4 h-4 rounded-sm accent-terracotta border-hairline cursor-pointer shrink-0"
+              />
+              <label for="order-cash-check" class="text-xs sm:text-[13px] text-mocha leading-relaxed cursor-pointer">
+                I understand this is a pre-order request pending confirmation by {siteConfig.business.name}, and that <strong class="text-terracotta-deep">payment at counter pickup is Cash or Check Only</strong> (no credit/debit cards).
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <button
+                id="preorder-submit-btn"
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-olive hover:bg-olive-deep text-flour rounded font-semibold text-sm sm:text-[15px] shadow-[0_3px_10px_rgba(70,88,69,0.25)] transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              >
+                <span id="preorder-submit-label">Send Pre-Order Request</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <p class="text-xs text-mocha">
+                Need it sooner? Call <a href={siteConfig.business.phone.href} class="font-bold text-terracotta hover:underline">{siteConfig.business.phone.display}</a>.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('bakery-preorder-form') as HTMLFormElement | null;
+  const dateInput = document.getElementById('order-date') as HTMLInputElement | null;
+  const closedWarning = document.getElementById('closed-day-warning');
+  const submitBtn = document.getElementById('preorder-submit-btn') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('preorder-submit-label');
+  const successBox = document.getElementById('preorder-success');
+  const errorBox = document.getElementById('preorder-error');
+  const resetBtn = document.getElementById('preorder-reset-btn');
+
+  // Set minimum pickup date to tomorrow (local date)
+  if (dateInput) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const yyyy = tomorrow.getFullYear();
+    const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+    const dd = String(tomorrow.getDate()).padStart(2, '0');
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+    const validateOpenDay = () => {
+      if (!dateInput.value) {
+        closedWarning?.classList.add('hidden');
+        dateInput.setCustomValidity('');
+        return true;
+      }
+      const [y, m, d] = dateInput.value.split('-').map(Number);
+      const dayOfWeek = new Date(y, m - 1, d).getDay(); // 0 = Sun, 1 = Mon
+      const isClosed = dayOfWeek === 0 || dayOfWeek === 1;
+      closedWarning?.classList.toggle('hidden', !isClosed);
+      dateInput.setCustomValidity(
+        isClosed ? 'We are closed Sundays and Mondays. Please choose a Tuesday–Saturday pickup date.' : ''
+      );
+      return !isClosed;
+    };
+
+    dateInput.addEventListener('change', validateOpenDay);
+    dateInput.addEventListener('input', validateOpenDay);
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    errorBox?.classList.add('hidden');
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending Request…';
+
+    try {
+      const actionAttr = form.getAttribute('action') ?? '';
+      if (actionAttr.startsWith('#')) {
+        form.reset();
+        form.classList.add('hidden');
+        closedWarning?.classList.add('hidden');
+        successBox?.classList.remove('hidden');
+        return;
+      }
+
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        form.reset();
+        form.classList.add('hidden');
+        closedWarning?.classList.add('hidden');
+        successBox?.classList.remove('hidden');
+      } else {
+        errorBox?.classList.remove('hidden');
+      }
+    } catch {
+      errorBox?.classList.remove('hidden');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send Pre-Order Request';
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    successBox?.classList.add('hidden');
+    errorBox?.classList.add('hidden');
+    form?.classList.remove('hidden');
+  });
+</script>

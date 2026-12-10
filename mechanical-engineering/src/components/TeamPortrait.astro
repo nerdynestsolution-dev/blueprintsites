@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  headshot?: ImageMetadata;
+  name: string;
+  credentials: string;
+  department: string;
+  class?: string;
+}
+
+const { headshot, name, credentials, department, class: className = '' } = Astro.props;
+
+const initials = name
+  .split(' ')
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((part) => part[0]?.toUpperCase() ?? '')
+  .join('');
+---
+
+{headshot ? (
+  <Image
+    src={headshot}
+    alt={`${name}, ${credentials}`}
+    width={600}
+    height={450}
+    class={`w-full h-full object-cover object-top ${className}`}
+  />
+) : (
+  <div
+    class={`w-full h-full bg-primary-container relative flex flex-col items-center justify-center p-6 text-center overflow-hidden ${className}`}
+    role="img"
+    aria-label={`Portrait placeholder for ${name}, ${credentials}`}
+  >
+    <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id={`grid-${initials}`} width="28" height="28" patternUnits="userSpaceOnUse">
+          <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#5bb8fe" stroke-width="1" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill={`url(#grid-${initials})`} />
+    </svg>
+    <div class="relative z-10 w-24 h-24 rounded-full bg-slate-heavy border-2 border-secondary-container/70 flex items-center justify-center mb-3 shadow-md">
+      <span class="font-display text-3xl font-extrabold text-on-primary tracking-tight">{initials}</span>
+    </div>
+    <span class="relative z-10 credential-chip text-tertiary-fixed bg-slate-heavy/90 px-2.5 py-1 rounded border border-secondary-container/30">
+      {credentials}
+    </span>
+    <span class="relative z-10 font-mono text-[10px] text-primary-fixed-dim uppercase tracking-widest mt-2">
+      {department}
+    </span>
+  </div>
+)}

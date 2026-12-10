@@ -1,0 +1,123 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import siteConfig from '../data/siteConfig.json';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title === siteConfig.firmName
+  ? `${siteConfig.firmName} | Mechanical Engineering & Consulting Firm`
+  : `${title} | ${siteConfig.firmName} — Mechanical Engineering & Consulting Firm`;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": ["ProfessionalService", "EngineeringFirm"],
+  "name": siteConfig.firmName,
+  "alternateName": siteConfig.shortSubtitle,
+  "description": siteConfig.description,
+  "url": siteConfig.siteUrl,
+  "telephone": siteConfig.contact.phoneHref,
+  "email": siteConfig.contact.email,
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "St. Louis, MO"
+    },
+    {
+      "@type": "State",
+      "name": "Missouri"
+    },
+    {
+      "@type": "State",
+      "name": "Illinois"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": siteConfig.address.street,
+    "addressLocality": siteConfig.address.city,
+    "addressRegion": siteConfig.address.state,
+    "postalCode": siteConfig.address.postalCode,
+    "addressCountry": siteConfig.address.country
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": siteConfig.address.coordinates.lat,
+    "longitude": siteConfig.address.coordinates.lng
+  },
+  "sameAs": [siteConfig.social.instagram],
+  "knowsAbout": [
+    "Mechanical Engineering",
+    "HVAC Engineering Design",
+    "Building Information Modeling (Revit)",
+    "Energy Audits & Retro-Commissioning",
+    "Sustainable Building Design",
+    "St. Louis BEPS Compliance"
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteConfig.firmName} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Local SEO Geo Tags -->
+    <meta name="geo.region" content="US-MO" />
+    <meta name="geo.placename" content="St. Louis" />
+    <meta name="geo.position" content={`${siteConfig.address.coordinates.lat};${siteConfig.address.coordinates.lng}`} />
+
+    <!-- Typography & Technical Icon Set -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0"
+      rel="stylesheet"
+    />
+
+    <!-- EngineeringFirm / ProfessionalService JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class="bg-surface-alabaster text-on-surface font-sans antialiased flex flex-col min-h-screen">
+    <Navbar />
+    <main class="w-full pt-20 flex-1 bg-surface-alabaster">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

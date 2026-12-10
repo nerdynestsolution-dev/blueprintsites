@@ -1,0 +1,264 @@
+---
+import { Menu, X, ShoppingBag, MapPin, Phone, Tv, Flame } from '@lucide/astro';
+import specialsData from '../data/specials.json';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/menu', label: 'Menu & Drinks' },
+  { href: '/calendar', label: 'Calendar' },
+  { href: '/private-events', label: 'Private Events' },
+  { href: '/gallery', label: 'Photo Gallery' },
+  { href: '/hours-location', label: 'Hours & Location' },
+  { href: '/jobs', label: 'Jobs' },
+];
+
+const isActive = (href: string) => {
+  if (href.startsWith('http')) return false;
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+
+<!-- Top Ticker Bar -->
+<div class="bg-mizzou-gold text-mizzou-black text-xs sm:text-sm font-bold py-2 px-3 sm:px-4 border-b border-black/15">
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-2">
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 text-center sm:text-left leading-snug">
+      <span class="inline-flex items-center gap-1 bg-mizzou-black text-mizzou-gold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider font-extrabold shrink-0">
+        <Tv class="w-3.5 h-3.5" /> 54+ HD TVs
+      </span>
+      <span class="text-[11px] sm:text-xs md:text-sm font-extrabold">
+        🏆 Sports Bar &amp; Watch Party Venue • NFL Sunday Ticket &amp; RedZone • Full Game Sound!
+      </span>
+    </div>
+    <div class="hidden xl:flex items-center gap-3 text-xs font-extrabold uppercase tracking-wide shrink-0">
+      <a href="/hours-location" class="hover:underline flex items-center gap-1 whitespace-nowrap">
+        <MapPin class="w-3.5 h-3.5" /> 123 Main Street, St. Louis
+      </a>
+      <span>•</span>
+      <a href="tel:+13145550100" class="hover:underline flex items-center gap-1 whitespace-nowrap">
+        <Phone class="w-3.5 h-3.5" /> (314) 555-0100
+      </a>
+      <span>•</span>
+      <a href="/menu#happy-hour-specials" class="hover:underline flex items-center gap-1 whitespace-nowrap">
+        <Flame class="w-3.5 h-3.5" /> M–F Happy Hour 3–6 PM
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Main Navigation -->
+<header class="sticky top-0 z-50 bg-mizzou-black/95 backdrop-blur-md border-b border-mizzou-gold/25 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[5rem] py-2.5 flex items-center justify-between gap-3 xl:gap-6">
+    <!-- Brand Logo with Subtle Tiger Claw / Mascot Badge Styling -->
+    <a
+      href="/"
+      class="group flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mizzou-gold rounded-lg"
+      aria-label="Your Company Name Home"
+    >
+      <div class="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-gradient-to-br from-mizzou-slate900 to-mizzou-black border-2 border-mizzou-gold flex items-center justify-center shadow-gold-glow group-hover:scale-105 transition-transform">
+        <!-- Tiger Claw SVG Emblem -->
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-mizzou-gold" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M10 11C13 20 14 29 16 38" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M20 8C22.5 19 23.5 29 24.5 40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M30 10C31.5 20 32 29 32.5 38" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M38 15C39 22 39 28 39 34" stroke="#FDB813" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+        <span class="absolute -bottom-1 -right-1 bg-mizzou-gold text-mizzou-black text-[9px] font-black px-1 rounded uppercase tracking-tighter leading-tight shadow">
+          STL
+        </span>
+      </div>
+      <div class="shrink-0">
+        <div class="flex items-center">
+          <span class="font-display text-xl sm:text-2xl xl:text-3xl font-bold uppercase tracking-wider text-white group-hover:text-mizzou-gold transition-colors whitespace-nowrap leading-none">
+            Your Company <span class="text-mizzou-gold">Name</span>
+          </span>
+        </div>
+        <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-gray-400 font-semibold mt-1 whitespace-nowrap">
+          Sports Bar &amp; Watch Party Venue
+        </p>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <nav class="hidden xl:flex items-center gap-0.5 2xl:gap-1" aria-label="Main Navigation">
+      {navLinks.map((link) => {
+        const active = isActive(link.href);
+        return (
+          <a
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+            class:list={[
+              'px-2 2xl:px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wide whitespace-nowrap transition-all duration-150',
+              active
+                ? 'bg-mizzou-gold/15 text-mizzou-gold border border-mizzou-gold/40'
+                : 'text-gray-200 hover:text-mizzou-gold hover:bg-white/5',
+            ]}
+            aria-current={active ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Primary Header CTA + Mobile Menu Button -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <a
+        href="#order-demo"
+        class="hidden sm:inline-flex items-center gap-2 bg-mizzou-gold hover:bg-mizzou-athletic text-mizzou-black font-display font-bold uppercase tracking-wider text-sm xl:text-base px-4 xl:px-5 py-2.5 rounded-lg shadow-gold-glow hover:shadow-gold-glow-lg hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap"
+      >
+        <ShoppingBag class="w-4 h-4 stroke-[2.5] shrink-0" />
+        <span>Order Now</span>
+      </a>
+
+      <!-- Mobile Hamburger Trigger -->
+      <button
+        id="mobile-menu-open"
+        type="button"
+        class="xl:hidden inline-flex items-center justify-center p-2.5 rounded-lg bg-mizzou-slate800 text-mizzou-gold border border-mizzou-gold/30 hover:bg-mizzou-slate700 focus:outline-none focus:ring-2 focus:ring-mizzou-gold"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <Menu class="w-6 h-6" id="menu-icon-open" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Slide-Out Drawer -->
+<div
+  id="mobile-drawer"
+  class="fixed inset-0 z-50 hidden xl:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Mobile Navigation Drawer"
+>
+  <!-- Backdrop -->
+  <div id="mobile-menu-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+  <!-- Drawer Panel -->
+  <div class="fixed inset-y-0 right-0 w-full max-w-xs bg-mizzou-slate900 border-l border-mizzou-gold/30 shadow-2xl flex flex-col justify-between p-6 overflow-y-auto">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <span class="font-display text-xl font-bold uppercase tracking-wider text-white">
+          Your Company <span class="text-mizzou-gold">Name</span>
+        </span>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          class="p-2 rounded-lg bg-mizzou-slate800 text-gray-300 hover:text-mizzou-gold border border-white/10"
+          aria-label="Close navigation menu"
+        >
+          <X class="w-6 h-6" />
+        </button>
+      </div>
+
+      <!-- Mobile Nav Links with large thumb-friendly targets -->
+      <nav class="mt-6 flex flex-col gap-2" aria-label="Mobile Navigation">
+        {navLinks.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class:list={[
+                'flex items-center justify-between px-4 py-3.5 rounded-xl font-display text-lg uppercase tracking-wider transition-colors',
+                active
+                  ? 'bg-mizzou-gold text-mizzou-black font-bold'
+                  : 'text-white hover:bg-mizzou-slate800 hover:text-mizzou-gold border border-white/5',
+              ]}
+            >
+              <span>{link.label}</span>
+              <span class="text-xs opacity-75">{link.external ? '↗' : '→'}</span>
+            </a>
+          );
+        })}
+      </nav>
+    </div>
+
+    <!-- Drawer Footer CTA & Quick Info -->
+    <div class="mt-8 pt-6 border-t border-white/10 space-y-4">
+      <a
+        href="#order-demo"
+        class="w-full flex items-center justify-center gap-2 bg-mizzou-gold hover:bg-mizzou-athletic text-mizzou-black font-display font-bold uppercase tracking-wider text-lg py-3.5 px-5 rounded-xl shadow-gold-glow"
+      >
+        <ShoppingBag class="w-5 h-5 stroke-[2.5]" />
+        <span>Order Online</span>
+      </a>
+
+      <div class="bg-mizzou-black/70 rounded-xl p-4 border border-white/10 text-xs text-gray-300 space-y-2">
+        <p class="font-bold text-mizzou-gold uppercase tracking-wider">📍 St. Louis, MO</p>
+        <p>{specialsData.location.fullAddress}</p>
+        <p>
+          <a href="tel:+13145550100" class="inline-flex items-center gap-1.5 text-mizzou-gold font-bold hover:underline">
+            <Phone class="w-3.5 h-3.5" />
+            <span>(314) 555-0100</span>
+          </a>
+        </p>
+        <p class="text-gray-400">54+ HD Screens • Full Game Audio • All Major Cards Accepted</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Persistent Sticky Bottom CTA Bar on Mobile (3 Dedicated Actions: Order, Call, Directions) -->
+<div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-mizzou-black/95 backdrop-blur-md border-t-2 border-mizzou-gold px-2.5 py-2 shadow-2xl">
+  <div class="grid grid-cols-3 gap-2 max-w-md mx-auto">
+    <a
+      href="#order-demo"
+      class="flex items-center justify-center gap-1.5 bg-mizzou-gold text-mizzou-black font-display font-bold uppercase tracking-wider text-xs py-3 px-2 rounded-lg shadow-gold-glow"
+    >
+      <ShoppingBag class="w-3.5 h-3.5 stroke-[2.5] shrink-0" />
+      <span>Order</span>
+    </a>
+    <a
+      href="tel:+13145550100"
+      class="flex items-center justify-center gap-1.5 bg-mizzou-slate800 text-white border border-mizzou-gold/50 font-display font-bold uppercase tracking-wider text-xs py-3 px-2 rounded-lg"
+    >
+      <Phone class="w-3.5 h-3.5 text-mizzou-gold shrink-0" />
+      <span>Call Us</span>
+    </a>
+    <a
+      href={specialsData.location.googleMapsDirectionsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center justify-center gap-1.5 bg-mizzou-slate800 text-white border border-mizzou-gold/50 font-display font-bold uppercase tracking-wider text-xs py-3 px-2 rounded-lg"
+    >
+      <MapPin class="w-3.5 h-3.5 text-mizzou-gold shrink-0" />
+      <span>Directions</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
+  const drawer = document.getElementById('mobile-drawer');
+
+  function toggleMenu(show: boolean) {
+    if (!drawer || !openBtn) return;
+    if (show) {
+      drawer.classList.remove('hidden');
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    } else {
+      drawer.classList.add('hidden');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  }
+
+  openBtn?.addEventListener('click', () => toggleMenu(true));
+  closeBtn?.addEventListener('click', () => toggleMenu(false));
+  backdrop?.addEventListener('click', () => toggleMenu(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleMenu(false);
+  });
+</script>

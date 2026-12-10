@@ -1,0 +1,308 @@
+---
+import siteConfig from '../data/siteConfig.json';
+const currentYear = new Date().getFullYear();
+---
+
+<!-- Location, Hours & Interactive Google Map -->
+<section id="visit" class="w-full py-14 sm:py-20 bg-cream">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+    <!-- Section Heading -->
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.12em] text-terracotta">
+        Plan Your Counter Visit
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-bold mt-1.5">
+        Visit Our Counter
+      </h2>
+      <p class="text-mocha text-sm sm:text-base mt-2">
+        Located in {siteConfig.business.address.city} at {siteConfig.business.address.full}.
+      </p>
+    </div>
+
+    <!-- Split Card: Details + Live Google Map Embed -->
+    <div class="bg-flour rounded-lg border border-hairline shadow-[var(--shadow-elevated)] overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left: Practical Counter Details -->
+        <div class="lg:col-span-5 p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-7 bg-flour">
+          <div class="flex flex-col gap-5">
+            <!-- Address -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-terracotta-tint text-terracotta-deep flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-espresso">Counter Address</h3>
+                <address class="not-italic text-sm text-mocha mt-0.5 leading-relaxed">
+                  {siteConfig.business.address.street}<br />
+                  {siteConfig.business.address.city}, {siteConfig.business.address.state} {siteConfig.business.address.zip}<br />
+                  <span class="text-terracotta-deep font-semibold">
+                    {siteConfig.business.shortTagline}
+                  </span>
+                </address>
+              </div>
+            </div>
+
+            <!-- Hours Table -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-olive-tint text-olive-deep flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div class="w-full">
+                <h3 class="font-serif text-lg font-bold text-espresso">Bakery Hours</h3>
+                <table class="w-full text-sm mt-1.5 border-collapse" aria-label={`${siteConfig.business.name} operating hours`}>
+                  <tbody>
+                    {siteConfig.hours.schedule.map((row) => (
+                      <tr class="border-b border-hairline/70 last:border-b-0">
+                        <td class="py-1.5 pr-3 font-semibold text-espresso">{row.days}</td>
+                        <td class={`py-1.5 text-right font-semibold ${row.isOpen ? 'text-olive-deep' : 'text-terracotta-deep'}`}>
+                          {row.hours}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="text-xs italic text-mocha mt-2">
+                  {siteConfig.hours.holidayNote}
+                </p>
+              </div>
+            </div>
+
+            <!-- Telephone -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-amber-tint text-amber-deep flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-espresso">Phone &amp; Special Orders</h3>
+                <a
+                  href={siteConfig.business.phone.href}
+                  class="inline-block text-base font-bold text-terracotta hover:text-terracotta-deep hover:underline mt-0.5"
+                >
+                  {siteConfig.business.phone.display}
+                </a>
+                <p class="text-xs text-mocha mt-0.5">
+                  Call ahead for custom cakes, cookie trays, and holiday orders.
+                </p>
+              </div>
+            </div>
+
+            <!-- Payment & Counter Note -->
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-cardstock text-espresso flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="6" width="20" height="12" rx="2" />
+                  <circle cx="12" cy="12" r="2.5" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-serif text-lg font-bold text-espresso">Payment &amp; Counter</h3>
+                <p class="text-sm text-mocha mt-0.5">
+                  <strong class="text-terracotta-deep font-semibold">{siteConfig.policies.paymentShort}</strong> (no cards). Carryout counter only — no dine-in seating.
+                </p>
+                <p class="text-xs text-mocha mt-1">{siteConfig.policies.parkingNote}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Google Maps Button -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a
+              href={siteConfig.business.links.googleMaps}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-terracotta hover:bg-terracotta-deep text-flour rounded font-semibold text-sm shadow-[0_4px_12px_rgba(152,50,36,0.26)] transition-all hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11" />
+              </svg>
+              <span>Open in Google Maps</span>
+            </a>
+            <a
+              href={siteConfig.business.phone.href}
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-cardstock hover:bg-cardstock-deep text-espresso border border-hairline rounded font-semibold text-sm transition-colors"
+            >
+              <span>Call Bakery</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Google Map Embed -->
+        <div class="lg:col-span-7 relative min-h-[380px] sm:min-h-[440px] bg-cardstock border-t lg:border-t-0 lg:border-l border-hairline flex flex-col">
+          <iframe
+            title={`Interactive Google Map showing ${siteConfig.business.name} at ${siteConfig.business.address.full}`}
+            src={siteConfig.business.links.googleMapsEmbed}
+            class="w-full flex-1 min-h-[380px] sm:min-h-[440px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+
+          <!-- Floating Landmark Footer Bar -->
+          <div class="bg-flour/95 backdrop-blur-sm border-t border-hairline px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-terracotta block">
+                {siteConfig.business.name} • {siteConfig.business.address.city}, {siteConfig.business.address.state}
+              </span>
+              <p class="font-serif font-bold text-espresso text-base">
+                {siteConfig.business.address.full}
+              </p>
+              <p class="text-xs text-mocha">{siteConfig.business.address.crossStreets}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-olive-tint text-olive-deep text-[11px] font-bold uppercase tracking-wider">
+              {siteConfig.business.address.city}, {siteConfig.business.address.state}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="w-full bg-cardstock border-t border-hairline">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14">
+    <!-- Prominent Cash or Check Reminder Banner -->
+    <div class="bg-flour p-5 sm:p-6 rounded-lg border border-hairline shadow-[var(--shadow-card)] mb-10 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-11 h-11 rounded-full bg-terracotta-tint text-terracotta-deep flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="6" width="20" height="12" rx="2" />
+            <circle cx="12" cy="12" r="2.5" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-lg font-bold text-espresso block">
+            Traditional Counter Checkout
+          </span>
+          <span class="text-xs sm:text-sm text-mocha">
+            Carryout &amp; special-order counter only. Please bring cash or a local check—no credit or debit cards accepted.
+          </span>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-terracotta-deep text-flour rounded font-bold text-xs sm:text-sm uppercase tracking-[0.08em] shrink-0">
+        <span>Cash or Check Only</span>
+      </div>
+    </div>
+
+    <!-- Footer Columns -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-hairline">
+      <!-- Column 1: Brand -->
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-terracotta text-flour border-2 border-amber flex items-center justify-center font-serif font-bold text-xs">
+            YC
+          </div>
+          <span class="font-serif text-xl font-bold text-terracotta-deep">
+            {siteConfig.business.name}
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-mocha leading-relaxed">
+          {siteConfig.business.description}
+        </p>
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded bg-amber-tint text-amber-deep text-[11px] font-bold uppercase tracking-[0.08em]">
+            {siteConfig.business.shortTagline}
+          </span>
+        </div>
+      </div>
+
+      <!-- Column 2: Visit Our Counter -->
+      <div class="flex flex-col gap-2.5">
+        <h3 class="font-serif text-base font-bold text-espresso">Visit Our Counter</h3>
+        <p class="text-sm text-mocha leading-relaxed">
+          {siteConfig.business.address.street}<br />
+          {siteConfig.business.address.city}, {siteConfig.business.address.state} {siteConfig.business.address.zip}
+        </p>
+        <a
+          href={siteConfig.business.phone.href}
+          class="inline-flex items-center gap-1.5 text-sm font-bold text-terracotta hover:text-terracotta-deep transition-colors"
+        >
+          <span>{siteConfig.business.phone.display}</span>
+        </a>
+        <a
+          href={`mailto:${siteConfig.business.email}`}
+          class="inline-flex items-center gap-1.5 text-xs font-semibold text-mocha hover:text-terracotta-deep transition-colors"
+        >
+          <span>{siteConfig.business.email}</span>
+        </a>
+        <a
+          href={siteConfig.business.links.googleMaps}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-xs font-semibold text-olive-deep hover:underline"
+        >
+          <span>Get Directions on Google Maps →</span>
+        </a>
+      </div>
+
+      <!-- Column 3: Baking Hours -->
+      <div class="flex flex-col gap-2.5">
+        <h3 class="font-serif text-base font-bold text-espresso">Baking Hours</h3>
+        <div class="text-sm text-mocha space-y-1">
+          {siteConfig.hours.schedule.map((row) => (
+            <p>
+              <strong class="text-espresso font-semibold">{row.days}:</strong>{' '}
+              <span class={row.isOpen ? 'text-olive-deep font-semibold' : 'text-terracotta-deep font-semibold'}>
+                {row.hours}
+              </span>
+            </p>
+          ))}
+        </div>
+        <p class="text-xs italic text-mocha">
+          {siteConfig.hours.holidayNote}
+        </p>
+      </div>
+
+      <!-- Column 4: Stay Connected -->
+      <div class="flex flex-col gap-2.5">
+        <h3 class="font-serif text-base font-bold text-espresso">Stay Connected</h3>
+        <p class="text-sm text-mocha leading-relaxed">
+          Follow our daily bakes, seasonal holiday treats, and life behind the counter.
+        </p>
+        <a
+          href={siteConfig.business.links.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 text-sm font-bold text-espresso hover:text-terracotta-deep transition-colors"
+        >
+          <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          <span>{siteConfig.business.links.instagramHandle}</span>
+        </a>
+        <a
+          href="#orders"
+          class="inline-flex items-center gap-1 text-xs font-bold text-terracotta hover:text-terracotta-deep transition-colors mt-1"
+        >
+          <span>Custom Cake &amp; Tray Orders →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Flourish & Blueprint Credit -->
+    <div class="pt-8 text-center flex flex-col items-center gap-2">
+      <span class="text-amber font-serif text-base select-none" aria-hidden="true">❖ — ❧ — ❖</span>
+      <p class="font-serif italic text-base sm:text-lg text-terracotta-deep">
+        {siteConfig.business.name} • {siteConfig.business.shortTagline}
+      </p>
+      <p class="text-xs text-mocha">
+        © {currentYear} {siteConfig.business.legalName}. All rights reserved. Handcrafted in St. Louis, Missouri.
+      </p>
+      <div class="pt-1">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-flour border border-hairline text-[11px] font-medium text-mocha/90 tracking-wide">
+          Interactive Industry Blueprint • Built by Nerdy Nest Solution
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>

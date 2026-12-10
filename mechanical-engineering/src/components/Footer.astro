@@ -1,0 +1,114 @@
+---
+import siteConfig from '../data/siteConfig.json';
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="w-full bg-surface-card border-t border-border-steel">
+  <div class="w-full px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4 flex flex-col">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="font-display text-lg font-extrabold tracking-tight text-on-surface uppercase">
+            {siteConfig.firmName}
+          </span>
+          <span class="credential-chip bg-surface-alabaster border border-border-steel text-on-surface px-2 py-1 rounded">
+            [PE CERTIFIED]
+          </span>
+        </div>
+        <p class="text-sm text-on-surface-variant leading-relaxed mb-5 max-w-sm">
+          {siteConfig.description}
+        </p>
+        <div class="flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-on-tertiary-container text-base">verified</span>
+          <span class="credential-chip text-on-surface-variant">
+            Licensed P.E. across {siteConfig.licensure.states.join(', ')}
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a
+            href={siteConfig.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-on-surface-variant hover:text-secondary border border-border-steel hover:border-secondary px-3 py-1.5 rounded transition-colors"
+          >
+            <span>Instagram</span>
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Office Location -->
+      <div class="lg:col-span-3 flex flex-col">
+        <h3 class="code-label uppercase tracking-wider text-on-surface mb-4 font-semibold">
+          Office Location
+        </h3>
+        <address class="not-italic text-sm text-on-surface-variant space-y-1.5 leading-relaxed">
+          <div>{siteConfig.address.street}</div>
+          <div>{siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.postalCode}</div>
+          <div class="pt-2 code-label text-on-surface">
+            <a href={`tel:${siteConfig.contact.phoneHref}`} class="hover:text-secondary transition-colors">
+              TEL: {siteConfig.contact.phone}
+            </a>
+          </div>
+          <div class="code-label text-secondary">
+            <a href={`mailto:${siteConfig.contact.email}`} class="hover:underline">
+              {siteConfig.contact.email}
+            </a>
+          </div>
+          <div class="text-xs text-on-surface-variant pt-1">
+            {siteConfig.contact.officeHours}
+          </div>
+        </address>
+      </div>
+
+      <!-- Navigation -->
+      <div class="lg:col-span-2 flex flex-col">
+        <h3 class="code-label uppercase tracking-wider text-on-surface mb-4 font-semibold">
+          Navigation
+        </h3>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="/">Home</a></li>
+          <li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="/services">Engineering Services</a></li>
+          <li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="/markets">Market Sectors</a></li>
+          <li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="/people">Our People</a></li>
+          <li><a class="text-on-surface-variant hover:text-secondary transition-colors" href="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Disciplines (dynamically populated from services collection) -->
+      <div class="lg:col-span-3 flex flex-col">
+        <h3 class="code-label uppercase tracking-wider text-on-surface mb-4 font-semibold">
+          Core Capabilities
+        </h3>
+        <ul class="space-y-2 text-sm text-on-surface-variant">
+          {services.map((service) => (
+            <li>
+              <a
+                href={`/services#${service.id}`}
+                class="hover:text-secondary transition-colors"
+              >
+                {service.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-border-steel flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="credential-chip text-on-surface-variant">
+        © {currentYear} {siteConfig.legalName}. ALL RIGHTS RESERVED.
+      </div>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-4 credential-chip text-on-surface-variant">
+        <span class="inline-flex items-center px-2.5 py-1 rounded border border-border-steel bg-surface-alabaster text-[11px] font-mono text-on-surface-variant normal-case tracking-normal">
+          Interactive Industry Blueprint • Built by Nerdy Nest Solution
+        </span>
+        <span>ST. LOUIS, MISSOURI</span>
+      </div>
+    </div>
+  </div>
+</footer>

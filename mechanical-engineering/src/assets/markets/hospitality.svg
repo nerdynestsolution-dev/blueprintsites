@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg-hosp" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131b2e"/>
+      <stop offset="100%" stop-color="#213145"/>
+    </linearGradient>
+    <pattern id="grid-hosp" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#93ccff" stroke-opacity="0.1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg-hosp)"/>
+  <rect width="800" height="500" fill="url(#grid-hosp)"/>
+  <!-- Multi-Story Stacked Unit Floorplate & Heat Recovery Loop -->
+  <g stroke="#93ccff" stroke-opacity="0.35" stroke-width="1.5">
+    <rect x="140" y="90" width="520" height="320" rx="4"/>
+    <line x1="140" y1="170" x2="660" y2="170"/>
+    <line x1="140" y1="250" x2="660" y2="250"/>
+    <line x1="140" y1="330" x2="660" y2="330"/>
+    <line x1="270" y1="90" x2="270" y2="330"/>
+    <line x1="400" y1="90" x2="400" y2="330"/>
+    <line x1="530" y1="90" x2="530" y2="330"/>
+  </g>
+  <!-- Vertical Acoustic-Isolated Risers -->
+  <path d="M270 60 V410 M530 60 V410" stroke="#5bb8fe" stroke-width="3.5"/>
+  <path d="M282 60 V410 M542 60 V410" stroke="#0c9488" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <!-- Heat Recovery Unit Branches -->
+  <g fill="#5bb8fe" fill-opacity="0.25" stroke="#89f5e7" stroke-width="1.5">
+    <rect x="175" y="115" width="60" height="30" rx="3"/>
+    <rect x="305" y="115" width="60" height="30" rx="3"/>
+    <rect x="435" y="115" width="60" height="30" rx="3"/>
+    <rect x="565" y="115" width="60" height="30" rx="3"/>
+    <rect x="175" y="195" width="60" height="30" rx="3"/>
+    <rect x="305" y="195" width="60" height="30" rx="3"/>
+    <rect x="435" y="195" width="60" height="30" rx="3"/>
+    <rect x="565" y="195" width="60" height="30" rx="3"/>
+  </g>
+  <!-- Podium Amenity & Kitchen Exhaust -->
+  <rect x="175" y="352" width="450" height="36" rx="4" fill="#006398" fill-opacity="0.3" stroke="#5bb8fe" stroke-width="1.5"/>
+  <text x="200" y="375" fill="#cce5ff" font-family="monospace" font-size="13">PODIUM AMENITY · CENTRAL DHW · MAKE-UP AIR</text>
+  <text x="140" y="65" fill="#89f5e7" font-family="monospace" font-size="12">LOW-NOISE VRF · ERV CORRIDOR PRESSURIZATION</text>
+</svg>

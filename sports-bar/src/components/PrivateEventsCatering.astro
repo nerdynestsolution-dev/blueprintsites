@@ -1,0 +1,538 @@
+---
+import {
+  Phone,
+  Tv,
+  Users,
+  Sparkles,
+  Utensils,
+  CheckCircle2,
+  Send,
+} from '@lucide/astro';
+
+export interface Props {
+  id?: string;
+}
+
+const { id = 'private-events' } = Astro.props;
+---
+
+<section
+  id={id}
+  class="relative py-20 sm:py-28 bg-mizzou-black border-b border-white/10 overflow-hidden"
+>
+  <!-- Ambient Tiger-Stripe & Stadium Gold Glow -->
+  <div class="absolute inset-0 bg-tiger-stripe opacity-60 pointer-events-none"></div>
+  <div
+    class="absolute top-1/2 left-1/4 -translate-y-1/2 w-[600px] h-[400px] bg-mizzou-gold/10 blur-[140px] rounded-full pointer-events-none"
+  ></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <!-- LEFT COLUMN: SHOWCASE & VALUE PROPS -->
+      <div class="lg:col-span-6 space-y-8">
+        <div class="inline-flex items-center gap-2 bg-mizzou-gold text-mizzou-black text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full shadow-gold-glow">
+          <Sparkles class="w-3.5 h-3.5 stroke-[2.5]" />
+          <span>Book Your Party At Your Company Name</span>
+        </div>
+
+        <!-- Clean Section Headline (No Underline) -->
+        <div class="space-y-3">
+          <h2 class="font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-tight text-white">
+            Private Events <span class="text-mizzou-gold">&amp; Catering</span>
+          </h2>
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-xl">
+            Host your next watch party, alumni meetup, birthday bash, fantasy draft, corporate happy hour, or catered event inside St. Louis's premier Sports Bar &amp; Watch Party Venue.
+          </p>
+        </div>
+
+        <!-- 3 Highlighted Perks with Generous Spacing -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+          <div class="rounded-2xl bg-mizzou-slate900/90 border border-mizzou-gold/30 p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-mizzou-gold/15 border border-mizzou-gold/30 flex items-center justify-center text-mizzou-gold mb-3">
+              <Sparkles class="w-5 h-5" />
+            </div>
+            <p class="font-display text-xl font-bold uppercase text-[#FF8C42] tracking-wide">
+              No Rental Fees!
+            </p>
+            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+              Zero room or table booking fees — reserve your space for free.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-mizzou-slate900/90 border border-mizzou-gold/30 p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-mizzou-gold/15 border border-mizzou-gold/30 flex items-center justify-center text-mizzou-gold mb-3">
+              <Tv class="w-5 h-5" />
+            </div>
+            <p class="font-display text-xl font-bold uppercase text-[#FF8C42] tracking-wide">
+              Speakers &amp; TVs to Use!
+            </p>
+            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+              54+ HD screens &amp; house sound system ready for your game or media.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-mizzou-slate900/90 border border-mizzou-gold/30 p-5 sm:p-6">
+            <div class="w-10 h-10 rounded-xl bg-mizzou-gold/15 border border-mizzou-gold/30 flex items-center justify-center text-mizzou-gold mb-3">
+              <Users class="w-5 h-5" />
+            </div>
+            <p class="font-display text-xl font-bold uppercase text-[#FF8C42] tracking-wide">
+              Any Size Group!
+            </p>
+            <p class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+              From 10-person tables to full-bar buyouts &amp; custom catering trays.
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo Collage + Direct Call Banner -->
+        <div class="rounded-3xl bg-mizzou-slate900 border border-mizzou-gold/35 overflow-hidden p-3 sm:p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Top/Left Photo: Pool Table, Team Neon & Exposed Brick Game Room -->
+            <div class="relative aspect-[16/11] rounded-2xl overflow-hidden group">
+              <img
+                src="/gallery/patio-interior/mizzou-game-room-and-billiards.jpg"
+                alt="Your Company Name billiards table, neon sign, and private event game room"
+                width="600"
+                height="412"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-3.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-mizzou-gold bg-black/80 border border-mizzou-gold/30 px-2.5 py-1 rounded-md">
+                  🎱 Billiards, Photo Booth &amp; Lounge Space
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom/Right Photo: Classic Bar & 54+ HD Screens -->
+            <div class="relative aspect-[16/11] rounded-2xl overflow-hidden group">
+              <img
+                src="/gallery/crowds/game-day-bar-crowd-and-hd-screens.jpg"
+                alt="Your Company Name full bar and surround HD screens for private events"
+                width="600"
+                height="412"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-3.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-mizzou-gold bg-black/80 border border-mizzou-gold/30 px-2.5 py-1 rounded-md">
+                  🍺 Full Brass-Rail Bar &amp; 54+ HD TVs
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Call Banner ("Call (314) 555-0100") -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-mizzou-black/90 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+              <p class="text-xs font-extrabold uppercase tracking-widest text-[#FF8C42]">
+                Prefer To Book Over The Phone?
+              </p>
+              <p class="font-display text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide mt-1">
+                Call <a href="tel:+13145550100" class="text-mizzou-gold hover:underline">(314) 555-0100</a>
+              </p>
+            </div>
+            <a
+              href="tel:+13145550100"
+              class="inline-flex items-center gap-2 bg-mizzou-gold hover:bg-mizzou-athletic text-mizzou-black font-display font-bold uppercase tracking-wider text-sm sm:text-base px-5 py-3 rounded-xl shadow-gold-glow transition-all shrink-0"
+            >
+              <Phone class="w-4 h-4 stroke-[2.5]" />
+              <span>(314) 555-0100</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Scratch Catering Highlights -->
+        <div class="rounded-2xl bg-mizzou-slate900/90 border border-white/10 p-5 sm:p-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-3 flex items-center gap-1.5">
+            <Utensils class="w-4 h-4" />
+            <span>Popular Catering &amp; Party Platter Favorites:</span>
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-200">
+            <div class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>House Almost Famous Jumbo Wings</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>Smash Burger &amp; Pastrami Sliders</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>STL Toasted Beef Ravioli &amp; Pretzels</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-4 h-4 text-mizzou-gold shrink-0" />
+              <span>Custom Drink Tabs &amp; Bucket Packages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: FORMSPREE PRIVATE EVENT & CATERING RESERVATION FORM -->
+      <div class="lg:col-span-6">
+        <div class="rounded-3xl bg-gradient-to-b from-mizzou-slate900 to-mizzou-black border border-mizzou-gold/50 p-6 sm:p-10 shadow-gold-glow">
+          <div class="pb-6 mb-7 border-b border-white/10">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-mizzou-gold">
+              Zero Rental Fees • Fast Confirmation
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white mt-1.5">
+              Reserve Your <span class="text-mizzou-gold">Event or Catering</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-gray-300 mt-2 leading-relaxed">
+              Fill out the details below and our management team will get right back to you to lock in your date, screens, sound, and menu!
+            </p>
+          </div>
+
+          <form
+            action="#inquiry-demo"
+            method="POST"
+            class="private-events-form space-y-5"
+          >
+            <input type="hidden" name="_subject" value="New Private Event / Catering Inquiry — Your Company Name" />
+
+            <!-- Honeypot Bot-Catcher Trap (Hidden from human users) -->
+            <input
+              type="text"
+              name="_gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              style="display:none;"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              name="_bot_catcher"
+              tabindex="-1"
+              autocomplete="off"
+              style="display:none;"
+              aria-hidden="true"
+            />
+
+            <!-- Name & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-1.5">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Your Name"
+                  class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3 text-sm text-white placeholder-gray-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-1.5">
+                  Phone Number *
+                </label>
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  placeholder="(314) 555-0100"
+                  class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3 text-sm text-white placeholder-gray-500 transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Email & Group Size -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-2">
+                  Email Address *
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="info@yourcompanyname.com"
+                  class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3.5 text-sm text-white placeholder-gray-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-2">
+                  Estimated Guest Count *
+                </label>
+                <select
+                  name="guest_count"
+                  required
+                  class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3.5 text-sm text-white cursor-pointer transition-colors"
+                >
+                  <option value="10–20 Guests">10–20 Guests</option>
+                  <option value="20–40 Guests">20–40 Guests</option>
+                  <option value="40–75 Guests">40–75 Guests</option>
+                  <option value="75–120 Guests">75–120 Guests</option>
+                  <option value="120+ Guests / Full Buyout">120+ / Full Buyout</option>
+                  <option value="Custom Size">Other / Any Size Group</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Event Type -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-2">
+                Event Type *
+              </label>
+              <select
+                name="event_type"
+                required
+                class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3.5 text-sm text-white cursor-pointer transition-colors"
+              >
+                <option value="Watch Party">Watch Party (Mizzou / NFL / UFC / STL Sports)</option>
+                <option value="Birthday">Birthday Bash / Celebration</option>
+                <option value="Corporate">Corporate Happy Hour / Team Outing</option>
+                <option value="Catering / Party Platters">Scratch Kitchen Catering / Party Platters</option>
+                <option value="Other">Other Private Event / Full Buyout</option>
+              </select>
+            </div>
+
+            <!-- Event Date & Start Time (Spacious 2-Column Grid) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-2">
+                  Event Date *
+                </label>
+                <input
+                  type="date"
+                  name="event_date"
+                  required
+                  class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3.5 text-sm text-white transition-colors"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-2">
+                  Start Time *
+                </label>
+                <input
+                  type="text"
+                  name="event_time"
+                  required
+                  placeholder="e.g. 6:00 PM"
+                  class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3.5 text-sm text-white placeholder-gray-500 transition-colors"
+                />
+              </div>
+            </div>
+
+            <!-- Equipment & Catering Checkboxes (Clean Card without Fieldset Legend Border Cut) -->
+            <div class="rounded-2xl bg-mizzou-black/70 border border-white/15 p-5">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-3.5">
+                Included Perks &amp; Options Needed
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-200">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="perks_requested"
+                    value="Dedicated TVs / Custom Screens"
+                    checked
+                    class="w-4 h-4 accent-[#F1B82D] rounded cursor-pointer"
+                  />
+                  <span>Dedicated TVs / Screens to Use</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="perks_requested"
+                    value="Speakers / Audio Hookup"
+                    checked
+                    class="w-4 h-4 accent-[#F1B82D] rounded cursor-pointer"
+                  />
+                  <span>Speakers &amp; Sound Hookup</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="perks_requested"
+                    value="Food Catering Platters"
+                    class="w-4 h-4 accent-[#F1B82D] rounded cursor-pointer"
+                  />
+                  <span>Scratch Kitchen Catering Platters</span>
+                </label>
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    name="perks_requested"
+                    value="Drink Packages / Bar Tab"
+                    class="w-4 h-4 accent-[#F1B82D] rounded cursor-pointer"
+                  />
+                  <span>Drink Packages / Custom Bar Tab</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Event Notes / Catering Details -->
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-mizzou-gold mb-1.5">
+                Event Details, Food Platters or Special Requests
+              </label>
+              <textarea
+                name="message"
+                rows="3"
+                maxlength="1500"
+                placeholder="Tell us about your occasion, favorite foods (wings, smash burgers, toasted ravioli, birria fries), or any specific games/audio you'd like on the TVs..."
+                class="w-full rounded-xl bg-mizzou-black border border-white/20 focus:border-mizzou-gold focus:outline-none px-4 py-3 text-sm text-white placeholder-gray-500 transition-colors"
+              ></textarea>
+            </div>
+
+            <!-- Cloudflare Turnstile Anti-Spam Widget -->
+            <div class="pt-1 flex justify-center sm:justify-start">
+              <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="dark"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <button
+              type="submit"
+              class="private-events-submit-btn w-full inline-flex items-center justify-center gap-2.5 bg-mizzou-gold hover:bg-mizzou-athletic text-mizzou-black font-display font-bold uppercase tracking-wider text-lg px-7 py-4 rounded-xl shadow-gold-glow hover:shadow-gold-glow-lg hover:-translate-y-0.5 transition-all cursor-pointer"
+            >
+              <Send class="w-5 h-5 stroke-[2.5]" />
+              <span class="private-events-submit-label">Request Private Event / Catering</span>
+            </button>
+
+            <!-- Status Message Box -->
+            <div
+              class="private-events-form-status hidden rounded-xl p-4 text-sm font-medium text-center"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const RATE_LIMIT_KEY = 'company_private_event_last_submit_ts';
+  const COOLDOWN_MS = 60 * 1000;
+  let lastSubmitMemoryTs = 0;
+
+  const forms = document.querySelectorAll<HTMLFormElement>('.private-events-form');
+
+  forms.forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // 1. Honeypot Bot Trap Check: silently abort if filled
+      const gotchaInput = form.querySelector<HTMLInputElement>('input[name="_gotcha"]');
+      const botCatcherInput = form.querySelector<HTMLInputElement>('input[name="_bot_catcher"]');
+      if ((gotchaInput && gotchaInput.value.trim() !== '') || (botCatcherInput && botCatcherInput.value.trim() !== '')) {
+        form.reset();
+        return;
+      }
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('.private-events-submit-btn');
+      const submitLabel = form.querySelector<HTMLElement>('.private-events-submit-label');
+      const statusBox = form.querySelector<HTMLElement>('.private-events-form-status');
+
+      // 2. Client-side 60-Second Rate Limiting Check
+      const now = Date.now();
+      let storedTs = lastSubmitMemoryTs;
+      try {
+        const raw = sessionStorage.getItem(RATE_LIMIT_KEY);
+        if (raw) {
+          const parsed = parseInt(raw, 10);
+          if (!Number.isNaN(parsed) && parsed > storedTs) {
+            storedTs = parsed;
+          }
+        }
+      } catch {
+        // Ignore sessionStorage access errors in restricted modes
+      }
+
+      if (storedTs && now - storedTs < COOLDOWN_MS) {
+        const remainingSec = Math.ceil((COOLDOWN_MS - (now - storedTs)) / 1000);
+        if (statusBox) {
+          statusBox.className =
+            'private-events-form-status rounded-xl p-4 text-sm font-semibold text-center bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          statusBox.textContent = `Please wait ${remainingSec} seconds before submitting another inquiry, or call us at (314) 555-0100.`;
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+      }
+      if (submitLabel) {
+        submitLabel.textContent = 'Sending Your Request...';
+      }
+      if (statusBox) {
+        statusBox.classList.add('hidden');
+      }
+
+      try {
+        const formData = new FormData(form);
+
+        // 3. Ensure Cloudflare Turnstile token is included in the payload
+        const turnstileInput = form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]');
+        const turnstileToken =
+          (turnstileInput && turnstileInput.value) ||
+          ((window as any).turnstile && typeof (window as any).turnstile.getResponse === 'function'
+            ? (window as any).turnstile.getResponse()
+            : '') ||
+          '';
+        if (!formData.has('cf-turnstile-response')) {
+          formData.append('cf-turnstile-response', turnstileToken);
+        }
+
+        const isDemoAction = form.getAttribute('action')?.startsWith('#');
+        const responseOk = isDemoAction
+          ? true
+          : (
+              await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                  Accept: 'application/json',
+                },
+              })
+            ).ok;
+
+        if (responseOk) {
+          lastSubmitMemoryTs = Date.now();
+          try {
+            sessionStorage.setItem(RATE_LIMIT_KEY, String(lastSubmitMemoryTs));
+          } catch {
+            // Ignore storage errors
+          }
+
+          form.reset();
+          if ((window as any).turnstile && typeof (window as any).turnstile.reset === 'function') {
+            try {
+              (window as any).turnstile.reset();
+            } catch {
+              // Ignore turnstile reset errors
+            }
+          }
+
+          if (statusBox) {
+            statusBox.className =
+              'private-events-form-status rounded-xl p-4 text-sm font-semibold text-center bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+            statusBox.textContent =
+              "🎉 Thank you! Your Private Event & Catering request has been received by Your Company Name. We'll reach out shortly — or call us anytime at (314) 555-0100!";
+          }
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (err) {
+        if (statusBox) {
+          statusBox.className =
+            'private-events-form-status rounded-xl p-4 text-sm font-semibold text-center bg-red-500/20 text-red-300 border border-red-500/40';
+          statusBox.textContent =
+            'Unable to submit online right now. Please call us directly at (314) 555-0100 to reserve your event!';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+        }
+        if (submitLabel) {
+          submitLabel.textContent = 'Request Private Event / Catering';
+        }
+      }
+    });
+  });
+</script>

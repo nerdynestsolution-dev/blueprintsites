@@ -1,0 +1,816 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { BAR_INFO } from "../data/barInfo";
+import LiveHoursStatus from "../components/LiveHoursStatus.astro";
+import BrandLogo from "../components/BrandLogo.astro";
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+
+// Import images for hero and sections
+import wingsImg from "../assets/images/gallery/korean-fried-wings.jpg";
+import interiorImg from "../assets/images/gallery/dive-bar-interior.jpg";
+import poolImg from "../assets/images/gallery/pool-table-game-room.jpg";
+import BarImg from "../assets/images/hero/hero-bar.jpg";
+
+// Fetch popular menu items and weekly events
+const allMenuItems = await getCollection("menu");
+const featuredFood = allMenuItems
+  .filter(
+    (item) => item.data.isPopular && item.data.category === "korean-fusion",
+  )
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+const featuredDrinks = allMenuItems
+  .filter(
+    (item) =>
+      item.data.isPopular && item.data.category !== "korean-fusion",
+  )
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const allEvents = await getCollection("events");
+const featuredEvents = allEvents
+  .filter((ev) => ev.data.isFeatured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+function parsePrice(rawPrice: string): { main: string; sub: string | null } {
+  const trimmed = rawPrice.trim();
+  const parenMatch = trimmed.match(/^([^(]+?)\s*(\(.+?\))$/);
+  if (parenMatch) {
+    return { main: parenMatch[1].trim(), sub: parenMatch[2].trim() };
+  }
+  const slashMatch = trimmed.match(/^(\$\d+(?:\.\d{2})?)\s*\/\s*(.+)$/i);
+  if (slashMatch) {
+    return { main: slashMatch[1].trim(), sub: `/ ${slashMatch[2].trim()}` };
+  }
+  return { main: trimmed, sub: null };
+}
+---
+
+<Layout
+  title="Your Company Name | Neighborhood Bar & Fusion Kitchen"
+  description="Your Company Name is a Neighborhood Bar & Fusion Kitchen at 123 Main Street, St. Louis, MO 63101. Cold beers, pool table, back patio, and cash only."
+>
+  <!-- Hero Section -->
+  <section
+    class="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden bg-dive-950"
+  >
+    <!-- Hero Background Image with Atmospheric Lighting -->
+    <div class="absolute inset-0 z-0">
+      <Image
+        src={BarImg}
+        alt="Your Company Name bar interior and counter"
+        class="w-full h-full object-cover object-center filter brightness-45 contrast-110"
+        loading="eager"
+      />
+      <!-- Gritty dark gradient vignette overlay -->
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-dive-950 via-dive-950/70 to-dive-950/40"
+      >
+      </div>
+      <div
+        class="absolute inset-0 bg-radial-gradient from-transparent via-dive-950/60 to-dive-950"
+      >
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <div
+      class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center"
+    >
+      <!-- Live Status & Cash Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+        <LiveHoursStatus />
+        <div
+          class="stamp-badge px-3.5 py-1 rounded bg-amber-500/20 text-neon-amber-400 font-mono text-xs font-bold uppercase tracking-wider backdrop-blur-sm"
+        >
+          💵 {BAR_INFO.policy.payment}
+        </div>
+      </div>
+
+      <!-- Main Brand Logo -->
+      <div class="relative inline-block mb-5 max-w-4xl mx-auto">
+        <h1 class="sr-only">Your Company Name</h1>
+        <div class="flex justify-center px-4">
+          <BrandLogo
+            class="w-full max-w-lg sm:max-w-2xl md:max-w-3xl h-auto text-white drop-shadow-[0_0_25px_rgba(245,158,11,0.4)]"
+            glow={false}
+          />
+        </div>
+        <div
+          class="text-neon-amber-400 font-display text-2xl sm:text-4xl md:text-5xl tracking-widest mt-2 sm:mt-3 text-glow-amber"
+        >
+          NEIGHBORHOOD BAR & FUSION KITCHEN
+        </div>
+      </div>
+
+      <!-- Tagline -->
+      <p
+        class="font-sans text-lg sm:text-2xl md:text-3xl text-dive-200 font-light max-w-3xl mx-auto mb-4 tracking-wide leading-relaxed"
+      >
+        {BAR_INFO.tagline}
+      </p>
+
+      <p
+        class="font-mono text-xs sm:text-sm text-dive-400 max-w-xl mx-auto mb-8"
+      >
+        123 Main Street, St. Louis, MO 63101
+      </p>
+
+      <!-- Quick CTA Button Group -->
+      <div
+        class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 max-w-2xl mx-auto w-full px-2"
+      >
+        <a
+          href="/menu"
+          class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-dive-950 font-bold font-mono text-sm tracking-wider uppercase transition-all shadow-[0_0_20px_rgba(245,158,11,0.4)] hover:shadow-[0_0_25px_rgba(245,158,11,0.6)] flex items-center gap-2"
+        >
+          <svg
+            class="w-4 h-4 text-dive-950"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+            ></path>
+          </svg>
+          View Menu & Drinks
+        </a>
+
+        <a
+          href="/events"
+          class="w-full sm:w-auto justify-center px-6 py-3.5 rounded-lg bg-dive-900/90 hover:bg-dive-850 text-white border border-dive-700 hover:border-amber-500/60 font-mono text-sm tracking-wider uppercase transition-all flex items-center gap-2"
+        >
+          <svg
+            class="w-4 h-4 text-neon-red"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+            ></path>
+          </svg>
+          Events
+        </a>
+
+        <a
+          href={BAR_INFO.maps.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto justify-center px-5 py-3.5 rounded-lg bg-dive-900/80 hover:bg-dive-850 text-dive-200 border border-dive-800 hover:border-dive-600 font-mono text-sm tracking-wider uppercase transition-all flex items-center gap-2"
+        >
+          <svg
+            class="w-4 h-4 text-neon-blue"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+            ></path>
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          Get Directions
+        </a>
+      </div>
+
+      <!-- Quick Highlight Metrics -->
+      <div
+        class="mt-12 pt-8 border-t border-dive-800/60 grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
+      >
+        <div>
+          <div class="font-display text-2xl sm:text-3xl text-neon-amber-400">
+            OGX WINGS
+          </div>
+          <div class="font-mono text-xs text-dive-400">
+            BBQ & K-Spice with Lime
+          </div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl text-white">
+            OUTDOOR
+          </div>
+          <div class="font-mono text-xs text-dive-400">Back Patio</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl text-neon-blue">
+            BAR POOL
+          </div>
+          <div class="font-mono text-xs text-dive-400">Pool Table</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl text-neon-red">
+            CASH BAR
+          </div>
+          <div class="font-mono text-xs text-dive-400">Indoor ATM On-Site</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Vibe & Amenities Highlights -->
+  <section class="py-16 sm:py-24 bg-dive-900 border-y border-dive-800 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span
+          class="font-mono text-xs text-neon-amber-400 uppercase tracking-widest"
+        >
+          The Authentic STL Dive Experience
+        </span>
+        <h2
+          class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-2"
+        >
+          WHY LOCALS CALL US HOME
+        </h2>
+        <p class="text-sm sm:text-base text-dive-300 font-sans mt-3">
+          Your Company Name is raw, welcoming, and unpretentious. Grab a cold Stag,
+          shoot a game of 8-ball, and order food straight from our fiery Korean
+          wok.
+        </p>
+      </div>
+
+      <!-- 4 Amenities Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Amenity 1: Kitchen -->
+        <div
+          class="rounded-xl bg-dive-950 border border-dive-800 hover:border-amber-500/50 p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
+        >
+          <div>
+            <div
+              class="w-12 h-12 rounded-lg bg-red-950/40 border border-red-800/40 text-neon-red flex items-center justify-center mb-4 text-2xl"
+            >
+              🔥
+            </div>
+            <div
+              class="font-mono text-[11px] text-neon-amber-400 uppercase tracking-wider mb-1"
+            >
+              Frying Late Daily
+            </div>
+            <h3
+              class="font-display text-2xl text-white group-hover:text-neon-amber-400 transition-colors"
+            >
+              Korean Fusion Kitchen
+            </h3>
+            <p class="text-xs text-dive-300 leading-relaxed mt-2 font-sans">
+              Crispy OGX wings, grilled cheese smash burgers, bulgogi
+              quesadillas, and loaded fries made fresh by our kitchen crew.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-dive-800/80">
+            <a
+              href="/menu"
+              class="text-xs font-mono text-neon-amber-400 hover:text-white flex items-center gap-1"
+            >
+              Explore Kitchen Menu →
+            </a>
+          </div>
+        </div>
+
+        <!-- Amenity 2: Patio -->
+        <div
+          class="rounded-xl bg-dive-950 border border-dive-800 hover:border-amber-500/50 p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
+        >
+          <div>
+            <div
+              class="w-12 h-12 rounded-lg bg-amber-950/40 border border-amber-800/40 text-neon-amber-400 flex items-center justify-center mb-4 text-2xl"
+            >
+              🌿
+            </div>
+            <div
+              class="font-mono text-[11px] text-neon-amber-400 uppercase tracking-wider mb-1"
+            >
+              Outdoor Space
+            </div>
+            <h3
+              class="font-display text-2xl text-white group-hover:text-neon-amber-400 transition-colors"
+            >
+              Back Patio
+            </h3>
+            <p class="text-xs text-dive-300 leading-relaxed mt-2 font-sans">
+              Our hidden outdoor backyard escape. Strung with vintage
+              bistro bulbs and rustic picnic tables, perfect for relaxed pints.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-dive-800/80">
+            <span class="text-xs font-mono text-dive-400">
+              Outdoor Patio • Breezy Nights
+            </span>
+          </div>
+        </div>
+
+        <!-- Amenity 3: Pool & Games -->
+        <div
+          class="rounded-xl bg-dive-950 border border-dive-800 hover:border-amber-500/50 p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
+        >
+          <div>
+            <div
+              class="w-12 h-12 rounded-lg bg-emerald-950/40 border border-emerald-800/40 text-emerald-400 flex items-center justify-center mb-4 text-2xl"
+            >
+              🎱
+            </div>
+            <div
+              class="font-mono text-[11px] text-neon-amber-400 uppercase tracking-wider mb-1"
+            >
+              Free Play Tuesdays
+            </div>
+            <h3
+              class="font-display text-2xl text-white group-hover:text-neon-amber-400 transition-colors"
+            >
+              Pool Table
+            </h3>
+            <p class="text-xs text-dive-300 leading-relaxed mt-2 font-sans">
+              Classic green-felt bar pool table, straight cues, and an eclectic
+              jukebox spinning blues, rock, and hip-hop.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-dive-800/80">
+            <a
+              href="/events"
+              class="text-xs font-mono text-neon-amber-400 hover:text-white flex items-center gap-1"
+            >
+              Pool Tournaments & Nights →
+            </a>
+          </div>
+        </div>
+
+        <!-- Amenity 4: Cash Only ATM -->
+        <div
+          class="rounded-xl bg-dive-950 border border-dive-800 hover:border-amber-500/50 p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1"
+        >
+          <div>
+            <div
+              class="w-12 h-12 rounded-lg bg-blue-950/40 border border-blue-800/40 text-neon-blue flex items-center justify-center mb-4 text-2xl"
+            >
+              🏧
+            </div>
+            <div
+              class="font-mono text-[11px] text-neon-amber-400 uppercase tracking-wider mb-1"
+            >
+              Zero Credit Card Fees
+            </div>
+            <h3
+              class="font-display text-2xl text-white group-hover:text-neon-amber-400 transition-colors"
+            >
+              Cash Bar • ATM On-Site
+            </h3>
+            <p class="text-xs text-dive-300 leading-relaxed mt-2 font-sans">
+              We stay a real dive so your drinks stay affordable. Fast, low-fee
+              indoor ATM right next to the pool table. Cold cash, colder cans.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-dive-800/80">
+            <span class="text-xs font-mono text-neon-amber-400">
+              Low-Fee ATM Inside
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Happy Hour & Kitchen Cutoff Spotlight -->
+  <section class="py-12 bg-dive-950 border-b border-dive-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="rounded-2xl bg-gradient-to-r from-dive-900 via-dive-850 to-dive-900 border border-amber-500/40 p-6 sm:p-10 shadow-[0_0_25px_rgba(245,158,11,0.12)]"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span
+              class="px-3 py-1 rounded bg-amber-500/20 text-neon-amber-400 font-mono text-xs font-bold uppercase tracking-wider border border-amber-500/30"
+            >
+              ★ {BAR_INFO.happyHour.title}
+            </span>
+            <h2
+              class="font-display text-3xl sm:text-4xl lg:text-5xl text-white tracking-wide mt-3"
+            >
+              {BAR_INFO.happyHour.schedule}
+            </h2>
+            <p class="text-sm text-dive-300 mt-2 font-sans max-w-xl">
+              Kick back after your shift in the neighborhood. Cold beer
+              specials, crisp Korean snacks, and honest pours.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+              {
+                BAR_INFO.happyHour.deals.map((deal) => (
+                  <div class="flex items-center gap-2 p-2.5 rounded bg-dive-950/80 border border-dive-800">
+                    <span class="text-neon-amber-400 text-base">🍺</span>
+                    <div>
+                      <div class="font-mono text-xs font-bold text-white">
+                        {deal.item}
+                      </div>
+                      <div class="text-[11px] text-dive-400">{deal.note}</div>
+                    </div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-5 bg-dive-950/90 rounded-xl p-6 border border-dive-800 text-center flex flex-col justify-center"
+          >
+            <span
+              class="font-mono text-xs text-neon-red uppercase tracking-widest"
+            >
+              🌙 Late-Night Kitchen Notice
+            </span>
+            <div class="font-display text-3xl text-white tracking-wide mt-2">
+              KITCHEN COOKING LATE
+            </div>
+            <p class="text-xs text-dive-300 mt-2 font-sans leading-relaxed">
+              Kitchen serves till <strong class="text-white">01:00 AM</strong> on
+              Friday & Saturday, and <strong class="text-white"
+                >12:00 AM Midnight</strong
+              > Sunday through Thursday. Bar stays pouring till 1:30 AM!
+            </p>
+            <div class="mt-5">
+              <a
+                href="/menu"
+                class="inline-block w-full py-2.5 px-4 rounded bg-dive-850 hover:bg-dive-800 border border-dive-700 text-neon-amber-400 font-mono text-xs uppercase font-bold tracking-wider transition-all"
+              >
+                Browse Full Food & Drink Menu →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Preview: Top Picks -->
+  <section class="py-16 sm:py-24 bg-dive-900 border-b border-dive-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4"
+      >
+        <div>
+          <span
+            class="font-mono text-xs text-neon-amber-400 uppercase tracking-widest"
+          >
+            Crowd Favorites
+          </span>
+          <h2
+            class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1"
+          >
+            TOP KITCHEN & DRINK PICKS
+          </h2>
+          <p class="text-sm text-dive-300 font-sans mt-1">
+            What neighborhood locals and first-timers order most.
+          </p>
+        </div>
+        <a
+          href="/menu"
+          class="font-mono text-xs uppercase text-neon-amber-400 hover:text-white transition-colors flex items-center gap-1.5"
+        >
+          View Complete Menu & Pricing →
+        </a>
+      </div>
+
+      <!-- Food picks preview -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        {
+          featuredFood.map((item) => {
+            const priceInfo = parsePrice(item.data.price);
+            return (
+              <div class="rounded-xl bg-dive-950 border border-dive-800 p-5 sm:p-6 flex flex-col justify-between group hover:border-dive-700 transition-colors overflow-hidden">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-neon-amber-400 border border-amber-500/30">
+                      ★ House Favorite
+                    </span>
+                    <div class="text-right shrink-0 max-w-[50%]">
+                      <span class="font-mono text-xl font-bold text-neon-amber-400 block whitespace-nowrap">
+                        {priceInfo.main}
+                      </span>
+                      {priceInfo.sub && (
+                        <span class="block font-mono text-[10px] text-neon-amber-400/90 font-medium leading-tight mt-0.5 break-words">
+                          {priceInfo.sub}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <h3 class="font-display text-2xl text-white group-hover:text-neon-amber-400 transition-colors break-words">
+                    {item.data.title}
+                  </h3>
+                  {item.data.koreanTitle && (
+                    <div class="text-xs text-dive-400 font-sans -mt-1 mb-2">
+                      {item.data.koreanTitle}
+                    </div>
+                  )}
+                  <p class="text-xs text-dive-300 leading-relaxed font-sans line-clamp-3">
+                    {item.body}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-dive-900 flex items-center justify-between text-xs font-mono text-dive-400">
+                  <span>
+                    {item.data.isLateNight ? "🌙 Available Late" : "Served Daily"}
+                  </span>
+                  {item.data.spicyLevel !== undefined && item.data.spicyLevel > 0 && (
+                    <span class="text-neon-red">
+                      🌶️ Level {item.data.spicyLevel}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <!-- Drink picks preview -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          featuredDrinks.map((item) => {
+            const priceInfo = parsePrice(item.data.price);
+            return (
+              <div class="rounded-xl bg-dive-950 border border-dive-800 p-5 sm:p-6 flex flex-col justify-between group hover:border-dive-700 transition-colors overflow-hidden">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-dive-800 text-dive-300">
+                      🍻 Cold Pour
+                    </span>
+                    <div class="text-right shrink-0 max-w-[50%]">
+                      <span class="font-mono text-xl font-bold text-neon-amber-400 block whitespace-nowrap">
+                        {priceInfo.main}
+                      </span>
+                      {priceInfo.sub && (
+                        <span class="block font-mono text-[10px] text-neon-amber-400/90 font-medium leading-tight mt-0.5 break-words">
+                          {priceInfo.sub}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <h3 class="font-display text-2xl text-white group-hover:text-neon-amber-400 transition-colors break-words">
+                    {item.data.title}
+                  </h3>
+                  <p class="text-xs text-dive-300 leading-relaxed font-sans mt-2 line-clamp-3">
+                    {item.body}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-dive-900 flex items-center justify-between text-xs font-mono text-dive-400">
+                  <span class="text-dive-400">Cash Bar</span>
+                  <span class="text-neon-amber-400 font-bold">
+                    {priceInfo.main}
+                  </span>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Grid Teaser -->
+  <section class="py-16 sm:py-20 bg-dive-950 border-b border-dive-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4"
+      >
+        <div>
+          <span
+            class="font-mono text-xs text-neon-red uppercase tracking-widest"
+          >
+            A Peek Inside
+          </span>
+          <h2
+            class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-1"
+          >
+            THE DIVE BAR GALLERY
+          </h2>
+        </div>
+        <a
+          href="/gallery"
+          class="font-mono text-xs uppercase text-neon-amber-400 hover:text-white transition-colors flex items-center gap-1"
+        >
+          View Full Photo Gallery & Lightbox →
+        </a>
+      </div>
+
+      <!-- 4 Photo Strip Preview -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a
+          href="/gallery"
+          class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
+        >
+          <Image
+            src={interiorImg}
+            alt="Your Company Name Bar Interior"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
+          >
+            <span class="font-mono text-xs text-white drop-shadow font-bold"
+              >Bar Atmosphere</span
+            >
+          </div>
+        </a>
+        <a
+          href="/gallery"
+          class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
+        >
+          <Image
+            src={wingsImg}
+            alt="Crispy Korean Wings"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
+          >
+            <span class="font-mono text-xs text-white drop-shadow font-bold"
+              >Korean Wings</span
+            >
+          </div>
+        </a>
+        <a
+          href="/gallery"
+          class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
+        >
+          <Image
+            src={poolImg}
+            alt="Pool Table Game Room"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
+          >
+            <span class="font-mono text-xs text-white drop-shadow font-bold"
+              >Pool Table Room</span
+            >
+          </div>
+        </a>
+        <a
+          href="/gallery"
+          class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
+        >
+          <Image
+            src={BarImg}
+            alt="Your Company Name Bar Lounge"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <div
+            class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
+          >
+            <span class="font-mono text-xs text-white drop-shadow font-bold"
+              >Exterior Sign</span
+            >
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Location & Hours Section -->
+  <section
+    id="hours"
+    class="py-16 sm:py-24 bg-dive-900 border-b border-dive-800 scroll-mt-24"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span
+          class="font-mono text-xs text-neon-blue uppercase tracking-widest"
+        >
+          Find Us in St. Louis
+        </span>
+        <h2
+          class="font-display text-4xl sm:text-5xl text-white tracking-wide mt-2"
+        >
+          LOCATION & OPERATING HOURS
+        </h2>
+        <p class="text-sm sm:text-base text-dive-300 font-sans mt-3">
+          Located at 123 Main Street, St. Louis, MO 63101. Easy street
+          parking, friendly neighborhood sidewalks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Hours Breakdown Card -->
+        <div
+          class="lg:col-span-5 rounded-2xl bg-dive-950 border border-dive-800 p-5 sm:p-8 space-y-6"
+        >
+          <div
+            class="flex items-center justify-between border-b border-dive-800 pb-4"
+          >
+            <div>
+              <h3 class="font-display text-2xl text-white tracking-wide">
+                WEEKLY SCHEDULE
+              </h3>
+              <p class="font-mono text-xs text-neon-amber-400">
+                Bar & Kitchen Hours
+              </p>
+            </div>
+            <div
+              class="stamp-badge px-2.5 py-1 rounded bg-dive-900 text-neon-amber-400 text-xs font-mono font-bold"
+            >
+              CASH BAR
+            </div>
+          </div>
+
+          <div class="space-y-3 font-mono text-xs sm:text-sm">
+            {
+              BAR_INFO.hours.map((h) => (
+                <div class="flex items-center justify-between py-2 border-b border-dive-900 gap-3">
+                  <span class="font-bold text-white shrink-0">{h.day}</span>
+                  <div class="text-right">
+                    <div class="text-neon-amber-400 font-semibold whitespace-nowrap">{h.bar}</div>
+                    <div class="text-[11px] text-dive-400">
+                      Kitchen: {h.kitchen.split('–')[1]?.trim() ? h.kitchen.split('–')[1].trim() : h.kitchen}
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Policy & ATM Notes -->
+          <div
+            class="p-4 rounded-xl bg-dive-900 border border-dive-800 space-y-2 text-xs"
+          >
+            <div
+              class="flex items-center gap-2 text-neon-amber-400 font-mono font-bold"
+            >
+              <span>💳 PAYMENT:</span>
+              <span class="text-white">Cash Only</span>
+            </div>
+            <p class="text-dive-400 leading-relaxed font-sans">
+              {BAR_INFO.policy.atmNote} Credit cards are not accepted for drinks or
+              food.
+            </p>
+            <div class="text-[11px] text-dive-500 font-mono pt-1">
+              Age Requirement: 21+ with valid government-issued photo ID at all
+              times.
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Map & Directions -->
+        <div class="lg:col-span-7 flex flex-col space-y-4">
+          <!-- Responsive Map Embed -->
+          <div
+            class="rounded-2xl overflow-hidden border border-dive-800 bg-dive-950 shadow-xl h-[380px] sm:h-[420px] relative"
+          >
+            <iframe
+              src={BAR_INFO.maps.embedUrl}
+              width="100%"
+              height="100%"
+              style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(1.1) brightness(0.9);"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Your Company Name Google Map"
+              class="w-full h-full"></iframe>
+          </div>
+
+          <!-- Address and quick launch buttons -->
+          <div
+            class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-dive-950 border border-dive-800"
+          >
+            <div>
+              <div class="font-display text-xl text-white">
+                123 MAIN STREET
+              </div>
+              <div class="text-xs text-dive-400 font-mono">
+                St. Louis, MO 63101
+              </div>
+            </div>
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <a
+                href={BAR_INFO.maps.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded bg-amber-500 hover:bg-amber-400 text-dive-950 font-bold font-mono text-xs uppercase tracking-wider transition-colors shadow-sm"
+              >
+                Open in Maps
+              </a>
+              <a
+                href={BAR_INFO.contact.phoneRaw}
+                class="flex-1 sm:flex-initial text-center px-4 py-2.5 rounded bg-dive-900 border border-dive-700 hover:border-dive-500 text-white font-mono text-xs uppercase tracking-wider transition-colors"
+              >
+                Call Bar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

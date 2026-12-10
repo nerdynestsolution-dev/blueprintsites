@@ -1,0 +1,173 @@
+---
+import { BAR_INFO } from '../data/barInfo';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/menu', label: 'Menu & Drinks' },
+  { href: '/specials', label: 'Specials' },
+  { href: '/events', label: 'Events' },
+  { href: '/gallery', label: 'Photo Gallery' },
+  { href: '/#hours', label: 'Hours & Location' },
+];
+---
+
+<header class="sticky top-0 z-50 bg-dive-950/90 backdrop-blur-md border-b border-dive-800 transition-all duration-200">
+  <!-- Top utility bar: Cash reminder & quick phone -->
+  <div class="bg-dive-900 border-b border-dive-800/80 px-4 py-1.5 text-xs text-dive-400">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="font-mono text-neon-amber-400 font-semibold tracking-wider uppercase">{BAR_INFO.policy.payment}</span>
+        <span class="hidden sm:inline text-dive-500">•</span>
+        <span class="hidden sm:inline">{BAR_INFO.address.neighborhood}</span>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span class="hidden md:inline font-mono">Kitchen open late daily</span>
+        <a href={BAR_INFO.contact.phoneRaw} class="hover:text-neon-amber-400 font-mono transition-colors flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-neon-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          {BAR_INFO.contact.phone}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <!-- Brand Logo -->
+      <a href="/" class="group flex items-center gap-3 text-decoration-none py-1">
+        <div class="flex flex-col">
+          <BrandLogo class="h-7 sm:h-9 w-auto text-white group-hover:text-neon-amber-400 transition-colors drop-shadow-sm" glow={false} />
+          <span class="font-mono text-[9px] sm:text-[10px] text-neon-amber-400 uppercase tracking-widest mt-0.5 group-hover:text-amber-300 transition-colors">
+            Neighborhood Bar & Fusion Kitchen
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2">
+        {navLinks.map((link) => {
+          const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+          return (
+            <a
+              href={link.href}
+              class={`px-3.5 py-2 rounded font-medium text-sm transition-all tracking-wide ${
+                isActive
+                  ? 'text-neon-amber-400 bg-dive-900 border border-dive-700 shadow-sm'
+                  : 'text-dive-300 hover:text-white hover:bg-dive-900/60'
+              }`}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- Action Button: Get Directions -->
+      <div class="hidden sm:flex items-center space-x-3">
+        <a
+          href={BAR_INFO.maps.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-4 py-2 rounded bg-gradient-to-r from-amber-600 to-amber-500 text-dive-950 font-bold text-sm tracking-wide hover:from-amber-500 hover:to-amber-400 transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:shadow-[0_0_20px_rgba(245,158,11,0.5)] flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 text-dive-950" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          Directions
+        </a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <div class="flex lg:hidden">
+        <button
+          id="mobile-menu-button"
+          type="button"
+          class="p-2 rounded-md text-dive-300 hover:text-white hover:bg-dive-900 border border-dive-800 focus:outline-none focus:ring-2 focus:ring-neon-amber-500"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          aria-label="Toggle Navigation Menu"
+        >
+          <svg id="hamburger-icon" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="close-icon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-dive-950 border-b border-dive-800 px-4 pt-2 pb-6 space-y-2">
+    {navLinks.map((link) => {
+      const isActive = currentPath === link.href;
+      return (
+        <a
+          href={link.href}
+          class={`block px-3 py-2.5 rounded text-base font-medium transition-colors ${
+            isActive
+              ? 'text-neon-amber-400 bg-dive-900 border-l-4 border-neon-amber-500'
+              : 'text-dive-200 hover:text-white hover:bg-dive-900'
+          }`}
+        >
+          {link.label}
+        </a>
+      );
+    })}
+    <div class="pt-4 border-t border-dive-800 flex flex-col gap-2.5">
+      <a
+        href={BAR_INFO.maps.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full text-center py-2.5 rounded bg-amber-500 text-dive-950 font-bold text-sm tracking-wide"
+      >
+        Get Directions (123 Main Street)
+      </a>
+      <a
+        href={BAR_INFO.contact.phoneRaw}
+        class="w-full text-center py-2.5 rounded bg-dive-900 border border-dive-700 text-dive-100 font-mono text-sm hover:border-dive-500"
+      >
+        Call: {BAR_INFO.contact.phone}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const hamburger = document.getElementById('hamburger-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  if (button && menu && hamburger && closeIcon) {
+    button.addEventListener('click', () => {
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isExpanded));
+      menu.classList.toggle('hidden');
+      hamburger.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    });
+
+    // Close when clicking nav links
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.add('hidden');
+        hamburger.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        button.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

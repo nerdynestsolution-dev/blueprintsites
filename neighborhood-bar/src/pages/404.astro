@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="404 - Last Call | Your Company Name"
+  description="Looks like this page took a wrong turn. Head back to Your Company Name."
+>
+  <section class="min-h-[70vh] flex items-center justify-center py-20 px-4 text-center">
+    <div class="max-w-md mx-auto space-y-6">
+      <div class="stamp-badge px-4 py-1.5 rounded bg-red-950/40 text-neon-red border border-red-800/40 font-mono text-xs uppercase font-bold tracking-widest">
+        ⚠️ 404 Error: Tab Not Found
+      </div>
+
+      <h1 class="font-display text-7xl sm:text-8xl text-white tracking-wider">
+        LAST CALL!
+      </h1>
+
+      <p class="text-sm text-dive-300 font-sans leading-relaxed">
+        Looks like this page drank too many Stag tallboys and wandered off down the street. Let's get you back to the bar counter.
+      </p>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/"
+          class="px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-dive-950 font-bold font-mono text-xs uppercase tracking-wider transition-colors shadow-sm"
+        >
+          Return to Bar Home
+        </a>
+        <a
+          href="/menu"
+          class="px-6 py-3 rounded-lg bg-dive-900 border border-dive-700 hover:border-dive-500 text-white font-mono text-xs uppercase tracking-wider transition-colors"
+        >
+          Check the Menu
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

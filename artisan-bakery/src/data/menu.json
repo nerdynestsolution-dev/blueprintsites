@@ -1,0 +1,182 @@
+{
+  "menuNote": "All items are baked fresh from scratch. Counter availability varies throughout the day — call (314) 555-0100 to check today's selection or reserve larger quantities. Cash or check only.",
+  "categories": [
+    {
+      "id": "italian-pastries",
+      "name": "Italian Pastries",
+      "italianSubtitle": "Pasticceria Tradizionale",
+      "description": "Crisp pastry shells, silky crema pasticcera, and classic Sicilian and Northern Italian counter favorites made fresh daily.",
+      "items": [
+        {
+          "name": "Sicilian Cannoli (Traditional)",
+          "italianName": "Cannoli Siciliani",
+          "price": "Counter Pricing",
+          "unit": "Filled to Order",
+          "badge": "House Favorite",
+          "description": "Crisp golden pastry shells hand-piped to order with sweetened ricotta cream so every bite stays unmistakably crunchy."
+        },
+        {
+          "name": "Chocolate Chip Cannoli",
+          "italianName": "Cannoli con Gocce di Cioccolato",
+          "price": "Counter Pricing",
+          "unit": "Filled to Order",
+          "badge": "Best Seller",
+          "description": "Our signature fresh-piped Sicilian cannoli folded with semi-sweet mini chocolate chips and finished with a snowfall of powdered sugar."
+        },
+        {
+          "name": "Custard Puffs",
+          "italianName": "Bignè alla Crema",
+          "price": "Counter Pricing",
+          "unit": "Each",
+          "badge": "Daily Batch",
+          "description": "Airy golden choux pastry puffs generously filled with rich, velvety vanilla Italian pastry cream and lightly dusted with sugar."
+        },
+        {
+          "name": "Tiramisu",
+          "italianName": "Tiramisù Classico",
+          "price": "Counter Pricing",
+          "unit": "Individual / Tray",
+          "badge": "Classic",
+          "description": "Espresso-soaked ladyfingers layered with whipped mascarpone cream and finished with a fine dusting of bitter-sweet cocoa."
+        },
+        {
+          "name": "Napoleons",
+          "italianName": "Millefoglie",
+          "price": "Counter Pricing",
+          "unit": "Each",
+          "badge": "Scratch-Made",
+          "description": "Flaky, caramelized puff pastry layers alternating with rich vanilla custard and topped with traditional swirled icing."
+        },
+        {
+          "name": "Sfogliatelle",
+          "italianName": "Sfogliatella Riccia",
+          "price": "Counter Pricing",
+          "unit": "Each",
+          "badge": "Neapolitan Classic",
+          "description": "Paper-thin, shatteringly crisp clam-shaped pastry layers filled with warm ricotta, semolina, and bright hints of candied citrus."
+        },
+        {
+          "name": "Éclairs",
+          "italianName": "Éclair al Cioccolato",
+          "price": "Counter Pricing",
+          "unit": "Each",
+          "badge": "Daily Batch",
+          "description": "Tender baked choux shells filled with smooth custard cream and hand-dipped in a glossy dark chocolate glaze."
+        }
+      ]
+    },
+    {
+      "id": "stl-favorites",
+      "name": "St. Louis & Coffee Cake Favorites",
+      "italianSubtitle": "Specialità di St. Louis",
+      "description": "Beloved St. Louis morning staples baked in rich butter and dusted generously with confectioners' sugar.",
+      "items": [
+        {
+          "name": "Classic STL Gooey Butter Cake",
+          "italianName": "St. Louis Original",
+          "price": "Counter Pricing",
+          "unit": "Whole Cake / Squares",
+          "badge": "St. Louis Icon",
+          "description": "Our signature St. Louis favorite: a tender, golden yeast-raised cake base crowned with a rich, irresistibly gooey sweet butter topping and powdered sugar."
+        },
+        {
+          "name": "Pecan Coffee Cake",
+          "italianName": "Torta da Caffè alle Noci Pecan",
+          "price": "Counter Pricing",
+          "unit": "Whole / Sliced",
+          "badge": "Morning Favorite",
+          "description": "Soft, buttery coffee cake swirled with warm cinnamon sugar and baked beneath a generous glaze of toasted pecans."
+        },
+        {
+          "name": "Gooey Butter Danish",
+          "italianName": "Sfoglia al Burro",
+          "price": "Counter Pricing",
+          "unit": "Each",
+          "badge": "Fresh Daily",
+          "description": "Flaky laminated Danish pastry filled with a decadent ribbon of our scratch-made St. Louis gooey butter filling—ideal with morning coffee."
+        }
+      ]
+    },
+    {
+      "id": "italian-cookies",
+      "name": "Italian Cookies & Biscotti",
+      "italianSubtitle": "Biscotti Venduti a Peso • Sold by the Pound",
+      "description": "Weighed fresh from our glass display cases and boxed with classic baker's string—mix and match your favorites by the pound.",
+      "items": [
+        {
+          "name": "Rainbow Cookies",
+          "italianName": "Tricolori / Seven-Layer",
+          "price": "By the Pound",
+          "unit": "Sold by Weight",
+          "badge": "By the Pound",
+          "description": "Three jewel-toned layers of fragrant almond cake bound with sweet raspberry jam and enrobed in smooth dark chocolate."
+        },
+        {
+          "name": "Fig Cucidati",
+          "italianName": "Cuccidati Siciliani",
+          "price": "By the Pound",
+          "unit": "Sold by Weight",
+          "badge": "Sicilian Heritage",
+          "description": "Traditional Sicilian pastry cookies stuffed with a spiced fig, nut, and warm citrus filling, finished with sweet glaze and festive nonpareils."
+        },
+        {
+          "name": "Almond Biscotti",
+          "italianName": "Cantucci alle Mandorle",
+          "price": "By the Pound",
+          "unit": "Sold by Weight",
+          "badge": "Twice-Baked",
+          "description": "Crisp, golden twice-baked Italian almond cookies studded with whole roasted almonds—crafted for dipping into espresso or cappuccino."
+        },
+        {
+          "name": "Amaretti",
+          "italianName": "Amaretti Morbidi",
+          "price": "By the Pound",
+          "unit": "Sold by Weight",
+          "badge": "Almond Paste",
+          "description": "Aromatic, crackle-topped Italian almond cookies with a delicate crisp exterior and rich, chewy almond-paste center."
+        },
+        {
+          "name": "Pine Nut (Pignoli) Cookies",
+          "italianName": "Biscotti ai Pinoli",
+          "price": "By the Pound",
+          "unit": "Sold by Weight",
+          "badge": "Artisan Classic",
+          "description": "Tender, chewy almond-paste cookies generously encrusted with golden toasted pine nuts for a rich, unmistakable Italian finish."
+        }
+      ]
+    },
+    {
+      "id": "breads-cakes",
+      "name": "Fresh Breads & Custom Cakes",
+      "italianSubtitle": "Pane Fresco & Torte su Ordinazione",
+      "description": "Crusty neighborhood loaves baked fresh and heirloom celebration cakes crafted to order by telephone.",
+      "items": [
+        {
+          "name": "Italian Bread Loaves",
+          "italianName": "Pane Italiano",
+          "price": "Counter Pricing",
+          "unit": "Per Loaf",
+          "badge": "Baked Fresh",
+          "description": "Traditional hearth-baked Italian loaves with a crisp, golden-brown crust and soft, flavorful crumb—perfect for family pasta nights and toasted ravioli."
+        },
+        {
+          "name": "Dinner Rolls",
+          "italianName": "Panini Freschi",
+          "price": "Counter Pricing",
+          "unit": "Half Dozen / Dozen",
+          "badge": "Daily Bake",
+          "description": "Soft, golden-topped Italian dinner rolls baked daily for Sunday suppers, sandwiches, and family gatherings."
+        },
+        {
+          "name": "Wedding & Birthday Cakes",
+          "italianName": "Torte per Cerimonie",
+          "price": "Phone Order",
+          "unit": "Call (314) 555-0100",
+          "badge": "By Phone Order",
+          "isPhoneOrder": true,
+          "description": "Custom celebration cakes—including traditional Italian rum cake, whipped cream, and buttercream creations—hand-decorated to order. Call (314) 555-0100 to reserve."
+        }
+      ]
+    }
+  ]
+}

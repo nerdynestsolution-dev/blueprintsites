@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import siteConfig from '../data/siteConfig.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://yourcompanyname.com').toString();
+
+const bakerySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  '@id': 'https://yourcompanyname.com/#bakery',
+  name: siteConfig.business.name,
+  alternateName: siteConfig.business.legalName,
+  description: siteConfig.business.description,
+  url: canonicalUrl,
+  telephone: siteConfig.business.phone.schema,
+  foundingDate: String(siteConfig.business.established),
+  priceRange: '$',
+  servesCuisine: ['Italian', 'Italian Pastries', 'Bakery', 'Desserts'],
+  paymentAccepted: 'Cash, Check',
+  currenciesAccepted: 'USD',
+  hasMap: siteConfig.business.links.googleMaps,
+  sameAs: [siteConfig.business.links.instagram],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.business.address.street,
+    addressLocality: siteConfig.business.address.city,
+    addressRegion: siteConfig.business.address.state,
+    postalCode: siteConfig.business.address.zip,
+    addressCountry: 'US',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: siteConfig.business.geo.latitude,
+    longitude: siteConfig.business.geo.longitude,
+  },
+  openingHours: ['Tu-Sa 08:00-16:00'],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '08:00',
+      closes: '16:00',
+    },
+  ],
+  areaServed: {
+    '@type': 'City',
+    name: 'St. Louis, MO',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={siteConfig.seo.keywords} />
+    <meta name="theme-color" content="#B84A39" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={siteConfig.business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Twitter / Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Local Business Geo Meta -->
+    <meta name="geo.region" content="US-MO" />
+    <meta name="geo.placename" content="St. Louis" />
+    <meta name="geo.position" content={`${siteConfig.business.geo.latitude};${siteConfig.business.geo.longitude}`} />
+    <meta name="ICBM" content={`${siteConfig.business.geo.latitude}, ${siteConfig.business.geo.longitude}`} />
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org Bakery JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(bakerySchema)} />
+  </head>
+  <body class="bg-cream text-espresso selection:bg-terracotta/20 selection:text-espresso">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded bg-espresso text-flour font-semibold text-sm shadow-lg"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,115 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import EventCard from "../components/EventCard.astro";
+import { BAR_INFO } from "../data/barInfo";
+
+const allEvents = (await getCollection("events")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<Layout
+  title="Events | Your Company Name"
+  description="Check out trivia, free pool Tuesdays, Friday dive karaoke, patio sessions, and holiday parties at Your Company Name in St. Louis."
+>
+  <!-- Page Header -->
+  <section
+    class="py-12 sm:py-16 bg-dive-900 border-b border-dive-800 text-center relative overflow-hidden"
+  >
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        class="stamp-badge px-3 py-1 rounded bg-amber-500/20 text-neon-amber-400 font-mono text-xs font-bold uppercase tracking-wider mb-3"
+      >
+        🎱 Neighborhood Happenings
+      </div>
+      <h1
+        class="font-display text-4xl sm:text-6xl md:text-7xl text-white tracking-wider"
+      >
+        EVENTS
+      </h1>
+      <p
+        class="font-sans text-base sm:text-lg text-dive-300 max-w-2xl mx-auto mt-2"
+      >
+        From free pool and pub trivia to dive bar karaoke, back patio sessions,
+        and holiday parties. Always friendly, never pretentious.
+      </p>
+    </div>
+  </section>
+
+  <!-- Events Content -->
+  <section class="py-12 bg-dive-950 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      <!-- Events Grid -->
+      <div>
+        <div class="flex items-center gap-3 mb-8 pb-3 border-b border-dive-800">
+          <span class="text-3xl">🗓️</span>
+          <div>
+            <h2
+              class="font-display text-3xl sm:text-4xl text-white tracking-wide"
+            >
+              UPCOMING EVENTS
+            </h2>
+            <p class="font-mono text-xs text-neon-amber-400">
+              Gatherings, tournaments, karaoke & parties at Your Company Name
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {
+            allEvents.map((ev) => (
+              <EventCard
+                title={ev.data.title}
+                dayOfWeek={ev.data.dayOfWeek}
+                date={ev.data.date}
+                time={ev.data.time}
+                category={ev.data.category}
+                specials={ev.data.specials}
+                isFeatured={ev.data.isFeatured}
+                badge={ev.data.badge || ev.data.dayOfWeek || ev.data.date || "Event"}
+                description={ev.body ?? ""}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Host Your Private Event / Patio Callout -->
+      <div
+        class="rounded-2xl bg-gradient-to-r from-dive-900 via-dive-850 to-dive-900 border border-dive-700 p-8 sm:p-12 text-center max-w-3xl mx-auto space-y-4"
+      >
+        <span
+          class="font-mono text-xs text-neon-amber-400 uppercase tracking-widest"
+        >
+          Private Gatherings & Birthdays
+        </span>
+        <h3 class="font-display text-3xl sm:text-4xl text-white tracking-wide">
+          HOST YOUR PARTY ON OUR BACK PATIO
+        </h3>
+        <p
+          class="text-sm text-dive-300 font-sans leading-relaxed max-w-xl mx-auto"
+        >
+          Planning a birthday blowout, rehearsal after-party, or neighborhood
+          hangout? Our open-air back patio holds up to 60 guests with dedicated
+          Korean kitchen catering options and cash bar tabs.
+        </p>
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+          <button
+            id="open-contact-modal-btn"
+            type="button"
+            class="px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-dive-950 font-mono text-xs uppercase font-bold tracking-wider transition-colors shadow-sm"
+          >
+            Inquire About Patio Booking
+          </button>
+          <a
+            href={BAR_INFO.contact.phoneRaw}
+            class="px-6 py-3 rounded-lg bg-dive-950 border border-dive-700 hover:border-dive-500 text-white font-mono text-xs uppercase tracking-wider transition-colors"
+          >
+            Call Bar: {BAR_INFO.contact.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,149 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  redirectUrl?: string;
+}
+
+const {
+  title = "Your Company Name | Sports Bar & Watch Party Venue • 54+ HD TVs • St. Louis, MO",
+  description = "Your Company Name at 123 Main Street, St. Louis, MO 63101. Premier Sports Bar & Watch Party Venue for College Football, NFL Sunday Ticket & RedZone, UFC PPVs, F1, and STL sports across 54+ HD screens with full game sound.",
+  keywords = "St Louis sports bar, watch party venue St Louis, NFL Sunday Ticket St Louis, UFC watch party St Louis, 54 TVs sports bar STL, Your Company Name, sports bar happy hour",
+  ogImage = "/gallery/crowds/game-day-bar-crowd-and-hd-screens.jpg",
+  redirectUrl,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://yourcompanyname.com');
+
+const jsonLdSchema = {
+  "@context": "https://schema.org",
+  "@type": ["BarOrPub", "SportsActivityLocation"],
+  "additionalType": "https://schema.org/BarOrPub",
+  "name": "Your Company Name",
+  "alternateName": "Your Company Name — Sports Bar & Watch Party Venue",
+  "description": "High-energy Sports Bar & Watch Party Venue at 123 Main Street, St. Louis, MO 63101 featuring 54+ HD screens, full game day audio, NFL Sunday Ticket & RedZone, UFC Pay-Per-Views, 24 draft taps, and scratch bar food.",
+  "url": "https://yourcompanyname.com",
+  "telephone": "+1-314-555-0100",
+  "email": "info@yourcompanyname.com",
+  "priceRange": "$$",
+  "servesCuisine": ["American", "Bar Bites", "Sports Bar", "Wings", "Burgers"],
+  "paymentAccepted": "Cash, Credit Card, Debit Card, Apple Pay, Google Pay",
+  "currenciesAccepted": "USD",
+  "hasMap": "https://maps.google.com/?q=St+Louis+MO",
+  "menu": "https://yourcompanyname.com/menu",
+  "acceptsReservations": "False",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Main Street",
+    "addressLocality": "St. Louis",
+    "addressRegion": "MO",
+    "postalCode": "63101",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 38.6270,
+    "longitude": -90.1994
+  },
+  "sameAs": [
+    "https://instagram.com/yourcompany"
+  ],
+  "potentialAction": {
+    "@type": "OrderAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://yourcompanyname.com/menu",
+      "inLanguage": "en-US",
+      "actionPlatform": [
+        "http://schema.org/DesktopWebPlatform",
+        "http://schema.org/MobileWebPlatform"
+      ]
+    },
+    "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday"],
+      "opens": "15:00",
+      "closes": "23:59"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Wednesday", "Thursday", "Sunday"],
+      "opens": "11:00",
+      "closes": "23:59"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Friday", "Saturday"],
+      "opens": "11:00",
+      "closes": "01:30"
+    }
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {redirectUrl && <meta http-equiv="refresh" content={`0;url=${redirectUrl}`} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Your Company Name" />
+    <meta name="geo.region" content="US-MO" />
+    <meta name="geo.placename" content="St. Louis, MO" />
+    <meta name="geo.position" content="38.6270;-90.1994" />
+
+    <!-- OpenGraph / Facebook -->
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Your Company Name" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Fonts with display=swap for zero CLS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Cloudflare Turnstile Anti-Bot Challenge Script -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <!-- Local SEO JSON-LD Schema Markup -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdSchema)} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-mizzou-black text-white">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

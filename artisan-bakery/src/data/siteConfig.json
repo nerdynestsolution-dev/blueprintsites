@@ -1,0 +1,100 @@
+{
+  "business": {
+    "name": "Your Company Name",
+    "legalName": "Your Company Name",
+    "established": 1995,
+    "tagline": "Artisan Bakery & Carryout Counter",
+    "shortTagline": "Artisan Bakery & Carryout Counter",
+    "description": "Your Company Name is an Artisan Bakery & Carryout Counter at 123 Main Street, St. Louis, MO 63101. Famous for scratch-made Sicilian cannoli filled to order, classic St. Louis gooey butter cake, Italian cookies by the pound, fresh breads, and custom celebration cakes.",
+    "address": {
+      "street": "123 Main Street",
+      "city": "St. Louis",
+      "state": "MO",
+      "zip": "63101",
+      "neighborhood": "Downtown",
+      "crossStreets": "123 Main Street • St. Louis, MO 63101",
+      "full": "123 Main Street, St. Louis, MO 63101"
+    },
+    "geo": {
+      "latitude": 38.627,
+      "longitude": -90.1994
+    },
+    "phone": {
+      "display": "(314) 555-0100",
+      "href": "tel:+13145550100",
+      "schema": "+1-314-555-0100"
+    },
+    "email": "info@yourcompanyname.com",
+    "links": {
+      "googleMaps": "https://maps.google.com/?q=St+Louis+MO",
+      "googleMapsEmbed": "https://maps.google.com/maps?q=123+Main+Street,+St.+Louis,+MO+63101&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      "instagram": "https://instagram.com/yourcompany",
+      "instagramHandle": "@yourcompany"
+    }
+  },
+  "noticeBar": {
+    "badge": "Notice",
+    "text": "Cash or Check Only • Tue–Sat 8:00 AM – 4:00 PM",
+    "desktopSuffix": "• 123 Main Street, St. Louis, MO 63101"
+  },
+  "hours": {
+    "summary": "Tue–Sat 8:00 AM – 4:00 PM",
+    "schedule": [
+      { "days": "Tuesday – Saturday", "hours": "8:00 AM – 4:00 PM", "isOpen": true },
+      { "days": "Sunday – Monday", "hours": "Closed", "isOpen": false }
+    ],
+    "holidayNote": "Holiday hours may vary — call ahead to confirm."
+  },
+  "policies": {
+    "paymentShort": "Cash or Check Only",
+    "paymentDetail": "We do not accept credit or debit cards. Please bring cash or a local check when visiting our counter.",
+    "serviceStyleShort": "Carryout & Special-Order Counter Only",
+    "serviceStyleDetail": "Classic walk-up neighborhood counter with no indoor dine-in seating. Everything is packed fresh in classic string-tied bakery boxes to go.",
+    "parkingNote": "Convenient street parking available along 123 Main Street and adjacent downtown blocks."
+  },
+  "customOrders": {
+    "headline": "Pre-Order Online or Call the Counter",
+    "subheadline": "Every custom cake, Italian cookie tray, and bulk pastry box is prepared by hand in our kitchen. Submit a pre-order request below or call (314) 555-0100 directly—we will confirm your order and pickup time by phone.",
+    "leadTimeNote": "We recommend ordering at least 48–72 hours ahead for custom cakes and large cookie trays, and 1–2 weeks early for major holidays (Easter, St. Joseph's Day, Thanksgiving, and Christmas).",
+    "formspreeEndpoint": "#order-demo",
+    "items": [
+      {
+        "title": "Wedding & Birthday Cakes",
+        "detail": "Italian rum cakes, classic buttercream celebration cakes, and tiered wedding cakes with custom inscriptions."
+      },
+      {
+        "title": "Assorted Italian Cookie Trays",
+        "detail": "Custom-wrapped 2 lb, 3 lb, and 5 lb trays of rainbow cookies, fig cucidati, biscotti, amaretti, and pignoli."
+      },
+      {
+        "title": "Bulk Cannoli & Pastry Boxes",
+        "detail": "Dozen and half-dozen boxes of traditional or chocolate chip cannoli, custard puffs, éclairs, and tiramisu."
+      },
+      {
+        "title": "Seasonal & Holiday Specialties",
+        "detail": "Reserve St. Joseph's Day zeppole, holiday panettone, Easter breads, and extra gooey butter cakes in advance."
+      }
+    ]
+  },
+  "story": {
+    "eyebrow": "Our Heritage • Artisan Bakery & Carryout Counter",
+    "headline": "Crafted Fresh Every Morning on Main Street",
+    "paragraphs": [
+      "Founded in St. Louis, Your Company Name has welcomed neighbors, families, and visitors to our brick storefront at 123 Main Street, St. Louis, MO 63101.",
+      "Our bakers honor time-tested Italian recipes and St. Louis traditions—piping crisp cannoli shells to order, dusting rich scratch-made gooey butter cake with powdered sugar, and weighing out Italian cookies by the pound behind our classic counter.",
+      "Whether you are picking up Sunday morning coffee cake, a string-tied box of fig cucidati and rainbow cookies, or a custom celebration cake for a family milestone, every bite carries the warmth of a neighborhood bakery institution."
+    ],
+    "quote": "We don’t cut corners, we don’t use shortcuts, and we bake every morning with the care our community deserves.",
+    "quoteAttribution": "Your Company Name • 123 Main Street, St. Louis, MO 63101",
+    "badges": [
+      "Scratch-Made Daily",
+      "Artisan Bakery & Carryout Counter",
+      "St. Louis Favorite"
+    ]
+  },
+  "seo": {
+    "title": "Your Company Name | Artisan Bakery & Carryout Counter",
+    "description": "Visit Your Company Name, an Artisan Bakery & Carryout Counter at 123 Main Street, St. Louis, MO 63101. Famous for scratch-made Sicilian cannoli, classic St. Louis gooey butter cake, Italian cookies by the pound, fresh breads & custom cakes.",
+    "keywords": "Your Company Name, Artisan Bakery & Carryout Counter, bakery St. Louis, cannoli St. Louis, gooey butter cake, Italian cookies St. Louis, 123 Main Street St. Louis MO 63101"
+  }
+}

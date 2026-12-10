@@ -1,0 +1,345 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServiceVisual from '../components/ServiceVisual.astro';
+import siteConfig from '../data/siteConfig.json';
+import { getCollection, render } from 'astro:content';
+
+const servicesRaw = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const services = await Promise.all(
+  servicesRaw.map(async (entry) => {
+    const { Content } = await render(entry);
+    return { entry, Content };
+  })
+);
+
+const lifecyclePhases = [
+  {
+    step: '01',
+    icon: 'assignment',
+    title: 'Discovery & Basis of Design',
+    desc: 'Establish thermal design criteria, existing utility capacity, owner operational goals, and Missouri/Illinois code benchmarks.',
+    gate: 'GATE: OWNER BOD SIGN-OFF',
+  },
+  {
+    step: '02',
+    icon: 'thermostat',
+    title: 'Thermodynamic & Load Modeling',
+    desc: 'Hourly load simulations, HVAC topology comparisons, lifecycle cost analysis, and early mechanical shaft/room allocations.',
+    gate: 'GATE: 50% DD REVIEW & SIZING',
+  },
+  {
+    step: '03',
+    icon: 'view_in_ar',
+    title: 'Coordinated Revit Construction Docs',
+    desc: 'Clash-free LOD 350–400 Revit MEP models, CSI MasterFormat specifications, equipment schedules, and PE-stamped permit sets.',
+    gate: 'GATE: PE SEAL & PERMIT READY',
+  },
+  {
+    step: '04',
+    icon: 'fact_check',
+    title: 'Construction Admin & Cx Support',
+    desc: 'Prompt submittal reviews, RFI responses, field observation reports, air/water balancing review, and functional commissioning support.',
+    gate: 'GATE: SUBSTANTIAL COMPLETION',
+  },
+];
+
+const softwareMatrix = [
+  {
+    discipline: 'Mechanical & Thermodynamics',
+    codes: 'ASHRAE 90.1, 62.1, 55 · IMC · IECC 2021/2024',
+    tools: 'Trane TRACE 3D Plus, EnergyPlus, Carrier HAP',
+  },
+  {
+    discipline: 'Hydronics & Process Piping',
+    codes: 'ASME B31.1 / B31.3 · NFPA 54 · Missouri Boiler Code',
+    tools: 'AFT Fathom, Bell & Gossett ESP-Systemwize',
+  },
+  {
+    discipline: 'Building Information Modeling (BIM)',
+    codes: 'USIBD LOA Specs · AIA G202 BIM Protocol',
+    tools: 'Autodesk Revit MEP, Navisworks Manage, ACC / BIM 360',
+  },
+  {
+    discipline: 'Sustainable Energy & Decarbonization',
+    codes: 'USGBC LEED v4.1 · St. Louis BEPS · 179D Standards',
+    tools: 'IES Virtual Environment (IES-VE), eQUEST, OpenStudio',
+  },
+];
+---
+
+<BaseLayout
+  title="Engineering Services"
+  description="Your Company Name — Mechanical Engineering & Consulting Firm offering HVAC design, design-assist value engineering, ASHRAE energy audits, Revit BIM coordination, and sustainable building design in St. Louis, MO."
+>
+  <!-- Top Spec Strip -->
+  <div class="w-full bg-surface-card border-b border-border-steel">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-on-surface-variant uppercase">
+      <span class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+        SPECIFICATION DISCIPLINE MATRIX · ST. LOUIS, MO
+      </span>
+      <span>STANDARDS: ASHRAE 90.1 · IMC · NFPA · LEED v4.1</span>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <section class="w-full bg-surface-card border-b border-border-steel py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 bg-surface-container-low border border-border-steel px-3 py-1 rounded mb-4">
+            <span class="material-symbols-outlined text-sm text-secondary">engineering</span>
+            <span class="credential-chip text-on-surface">TECHNICAL CAPABILITIES &amp; ENGINEERING DISCIPLINES</span>
+          </div>
+          <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-on-surface tracking-tight leading-[1.1]">
+            Engineered for Performance, Constructability, and Longevity.
+          </h1>
+          <p class="text-base sm:text-lg text-on-surface-variant mt-4 leading-relaxed max-w-2xl">
+            From conceptual feasibility and design-assist budgeting through LOD 400 Revit coordination and field verification, we deliver rigorous mechanical engineering tailored to St. Louis and Midwest projects.
+          </p>
+        </div>
+
+        <div class="bg-surface-alabaster border border-border-steel rounded-xl p-5 shrink-0 min-w-[260px]">
+          <div class="flex items-center justify-between mb-3">
+            <span class="credential-chip text-on-surface-variant">CORE PRACTICE METRICS</span>
+            <span class="material-symbols-outlined text-secondary text-base">verified</span>
+          </div>
+          <div class="grid grid-cols-2 gap-4 divide-x divide-border-steel">
+            <div>
+              <div class="font-display text-2xl font-extrabold text-on-surface tabular-nums">100%</div>
+              <div class="font-mono text-[11px] text-on-surface-variant mt-0.5">PE Principal Review</div>
+            </div>
+            <div class="pl-4">
+              <div class="font-display text-2xl font-extrabold text-secondary tabular-nums">LOD 400</div>
+              <div class="font-mono text-[11px] text-on-surface-variant mt-0.5">BIM Precision Target</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Links -->
+      <div class="mt-8 pt-6 border-t border-border-steel flex flex-wrap gap-2">
+        {services.map(({ entry }) => (
+          <a
+            href={`#${entry.id}`}
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-alabaster hover:bg-slate-heavy hover:text-on-primary border border-border-steel text-xs font-mono font-semibold text-on-surface transition-colors"
+          >
+            <span class="text-secondary group-hover:text-secondary-container">0{entry.data.order}</span>
+            <span>{entry.data.title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dynamic Services Engineering Blocks -->
+  <section class="w-full py-12 lg:py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 space-y-16 lg:space-y-24">
+      {services.map(({ entry, Content }, index) => {
+        const isEven = index % 2 === 1;
+        return (
+          <article
+            id={entry.id}
+            class="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+          >
+            <!-- Text & Deliverables Column -->
+            <div class:list={['lg:col-span-7 space-y-5', isEven && 'lg:order-2']}>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="credential-chip bg-surface-container-high text-secondary px-2.5 py-1 rounded">
+                  {entry.data.disciplineCode ?? `DISCIPLINE // 0${entry.data.order}`}
+                </span>
+                {entry.data.disciplineTag && (
+                  <span class="credential-chip text-on-surface-variant">{entry.data.disciplineTag}</span>
+                )}
+              </div>
+
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+                {entry.data.title}
+              </h2>
+
+              <div class="bio-prose text-base">
+                <Content />
+              </div>
+
+              <!-- Key Deliverables Box -->
+              <div class="bg-surface-card border border-border-steel rounded-xl overflow-hidden shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
+                <div class="px-5 py-3 bg-surface-alabaster border-b border-border-steel flex items-center justify-between">
+                  <span class="credential-chip text-on-surface">KEY DELIVERABLES</span>
+                  <span class="credential-chip text-on-tertiary-container">
+                    [{entry.data.specBadge ?? 'SPEC VERIFIED'}]
+                  </span>
+                </div>
+                <ul class="p-5 space-y-3">
+                  {entry.data.deliverables.map((item) => (
+                    <li class="flex items-start gap-2.5 text-sm text-on-surface leading-snug">
+                      <span class="material-symbols-outlined text-on-tertiary-container text-lg shrink-0 mt-0.5">
+                        check_circle
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {entry.data.tags && entry.data.tags.length > 0 && (
+                <div class="flex flex-wrap gap-2 pt-1">
+                  {entry.data.tags.map((tag) => (
+                    <span class="credential-chip bg-surface-card border border-border-steel text-on-surface-variant px-2.5 py-1 rounded">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <!-- Visual Architectural Schematic Column -->
+            <div class:list={['lg:col-span-5 lg:sticky lg:top-28', isEven && 'lg:order-1']}>
+              <ServiceVisual
+                image={entry.data.image}
+                title={entry.data.title}
+                disciplineCode={entry.data.disciplineCode ?? `DISCIPLINE // 0${entry.data.order}`}
+                icon={entry.data.icon}
+                highlights={entry.data.highlights}
+                caption={entry.data.imageCaption}
+              />
+              <div class="mt-4 flex justify-end">
+                <a
+                  href={`/contact?service=${encodeURIComponent(entry.data.title)}`}
+                  class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-secondary hover:text-on-surface transition-colors uppercase"
+                >
+                  <span>Discuss {entry.data.title.split('&')[0].trim()} Scope</span>
+                  <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Four-Phase Engineering Lifecycle -->
+  <section class="w-full bg-surface-card border-y border-border-steel py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="credential-chip text-secondary block mb-2">Delivery Methodology</span>
+          <h2 class="font-display text-3xl font-bold text-on-surface tracking-tight">
+            Four-Phase Engineering Lifecycle
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-on-surface-variant max-w-md">
+          A disciplined stage-gate workflow ensuring technical quality control from initial Basis of Design through commissioning.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {lifecyclePhases.map((phase) => (
+          <div class="bg-surface-alabaster border border-border-steel rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-display text-3xl font-extrabold text-secondary/35 tabular-nums">{phase.step}</span>
+                <span class="material-symbols-outlined text-secondary text-xl">{phase.icon}</span>
+              </div>
+              <h3 class="font-display text-lg font-bold text-on-surface mb-2">{phase.title}</h3>
+              <p class="text-sm text-on-surface-variant leading-relaxed">{phase.desc}</p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-border-steel font-mono text-[11px] font-semibold text-on-surface-variant">
+              {phase.gate}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Jurisdictional Standards & Software Suite Table -->
+  <section class="w-full bg-surface-alabaster py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="credential-chip text-secondary block mb-1.5">Compliance Baseline</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+            Jurisdictional Standards &amp; Modeling Software Suite
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-secondary font-semibold">UPDATED FOR MISSOURI / ILLINOIS CODES</span>
+      </div>
+
+      <div class="bg-surface-card border border-border-steel rounded-xl overflow-x-auto shadow-[0_1px_3px_0_rgba(15,23,42,0.04)]">
+        <table class="w-full text-left border-collapse min-w-[680px]">
+          <thead>
+            <tr class="bg-surface-alabaster border-b border-border-steel">
+              <th class="py-3.5 px-5 credential-chip text-on-surface-variant">Engineering Discipline</th>
+              <th class="py-3.5 px-5 credential-chip text-on-surface-variant">Primary Governing Codes</th>
+              <th class="py-3.5 px-5 credential-chip text-on-surface-variant">Computational Software Suite</th>
+              <th class="py-3.5 px-5 credential-chip text-on-surface-variant">Verification Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-steel text-sm">
+            {softwareMatrix.map((row) => (
+              <tr class="hover:bg-surface-alabaster/70 transition-colors">
+                <td class="py-4 px-5 font-semibold text-on-surface">{row.discipline}</td>
+                <td class="py-4 px-5 font-mono text-xs text-on-surface-variant">{row.codes}</td>
+                <td class="py-4 px-5 text-on-surface-variant">{row.tools}</td>
+                <td class="py-4 px-5">
+                  <span class="inline-flex items-center gap-1 credential-chip text-on-tertiary-container bg-on-tertiary-container/10 border border-on-tertiary-container/30 px-2.5 py-1 rounded">
+                    ✓ VERIFIED
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom RFP Consultation Box -->
+  <section class="w-full bg-surface-card border-t border-border-steel py-16">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12">
+      <div class="bg-surface-alabaster border border-border-steel rounded-2xl p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-accent-red"></span>
+            <span class="credential-chip text-on-surface-variant">REQUEST FOR PROPOSAL &amp; PE CONSULTATION</span>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-on-surface tracking-tight">
+            Ready to Scope Your Next Development or Facility Overhaul?
+          </h2>
+          <p class="text-base text-on-surface-variant mt-2.5 max-w-2xl leading-relaxed">
+            Connect directly with our St. Louis engineering principals to discuss schematic feasibility, design-assist pricing, or upcoming RFP deadlines across Missouri and Illinois.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a
+              href="/contact"
+              class="inline-flex items-center justify-center bg-slate-heavy hover:bg-secondary text-on-primary text-xs font-bold uppercase tracking-wider px-6 py-3.5 rounded transition-colors"
+            >
+              Initiate Project Consultation
+            </a>
+            <a
+              href="/markets"
+              class="inline-flex items-center justify-center bg-surface-card hover:border-secondary text-on-surface border border-border-steel text-xs font-semibold uppercase tracking-wider px-6 py-3.5 rounded transition-colors"
+            >
+              Explore Market Sectors
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-surface-card border border-border-steel rounded-xl p-5 font-mono text-xs space-y-2">
+          <div class="credential-chip text-secondary">ST. LOUIS ENGINEERING OFFICE</div>
+          <div class="font-sans font-bold text-sm text-on-surface">{siteConfig.legalName}</div>
+          <div class="text-on-surface-variant">{siteConfig.address.street}</div>
+          <div class="text-on-surface-variant">{siteConfig.address.city}, {siteConfig.address.state} {siteConfig.address.postalCode}</div>
+          <div class="pt-2 border-t border-border-steel text-on-surface">
+            DIRECT: {siteConfig.contact.phone}
+          </div>
+          <div class="text-secondary">{siteConfig.contact.rfpEmail}</div>
+          <div class="pt-1 text-[11px] text-on-tertiary-container">
+            ✓ TYPICAL RFP TURNAROUND: 24–48 HRS
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

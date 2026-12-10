@@ -1,0 +1,4 @@
+# Cloudflare Pages SPA fallback routing (serves pre-rendered route HTML first, falls back to /index.html)
+/hours-and-location /location 301
+/party-room /reservations 301
+/* /index.html 200
