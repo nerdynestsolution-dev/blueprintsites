@@ -71,7 +71,7 @@ export const SEO: React.FC<SEOProps> = ({
     name: SITE_CONFIG.name,
     alternateName: SITE_CONFIG.subtitle,
     description:
-      'Your Company Name — Local Fuel & Supply Depot at 123 Main Street, St. Louis, MO 63101. Casual neighborhood bar and grill serving charbroiled burgers, 1-lb hot wings, signature sourdough melts, soups, salads, and cold drinks.',
+      'Your Company Name — Local Dive Bar at 123 Main Street, St. Louis, MO 63101. Casual neighborhood bar and grill serving charbroiled burgers, 1-lb hot wings, signature sourdough melts, soups, salads, and cold drinks.',
     slogan: SITE_CONFIG.brandStatement,
     url: baseUrl,
     telephone: '+1-314-555-0100',

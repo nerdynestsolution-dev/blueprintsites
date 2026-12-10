@@ -6,7 +6,7 @@ import { GalleryImage, SpecialItem, EventItem } from '../types';
  */
 export const SITE_CONFIG = {
   name: 'Your Company Name',
-  subtitle: 'Local Fuel & Supply Depot',
+  subtitle: 'Local Dive Bar',
   legalName: 'Your Company Name',
   tagline: 'Good Food. Cold Drinks. Good Times.',
   heroSubheadline:

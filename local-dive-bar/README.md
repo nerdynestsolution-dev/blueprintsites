@@ -1,6 +1,6 @@
 # Your Company Name — Official Website & Owner Admin Portal
 
-A modern, mobile-first, SEO-optimized website and content management portal for **Your Company Name** — *Local Fuel & Supply Depot* (`123 Main Street, St. Louis, MO 63101`), built with **React**, **Vite**, **TypeScript**, **Tailwind CSS**, **Supabase**, and **Lucide Icons**, ready for **Cloudflare Pages** deployment.
+A modern, mobile-first, SEO-optimized website and content management portal for **Your Company Name** — *Local Dive Bar* (`123 Main Street, St. Louis, MO 63101`), built with **React**, **Vite**, **TypeScript**, **Tailwind CSS**, **Supabase**, and **Lucide Icons**, ready for **Cloudflare Pages** deployment.
 
 > *"Our Goal is the same as yours - We want you to have a good meal at a fair price, while sharing time."*
 

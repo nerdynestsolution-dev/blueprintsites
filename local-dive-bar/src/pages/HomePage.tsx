@@ -58,8 +58,8 @@ export const HomePage: React.FC = () => {
   return (
     <>
       <SEO
-        title="Local Fuel & Supply Depot in St. Louis, MO"
-        description="Good Food. Cold Drinks. Good Times. Visit Your Company Name — Local Fuel & Supply Depot at 123 Main Street, St. Louis, MO 63101 for charbroiled burgers, 1-lb wings, sourdough melts, cold beer, and our outdoor patio."
+        title="Local Dive Bar in St. Louis, MO"
+        description="Good Food. Cold Drinks. Good Times. Visit Your Company Name — Local Dive Bar at 123 Main Street, St. Louis, MO 63101 for charbroiled burgers, 1-lb wings, sourdough melts, cold beer, and our outdoor patio."
         canonicalPath="/"
       />
 

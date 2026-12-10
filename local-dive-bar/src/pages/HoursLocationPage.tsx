@@ -19,7 +19,7 @@ export const HoursLocationPage: React.FC = () => {
     <>
       <SEO
         title="Hours & Location — 123 Main Street, St. Louis, MO 63101"
-        description="Visit Your Company Name — Local Fuel & Supply Depot at 123 Main Street, St. Louis, MO 63101. View published business hours, Google Maps directions, outdoor patio info, phone number, and online ordering."
+        description="Visit Your Company Name — Local Dive Bar at 123 Main Street, St. Louis, MO 63101. View published business hours, Google Maps directions, outdoor patio info, phone number, and online ordering."
         canonicalPath="/hours-location"
       />
 
