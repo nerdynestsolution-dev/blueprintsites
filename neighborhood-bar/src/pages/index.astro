@@ -4,13 +4,12 @@ import { BAR_INFO } from "../data/barInfo";
 import LiveHoursStatus from "../components/LiveHoursStatus.astro";
 import BrandLogo from "../components/BrandLogo.astro";
 import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
 
-// Import images for hero and sections
-import wingsImg from "../assets/images/gallery/korean-fried-wings.jpg";
-import interiorImg from "../assets/images/gallery/dive-bar-interior.jpg";
-import poolImg from "../assets/images/gallery/pool-table-game-room.jpg";
-import BarImg from "../assets/images/hero/hero-bar.jpg";
+const heroBarImage = "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80";
+const interiorImage = "https://images.unsplash.com/photo-1649774053134-1cb71573ce96?auto=format&fit=crop&w=1200&q=80";
+const wingsImage = "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=1200&q=80";
+const poolImage = "https://images.unsplash.com/photo-1535066925810-38b22c6b8255?auto=format&fit=crop&w=1200&q=80";
+const loungeImage = "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=80";
 
 // Fetch popular menu items and weekly events
 const allMenuItems = await getCollection("menu");
@@ -58,8 +57,8 @@ function parsePrice(rawPrice: string): { main: string; sub: string | null } {
   >
     <!-- Hero Background Image with Atmospheric Lighting -->
     <div class="absolute inset-0 z-0">
-      <Image
-        src={BarImg}
+      <img
+        src={heroBarImage}
         alt="Your Company Name bar interior and counter"
         class="w-full h-full object-cover object-center filter brightness-45 contrast-110"
         loading="eager"
@@ -611,10 +610,11 @@ function parsePrice(rawPrice: string): { main: string; sub: string | null } {
           href="/gallery"
           class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
         >
-          <Image
-            src={interiorImg}
-            alt="Your Company Name Bar Interior"
+          <img
+            src={interiorImage}
+            alt="Neighborhood bar interior and counter"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
           />
           <div
             class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
@@ -628,16 +628,17 @@ function parsePrice(rawPrice: string): { main: string; sub: string | null } {
           href="/gallery"
           class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
         >
-          <Image
-            src={wingsImg}
-            alt="Crispy Korean Wings"
+          <img
+            src={wingsImage}
+            alt="Crispy pub wings and bar food"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
           />
           <div
             class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
           >
             <span class="font-mono text-xs text-white drop-shadow font-bold"
-              >Korean Wings</span
+              >Fusion Wings</span
             >
           </div>
         </a>
@@ -645,10 +646,11 @@ function parsePrice(rawPrice: string): { main: string; sub: string | null } {
           href="/gallery"
           class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
         >
-          <Image
-            src={poolImg}
-            alt="Pool Table Game Room"
+          <img
+            src={poolImage}
+            alt="Pool table and game room"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
           />
           <div
             class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
@@ -662,16 +664,17 @@ function parsePrice(rawPrice: string): { main: string; sub: string | null } {
           href="/gallery"
           class="group relative rounded-xl overflow-hidden aspect-square border border-dive-800 hover:border-amber-500/60 transition-all"
         >
-          <Image
-            src={BarImg}
-            alt="Your Company Name Bar Lounge"
+          <img
+            src={loungeImage}
+            alt="Neighborhood bar lounge and cocktails"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            loading="lazy"
           />
           <div
             class="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-end p-3"
           >
             <span class="font-mono text-xs text-white drop-shadow font-bold"
-              >Exterior Sign</span
+              >Cocktails & Lounge</span
             >
           </div>
         </a>

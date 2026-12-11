@@ -198,23 +198,18 @@ function inferCategoryFromFilename(filename: string): {
 }
 
 export function getGalleryPhotos(): GalleryPhoto[] {
+  const curatedPhotos: GalleryPhoto[] = Array.isArray((galleryData as any).photos)
+    ? ((galleryData as any).photos as GalleryPhoto[]).filter(
+        (photo) => Boolean(photo && photo.image && photo.title)
+      )
+    : [];
+
   const galleryDir = path.resolve(process.cwd(), 'public', 'gallery');
   const localPhotos: GalleryPhoto[] = [];
   const metadataMap: Record<
     string,
     { title?: string; category?: string; tag?: string; aspect?: string; caption?: string }
   > = (galleryData as any).metadataByFilename || {};
-
-  for (const subfolder of Object.keys(FOLDER_CATEGORY_MAP)) {
-    const subDir = path.join(galleryDir, subfolder);
-    if (!fs.existsSync(subDir)) {
-      try {
-        fs.mkdirSync(subDir, { recursive: true });
-      } catch {
-        // Ignore mkdir errors in read-only environments
-      }
-    }
-  }
 
   if (fs.existsSync(galleryDir)) {
     const entries = fs.readdirSync(galleryDir, { withFileTypes: true });
@@ -271,5 +266,5 @@ export function getGalleryPhotos(): GalleryPhoto[] {
     }
   }
 
-  return localPhotos;
+  return [...localPhotos, ...curatedPhotos];
 }

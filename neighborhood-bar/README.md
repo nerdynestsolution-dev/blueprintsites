@@ -15,7 +15,7 @@ A lightning-fast, production-ready website built with **Astro (v7)** and **Tailw
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) with customized dive bar color palette (`dive-dark`, `neon-amber`, `neon-red`, `neon-blue`)
 - **Typography**: Display typography via *Bebas Neue*, clean monospace accents via *JetBrains Mono*, and body text via *Space Grotesk*
 - **Content Management**: Flat-file decoupled content using Astro Content Collections (`src/content/menu/` and `src/content/events/`)
-- **Image Optimization**: Astro `<Image />` component with automatic WebP conversion and responsive `srcset`
+- **Image Assets**: Remote Unsplash placeholder URLs with responsive `<img>` elements (customizable in `src/pages/index.astro`, `src/layouts/Layout.astro`, and `src/components/PhotoGallery.astro`)
 - **Hosting Target**: [Cloudflare Pages](https://pages.cloudflare.com/) (Edge CDN, 0ms TTFB, immutable static asset caching)
 - **SEO & Local Schema**: Valid `BarOrPub` and `Restaurant` Schema.org JSON-LD, OpenGraph tags, sitemap, and robots.txt
 
@@ -29,18 +29,8 @@ neighborhood-bar-template/
 ├── public/
 │   ├── _headers                     # Cloudflare Pages edge caching & security headers
 │   ├── favicon.svg                  # Custom neon dive logo favicon
-│   ├── robots.txt                   # Crawler rules pointing to sitemap-index.xml
-│   └── images/
-│       └── gallery/                 # Public fallbacks / direct image assets
+│   └── robots.txt                   # Crawler rules pointing to sitemap-index.xml
 ├── src/
-│   ├── assets/
-│   │   └── images/
-│   │       ├── gallery/             # 📸 Drop photo files here for automatic Astro optimization
-│   │       │   ├── dive-bar-interior.jpg
-│   │       │   ├── korean-fried-wings.jpg
-│   │       │   └── pool-table-game-room.jpg
-│   │       └── hero/
-│   │           └── hero-bar.jpg     # Front hero bar photo
 │   ├── components/
 │   │   ├── Navigation.astro         # Sticky header, brand logo, mobile drawer
 │   │   ├── Footer.astro             # Hours summary, cash badge, Instagram link, address
@@ -121,8 +111,7 @@ No quarters, no timers. Free table play all night on our regulation bar table. C
 ```
 
 ### 3. Swapping or Adding Photos
-Drop any `.jpg`, `.jpeg`, `.png`, or `.webp` file into `src/assets/images/gallery/`.  
-Astro automatically detects the file, optimizes it into responsive WebP formats, generates blur placeholders, and renders it in the interactive lightbox grid on `/gallery`!
+Update the placeholder image URLs in `src/components/PhotoGallery.astro`, `src/pages/index.astro`, and `src/layouts/Layout.astro`, and customize titles, captions, and badges in `src/data/galleryMetadata.ts`.
 
 ---
 

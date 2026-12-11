@@ -1,67 +1,36 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import siteConfig from '../data/siteConfig.json';
 
-const rawImages = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
-  { eager: true }
-);
-
-function formatCaption(filePath: string): string {
-  const filename = filePath.split('/').pop() ?? 'Bakery Photo';
-  const withoutExt = filename.replace(/\.[^/.]+$/, '');
-  const cleaned = withoutExt.replace(/[-_]+/g, ' ').trim();
-  return cleaned
-    .split(/\s+/)
-    .map((word) => (word ? word[0].toUpperCase() + word.slice(1) : ''))
-    .join(' ');
-}
-
-const galleryItems = await Promise.all(
-  Object.entries(rawImages)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(async ([filePath, module]) => {
-      const metadata = module.default;
-      const caption = formatCaption(filePath);
-      const optimizedFull = await getImage({
-        src: metadata,
-        width: 1600,
-        format: 'webp',
-      });
-
-      return {
-        metadata,
-        caption,
-        fullSrc: optimizedFull.src,
-      };
-    })
-);
-
-const placeholderCards = [
+const galleryItems = [
   {
-    title: 'Fresh-Piped Sicilian Cannoli',
-    italian: 'Cannoli Siciliani',
-    note: 'Traditional & chocolate chip ricotta shells filled to order right at our counter.',
-    accent: 'terracotta',
+    src: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Fresh Hearth Breads & Sourdough Loaves',
+    alt: 'Freshly baked artisan sourdough loaves and Italian breads',
   },
   {
-    title: 'St. Louis Gooey Butter Cake',
-    italian: 'Specialità di St. Louis',
-    note: 'Rich, scratch-made butter cake dusted with powdered sugar every morning.',
-    accent: 'amber',
+    src: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Bakery Counter & Pastry Display',
+    alt: 'Artisan bakery pastry display counter with freshly baked goods',
   },
   {
-    title: 'Italian Cookies by the Pound',
-    italian: 'Biscotti & Cucidati',
-    note: 'Rainbow cookies, fig cucidati, almond biscotti, amaretti, and pignoli weighed fresh.',
-    accent: 'olive',
+    src: 'https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Hand-Crafted Dough & Morning Bakes',
+    alt: 'Hand-shaped artisan bread loaves dusted with flour before baking',
   },
   {
-    title: 'String-Tied Bakery Boxes',
-    italian: '123 Main Street',
-    note: 'Classic carryout boxes packed straight from our vintage display cases in St. Louis.',
-    accent: 'terracotta',
+    src: 'https://images.unsplash.com/photo-1767379755386-1b213fb63c07?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Assorted Pastries, Croissants & Treats',
+    alt: 'Assorted golden croissants and Italian pastries arranged on display',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1753826366896-170e04691b1c?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Daily Sweet Case Selection',
+    alt: 'Freshly prepared sweet pastries and baked treats behind the counter',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1556745750-68295fefafc5?auto=format&fit=crop&w=1200&q=80',
+    caption: 'Neighborhood Carryout Counter',
+    alt: 'Warm neighborhood bakery counter and freshly prepared pastries',
   },
 ];
 ---
@@ -99,98 +68,51 @@ const placeholderCards = [
       </a>
     </div>
 
-    {galleryItems.length > 0 ? (
-      <!-- Auto-Discovered Droppable Gallery Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {galleryItems.map((item, idx) => (
-          <figure class="bg-flour p-3 rounded-lg border border-hairline shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-shadow group">
-            <button
-              type="button"
-              class="gallery-trigger block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded cursor-zoom-in"
-              data-index={idx}
-              data-src={item.fullSrc}
-              data-caption={item.caption}
-              aria-label={`Enlarge photo: ${item.caption}`}
-            >
-              <div class="relative overflow-hidden rounded aspect-[4/3] bg-cardstock">
-                <Image
-                  src={item.metadata}
-                  alt={`${item.caption} — ${siteConfig.business.name} in ${siteConfig.business.address.city}, ${siteConfig.business.address.state}`}
-                  width={760}
-                  height={570}
-                  loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/20 transition-colors flex items-center justify-center">
-                  <span class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-flour/95 text-espresso text-xs font-bold uppercase tracking-wider shadow">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="8" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                      <line x1="11" y1="8" x2="11" y2="14" />
-                      <line x1="8" y1="11" x2="14" y2="11" />
-                    </svg>
-                    View Photo
-                  </span>
-                </div>
-              </div>
-              <figcaption class="pt-3 px-1 flex items-center justify-between gap-2">
-                <span class="font-serif font-semibold text-base text-espresso">
-                  {item.caption}
+    <!-- Curated Bakery Gallery Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {galleryItems.map((item, idx) => (
+        <figure class="bg-flour p-3 rounded-lg border border-hairline shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-elevated)] transition-shadow group">
+          <button
+            type="button"
+            class="gallery-trigger block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded cursor-zoom-in"
+            data-index={idx}
+            data-src={item.src}
+            data-caption={item.caption}
+            aria-label={`Enlarge photo: ${item.caption}`}
+          >
+            <div class="relative overflow-hidden rounded aspect-[4/3] bg-cardstock">
+              <img
+                src={item.src}
+                alt={`${item.alt} — ${siteConfig.business.name}`}
+                width="760"
+                height="570"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-espresso/0 group-hover:bg-espresso/20 transition-colors flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-flour/95 text-espresso text-xs font-bold uppercase tracking-wider shadow">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    <line x1="11" y1="8" x2="11" y2="14" />
+                    <line x1="8" y1="11" x2="14" y2="11" />
+                  </svg>
+                  View Photo
                 </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-stone">
-                  St. Louis
-                </span>
-              </figcaption>
-            </button>
-          </figure>
-        ))}
-      </div>
-    ) : (
-      <!-- Graceful Bakery Placeholder Cards (displayed automatically when src/assets/gallery/ is empty) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {placeholderCards.map((card, index) => (
-          <div class="bg-flour p-3 rounded-lg border border-hairline shadow-[var(--shadow-card)] flex flex-col justify-between">
-            <div class="relative aspect-[4/3] rounded bg-cardstock border border-dashed border-hairline flex flex-col items-center justify-center p-5 text-center overflow-hidden">
-              <!-- Subtle Archival Corner Flourishes -->
-              <span class="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-amber/60" aria-hidden="true"></span>
-              <span class="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-amber/60" aria-hidden="true"></span>
-              <span class="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-amber/60" aria-hidden="true"></span>
-              <span class="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-amber/60" aria-hidden="true"></span>
-
-              <div
-                class={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${
-                  card.accent === 'olive'
-                    ? 'bg-olive-tint text-olive-deep'
-                    : card.accent === 'amber'
-                      ? 'bg-amber-tint text-amber-deep'
-                      : 'bg-terracotta-tint text-terracotta-deep'
-                }`}
-              >
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                  <circle cx="12" cy="13" r="4" />
-                </svg>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-amber-deep">
-                Archival Plate 0{index + 1}
+            </div>
+            <figcaption class="pt-3 px-1 flex items-center justify-between gap-2">
+              <span class="font-serif font-semibold text-base text-espresso">
+                {item.caption}
               </span>
-              <p class="font-serif italic text-sm text-mocha mt-1">
-                {card.italian}
-              </p>
-            </div>
-
-            <div class="pt-3.5 px-1 pb-1">
-              <h3 class="font-serif text-lg font-bold text-espresso leading-snug">
-                {card.title}
-              </h3>
-              <p class="text-xs sm:text-[13px] text-mocha mt-1 leading-relaxed">
-                {card.note}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    )}
+              <span class="text-[11px] font-bold uppercase tracking-wider text-stone">
+                St. Louis
+              </span>
+            </figcaption>
+          </button>
+        </figure>
+      ))}
+    </div>
   </div>
 
   <!-- Click-to-Enlarge Lightbox Modal -->

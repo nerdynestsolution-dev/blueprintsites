@@ -1,15 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-import fs from 'node:fs';
-import path from 'node:path';
 import { GALLERY_METADATA } from '../data/galleryMetadata';
-
-// Dynamically load all images from src/assets/images/gallery and its subfolders
-const imageModules = import.meta.glob<{ default: ImageMetadata }>('../assets/images/gallery/**/*.{jpeg,jpg,png,gif,webp,avif}', { eager: true });
 
 interface GalleryItem {
   id: string;
-  src: ImageMetadata;
+  src: string;
   title: string;
   category: string;
   categoryLabel: string;
@@ -19,200 +13,160 @@ interface GalleryItem {
   eventSlug?: string;
 }
 
-function formatEventLabel(slug: string): { label: string; icon: string } {
-  const lower = slug.toLowerCase();
-  let icon = '🗓️';
-  if (lower.includes('halloween')) icon = '🎃';
-  else if (lower.includes('trivia')) icon = '🧠';
-  else if (lower.includes('pool') || lower.includes('billiard')) icon = '🎱';
-  else if (lower.includes('karaoke')) icon = '🎤';
-  else if (lower.includes('new-year')) icon = '🍾';
-  else if (lower.includes('st-patrick') || lower.includes('patrick')) icon = '🍀';
-  else if (lower.includes('crawl') || lower.includes('block-party')) icon = '🍻';
-  else if (lower.includes('bbq') || lower.includes('cookout')) icon = '🍖';
+const rawGallerySeed: Array<{
+  id: string;
+  src: string;
+  category: string;
+  categoryLabel: string;
+  badge: string;
+  caption: string;
+  isEvent: boolean;
+  eventSlug?: string;
+}> = [
+  {
+    id: 'dive-bar-interior',
+    src: 'https://images.unsplash.com/photo-1649774053134-1cb71573ce96?auto=format&fit=crop&w=1200&q=80',
+    category: 'bar',
+    categoryLabel: 'The Bar & Atmosphere',
+    badge: 'The Bar & Atmosphere',
+    caption: 'Classic wooden bar counter, vintage neon signs, and friendly neighborhood atmosphere.',
+    isEvent: false,
+  },
+  {
+    id: 'cocktail-drink',
+    src: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1200&q=80',
+    category: 'bar',
+    categoryLabel: 'The Bar & Atmosphere',
+    badge: 'The Bar & Atmosphere',
+    caption: 'Crafted drinks and honest pours by neighborhood bartenders.',
+    isEvent: false,
+  },
+  {
+    id: 'bloody-mary-cocktail',
+    src: 'https://images.unsplash.com/photo-1785530756744-c6f45c2ffaf0?auto=format&fit=crop&w=1200&q=80',
+    category: 'bar',
+    categoryLabel: 'The Bar & Atmosphere',
+    badge: 'The Bar & Atmosphere',
+    caption: 'Signature house kimchi bloody mix served with savory garnishes and cold beer chasers.',
+    isEvent: false,
+  },
+  {
+    id: 'korean-fried-wings',
+    src: 'https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=1200&q=80',
+    category: 'kitchen',
+    categoryLabel: 'Korean Fusion Kitchen',
+    badge: 'Korean Fusion Kitchen',
+    caption: 'Double-fried Korean wings with sticky sweet-spicy gochujang glaze & pickled daikon.',
+    isEvent: false,
+  },
+  {
+    id: 'crispy-fried-korean-chicken-sandwich',
+    src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80',
+    category: 'kitchen',
+    categoryLabel: 'Korean Fusion Kitchen',
+    badge: 'Korean Fusion Kitchen',
+    caption: 'Crispy fried chicken breast on toasted brioche with kimchi slaw and house sauce.',
+    isEvent: false,
+  },
+  {
+    id: 'korean-bulgogi',
+    src: 'https://images.unsplash.com/photo-1578875858391-50798bc2ffee?auto=format&fit=crop&w=1200&q=80',
+    category: 'kitchen',
+    categoryLabel: 'Korean Fusion Kitchen',
+    badge: 'Korean Fusion Kitchen',
+    caption: 'Marinated beef bulgogi with melted mozzarella, scallions, and chipotle aioli.',
+    isEvent: false,
+  },
+  {
+    id: 'pool-table-game-room',
+    src: 'https://images.unsplash.com/photo-1535066925810-38b22c6b8255?auto=format&fit=crop&w=1200&q=80',
+    category: 'patio-games',
+    categoryLabel: 'Patio & Game Room',
+    badge: 'Patio & Game Room',
+    caption: 'Green-felt bar pool table under classic stained glass lighting. Free pool every Tuesday!',
+    isEvent: false,
+  },
+  {
+    id: 'patio-outdoor',
+    src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
+    category: 'patio-games',
+    categoryLabel: 'Patio & Game Room',
+    badge: 'Patio & Game Room',
+    caption: 'String-lit brick patio beer garden, picnic tables, and fresh neighborhood air.',
+    isEvent: false,
+  },
+  {
+    id: 'patio-back',
+    src: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80',
+    category: 'patio-games',
+    categoryLabel: 'Patio & Game Room',
+    badge: 'Patio & Game Room',
+    caption: 'Relaxed outdoor seating with cold cans, picnic benches, and good neighborhood company.',
+    isEvent: false,
+  },
+  {
+    id: 'trivia-tuesday',
+    src: 'https://images.unsplash.com/photo-1556741533-f6acd6474059?auto=format&fit=crop&w=1200&q=80',
+    category: 'tuesday-trivia',
+    categoryLabel: 'Tuesday Trivia',
+    badge: '🧠 Tuesday Trivia',
+    caption: 'Teams battling it out for Your Company Name bar tabs every Tuesday from 7:00 – 9:00 PM.',
+    isEvent: true,
+    eventSlug: 'tuesday-trivia',
+  },
+  {
+    id: 'trivia-crowd',
+    src: 'https://images.unsplash.com/photo-1549369131-51ee08ba55e1?auto=format&fit=crop&w=1200&q=80',
+    category: 'tuesday-trivia',
+    categoryLabel: 'Tuesday Trivia',
+    badge: '🧠 Tuesday Trivia',
+    caption: 'Packed bar room with Alex Morgan hosting and Jordan Lee slinging cold drinks all night.',
+    isEvent: true,
+    eventSlug: 'tuesday-trivia',
+  },
+  {
+    id: 'halloween-2026',
+    src: 'https://images.unsplash.com/photo-1666193183128-6ec58995f672?auto=format&fit=crop&w=1200&q=80',
+    category: 'halloween-2026',
+    categoryLabel: 'Halloween 2026',
+    badge: '🎃 Halloween 2026',
+    caption: 'Costume contest, tarot card readings from 6-10 PM, patio bonfire, and scary movies.',
+    isEvent: true,
+    eventSlug: 'halloween-2026',
+  },
+];
 
-  const label = slug
+const galleryItems: GalleryItem[] = rawGallerySeed.map((entry) => {
+  const customMeta = GALLERY_METADATA[entry.id];
+  const fallbackTitle = entry.id
     .split(/[-_]+/)
-    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(' ');
-
-  return { label, icon };
-}
-
-const galleryItems: GalleryItem[] = Object.entries(imageModules).map(([filePath, mod]) => {
-  // Normalize path relative to gallery folder
-  const relPath = filePath.replace(/^.*\/assets\/images\/gallery\//, '');
-  const parts = relPath.split('/');
-  const filename = parts.pop()?.replace(/\.[^/.]+$/, '') || '';
-  
-  let title = filename
-    .split(/[-_]+/)
-    .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-  
-  let category = 'bar';
-  let categoryLabel = 'The Bar & Atmosphere';
-  let badge = 'The Bar & Atmosphere';
-  let caption = 'Inside Your Company Name';
-  let isEvent = false;
-  let eventSlug: string | undefined = undefined;
-
-  const lowerFilename = filename.toLowerCase();
-
-  // 1. Folder-based category detection
-  if (parts.length > 0) {
-    if (parts[0] === 'events') {
-      isEvent = true;
-      eventSlug = parts[1] || 'events';
-      category = eventSlug;
-      const { label, icon } = formatEventLabel(eventSlug);
-      categoryLabel = label;
-      badge = `${icon} ${label}`;
-    } else if (parts[0] === 'kitchen' || parts[0] === 'food') {
-      category = 'kitchen';
-      categoryLabel = 'Korean Fusion Kitchen';
-      badge = 'Korean Fusion Kitchen';
-    } else if (parts[0] === 'patio' || parts[0] === 'patio-games') {
-      category = 'patio-games';
-      categoryLabel = 'Patio & Game Room';
-      badge = 'Patio & Game Room';
-    } else if (parts[0] === 'bar') {
-      category = 'bar';
-      categoryLabel = 'The Bar & Atmosphere';
-      badge = 'The Bar & Atmosphere';
-    } else {
-      // Any other custom subfolder (e.g. gallery/halloween-2026)
-      isEvent = true;
-      eventSlug = parts[0];
-      category = eventSlug;
-      const { label, icon } = formatEventLabel(eventSlug);
-      categoryLabel = label;
-      badge = `${icon} ${label}`;
-    }
-  } else {
-    // 2. Root files: Smart keyword fallback
-    if (
-      lowerFilename.includes('wing') ||
-      lowerFilename.includes('food') ||
-      lowerFilename.includes('korean') ||
-      lowerFilename.includes('burger') ||
-      lowerFilename.includes('quesadilla') ||
-      lowerFilename.includes('fries') ||
-      lowerFilename.includes('nugg') ||
-      lowerFilename.includes('sandwich') ||
-      lowerFilename.includes('potsticker') ||
-      lowerFilename.includes('bulgogi') ||
-      lowerFilename.includes('kitchen') ||
-      lowerFilename.includes('dish')
-    ) {
-      category = 'kitchen';
-      categoryLabel = 'Korean Fusion Kitchen';
-      badge = 'Korean Fusion Kitchen';
-    } else if (
-      lowerFilename.includes('patio') ||
-      lowerFilename.includes('pool') ||
-      lowerFilename.includes('game') ||
-      lowerFilename.includes('billiards') ||
-      lowerFilename.includes('outdoor') ||
-      lowerFilename.includes('backyard')
-    ) {
-      category = 'patio-games';
-      categoryLabel = 'Patio & Game Room';
-      badge = 'Patio & Game Room';
-    } else if (lowerFilename.includes('halloween')) {
-      isEvent = true;
-      eventSlug = 'halloween-2026';
-      category = 'halloween-2026';
-      categoryLabel = 'Halloween 2026';
-      badge = '🎃 Halloween 2026';
-    }
-  }
-
-  // Set descriptive caption
-  if (isEvent) {
-    if (lowerFilename.includes('decor')) {
-      caption = 'Spooky decorations, glowing jack-o\'-lanterns, and festive dive bar vibes inside Your Company Name.';
-    } else if (lowerFilename.includes('bonfire') || lowerFilename.includes('patio')) {
-      caption = 'Halloween bonfire pit, s\'mores, and costume party on our open-air back patio.';
-    } else if (lowerFilename.includes('costume')) {
-      caption = 'Costume contest participants and neighborhood friends celebrating Halloween at Your Company Name.';
-    } else {
-      caption = `${title} during ${categoryLabel} at Your Company Name.`;
-    }
-  } else if (category === 'kitchen') {
-    caption = lowerFilename.includes('wing') 
-      ? 'Double-fried Korean wings with sticky sweet-spicy gochujang glaze & pickled daikon' 
-      : `${title} freshly prepared in the Your Company Name fusion kitchen.`;
-  } else if (category === 'patio-games') {
-    caption = lowerFilename.includes('patio') || lowerFilename.includes('outdoor') || lowerFilename.includes('backyard')
-      ? 'Back patio beer garden under warm bistro string lights'
-      : 'Classic 8-ball billiards pool table under vintage stained glass lighting';
-  } else if (lowerFilename.includes('exterior') || lowerFilename.includes('sign') || lowerFilename.includes('front')) {
-    caption = 'Neighborhood exterior signage glowing after dark in St. Louis';
-  } else if (lowerFilename.includes('interior') || lowerFilename.includes('bar') || lowerFilename.includes('draft')) {
-    caption = 'Classic wooden bar counter, vintage neon signs, and friendly neighborhood atmosphere';
-  } else {
-    caption = `${title} at Your Company Name`;
-  }
-
-  // Check for manual overrides from src/data/galleryMetadata.ts
-  const customMeta = GALLERY_METADATA[filename];
-  if (customMeta?.title) {
-    title = customMeta.title;
-  }
-  if (customMeta?.caption) {
-    caption = customMeta.caption;
-  }
-  if (customMeta?.badge) {
-    badge = customMeta.badge;
-  }
 
   return {
-    id: filename,
-    src: mod.default,
-    title,
-    category,
-    categoryLabel,
-    badge,
-    caption,
-    isEvent,
-    eventSlug,
+    ...entry,
+    title: customMeta?.title ?? fallbackTitle,
+    caption: customMeta?.caption ?? entry.caption,
+    badge: customMeta?.badge ?? entry.badge,
   };
 });
 
-// Dynamic event category map
 const eventCategoriesMap = new Map<string, { label: string; icon: string; count: number }>();
-
-galleryItems.forEach(item => {
+galleryItems.forEach((item) => {
   if (item.isEvent && item.eventSlug) {
     const existing = eventCategoriesMap.get(item.eventSlug);
     if (existing) {
       existing.count += 1;
     } else {
-      const { label, icon } = formatEventLabel(item.eventSlug);
-      eventCategoriesMap.set(item.eventSlug, { label, icon, count: 1 });
+      const icon = item.eventSlug.includes('halloween') ? '🎃' : '🧠';
+      eventCategoriesMap.set(item.eventSlug, {
+        label: item.categoryLabel,
+        icon,
+        count: 1,
+      });
     }
   }
 });
-
-// Also scan events directory on disk for any newly created event folders
-try {
-  const eventsDir = path.resolve('src/assets/images/gallery/events');
-  if (fs.existsSync(eventsDir)) {
-    const dirs = fs.readdirSync(eventsDir, { withFileTypes: true })
-      .filter(d => d.isDirectory())
-      .map(d => d.name);
-
-    dirs.forEach(slug => {
-      if (!eventCategoriesMap.has(slug)) {
-        const { label, icon } = formatEventLabel(slug);
-        eventCategoriesMap.set(slug, { label, icon, count: 0 });
-      }
-    });
-  }
-} catch {
-  // Graceful fallback
-}
 
 const eventCategories = Array.from(eventCategoriesMap.entries()).map(([id, data]) => ({
   id,
@@ -280,12 +234,12 @@ const eventCategories = Array.from(eventCategoriesMap.entries()).map(([id, data]
         data-category={item.category}
         data-is-event={item.isEvent ? 'true' : 'false'}
         data-index={index}
-        data-src={item.src.src}
+        data-src={item.src}
         data-title={item.title}
         data-caption={item.caption}
         data-label={item.badge}
       >
-        <Image
+        <img
           src={item.src}
           alt={item.title}
           width={800}
@@ -316,13 +270,7 @@ const eventCategories = Array.from(eventCategoriesMap.entries()).map(([id, data]
     ))}
   </div>
 
-  {/* Easy Drop-In Note for Staff / Maintainer (Preserved in code, invisible to end users):
-  <div class="mt-12 p-4 rounded-xl bg-dive-900/60 border border-dashed border-dive-800 text-center max-w-xl mx-auto">
-    <p class="text-xs text-dive-400 font-mono leading-relaxed">
-      💡 <strong class="text-dive-300">Photo Maintenance:</strong> Drop bar & food photos into <code class="text-neon-amber-400">src/assets/images/gallery/</code>, or create an event folder in <code class="text-neon-amber-400">src/assets/images/gallery/events/&lt;event-name&gt;/</code> (like <code class="text-neon-amber-400">halloween-2026</code>) to automatically generate a dedicated category filter tab!
-    </p>
-  </div>
-  */}
+  {/* Gallery items & overrides are configured in src/components/PhotoGallery.astro and src/data/galleryMetadata.ts */}
 </div>
 
 <!-- Lightbox Modal -->

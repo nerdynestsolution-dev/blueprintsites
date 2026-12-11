@@ -1,75 +1,95 @@
 {
-  "metadataByFilename": {
-    "game-day-bar-crowd-and-hd-screens.jpg": {
+  "metadataByFilename": {},
+  "photos": [
+    {
+      "id": "watch-party-screens",
       "title": "Packed Game Day Bar & 54+ HD Screens",
       "category": "54+ Screens",
       "tag": "54+ HD TVs",
       "aspect": "aspect-[16/10]",
-      "caption": "Wall-to-wall live football across our surround HD screens with a packed game day crowd, classic pressed-tin ceilings, and full bar service."
+      "image": "https://images.unsplash.com/photo-1775642674260-9f7687807939?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Wall-to-wall live sports across surround HD screens with a packed game day crowd, full broadcast sound, and full bar service."
     },
-    "mizzou-watch-party-crowd.jpg": {
-      "title": "Mizzou & College Football Watch Party",
+    {
+      "id": "draft-beer-taps-wall",
+      "title": "24 Ice-Cold Draft Taps at 34°F",
+      "category": "54+ Screens",
+      "tag": "24 Draft Lines",
+      "aspect": "aspect-[4/3]",
+      "image": "https://images.unsplash.com/photo-1593887937265-2a09787dcc19?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Ice-cold domestic favorites, local St. Louis craft pours, and rotating seasonal taps ready for kickoff."
+    },
+    {
+      "id": "game-day-crowd-cheering",
+      "title": "Saturday & Sunday Watch Party Crowd",
       "category": "Game Day Crowds",
-      "tag": "🐅 M-I-Z Watch HQ",
+      "tag": "Watch Party HQ",
       "aspect": "aspect-[16/10]",
-      "caption": "Electric Saturday watch party atmosphere at Your Company Name — fans packing the high-top tables under gold beams, exposed brick, and surround HD screens."
+      "image": "https://images.unsplash.com/photo-1775642674063-5b37e9ee6505?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Electric watch party atmosphere with fans packing the bar and high-top tables under surround HD screens."
     },
-    "mizzou-game-room-and-billiards.jpg": {
-      "title": "Game Room, Pool Table & Photo Booth",
+    {
+      "id": "sunday-football-crew",
+      "title": "Sunday Football & Drafts With Friends",
+      "category": "Game Day Crowds",
+      "tag": "NFL Sunday Ticket",
+      "aspect": "aspect-[4/5]",
+      "image": "https://images.unsplash.com/photo-1775642674759-f4f345e02a7d?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Every matchup live with RedZone coverage, cold buckets, and scratch bar food all afternoon."
+    },
+    {
+      "id": "billiards-lounge",
+      "title": "Game Room & Billiards Lounge",
       "category": "Patio & Interior",
       "tag": "Game Room & Lounge",
       "aspect": "aspect-[4/3]",
-      "caption": "Inside our St. Louis venue featuring the green-felt billiards table, digital photo booth, team pennants & neon helmet sign, and overhead game screens."
+      "image": "https://images.unsplash.com/photo-1641393554202-a877d634dacf?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Inside our sports bar lounge featuring billiards, comfortable seating, and clear sightlines to overhead HD screens."
     },
-    "billionaire-bacon-smash-burger.jpg": {
-      "title": "Billionaire Bacon Smash Burger ($15.99)",
-      "category": "Food & Drinks",
-      "tag": "House Signature",
-      "aspect": "aspect-[4/3]",
-      "caption": "Two ground beef patties hand-smashed with fresh onions, topped with melted white American cheese, crunchy pickles, Everything Sauce, and homemade gold-dusted Billionaire candied & peppered bacon with fries."
-    },
-    "loaded-birria-fries.jpg": {
-      "title": "Loaded Birria Fries ($15.99)",
-      "category": "Food & Drinks",
-      "tag": "Must-Try Shareable",
+    {
+      "id": "bar-counter-pours",
+      "title": "Classic Sports Bar Counter & Hospitality",
+      "category": "Patio & Interior",
+      "tag": "Main Bar",
       "aspect": "aspect-[16/10]",
-      "caption": "Crispy seasoned fries loaded with slow-braised birria beef over warm hatch chile queso, topped with tangy pickled red onions and fresh sliced jalapeños."
+      "image": "https://images.unsplash.com/photo-1776775425765-57974d170d25?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Warm pub lighting, chilled glassware, and dedicated bartenders keeping drinks flowing from pregame to overtime."
     },
-    "almost-famous-chicken-wings.jpg": {
-      "title": "Almost Famous Chicken Wings ($15.99)",
+    {
+      "id": "game-day-chicken-wings",
+      "title": "Crispy Game-Day Chicken Wings ($15.99)",
       "category": "Food & Drinks",
       "tag": "Game Day Staple",
       "aspect": "aspect-[4/5]",
-      "caption": "One full pound of crispy jumbo wingettes and drumettes tossed in House Almost Famous Hot Sauce (or Spicy Honey, Carolina Reaper, BBQ, Jerk Seasoning, or Lemon Aleppo Pepper) with ranch."
+      "image": "https://images.unsplash.com/photo-1578875858391-50798bc2ffee?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Crispy jumbo wings tossed in house hot sauce, spicy honey, or signature dry rubs served with seasoned fries and dipping sauce."
     },
-    "prosciutto-margherita-flatbread-pizza.jpg": {
-      "title": "Prosciutto Margherita Flatbread Pizza ($15.99)",
+    {
+      "id": "double-smash-burger",
+      "title": "Double Bacon Smash Burger ($15.99)",
+      "category": "Food & Drinks",
+      "tag": "House Signature",
+      "aspect": "aspect-[4/3]",
+      "image": "https://images.unsplash.com/photo-1582196016295-f8c8bd4b3a99?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Hand-smashed beef patties seared crisp with melted cheese, crunchy pickles, signature sauce, and thick-cut bacon on a toasted brioche bun."
+    },
+    {
+      "id": "burger-and-fries-platter",
+      "title": "Loaded Burgers & Seasoned Fries ($15.99)",
+      "category": "Food & Drinks",
+      "tag": "Scratch Kitchen",
+      "aspect": "aspect-[16/10]",
+      "image": "https://images.unsplash.com/photo-1785304968636-1037020dd551?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Scratch-made pub burgers paired with crispy golden fries for the table during the big game."
+    },
+    {
+      "id": "crispy-flatbread-pizza",
+      "title": "Crispy Margherita Flatbread Pizza ($15.99)",
       "category": "Food & Drinks",
       "tag": "Crispy Flatbread",
       "aspect": "aspect-[16/10]",
-      "caption": "Sun-dried tomatoes, melted mozzarella pearls, crispy prosciutto, and basil pesto placed over our house Calabrian chile marinara on a natural-edge flatbread crust baked to crispy perfection."
-    },
-    "pastrami-reuben-sandwich.jpg": {
-      "title": "Stacked Pastrami Reuben Sandwich ($15.99)",
-      "category": "Food & Drinks",
-      "tag": "Handheld Classic",
-      "aspect": "aspect-[16/10]",
-      "caption": "Thick-stacked pastrami, melted Swiss cheese, and tangy sauerkraut with our signature Everything Sauce on toasted sourdough striped marble rye, served with seasoned fries."
-    },
-    "avocado-billionaire-blt-wrap.jpg": {
-      "title": "Avocado Billionaire BLT Wrap ($13.99)",
-      "category": "Food & Drinks",
-      "tag": "Billionaire Bacon",
-      "aspect": "aspect-[16/10]",
-      "caption": "Fresh avocado, homemade gold-dusted Billionaire candied & peppered bacon, artisan romaine lettuce, and tomato with house-made smoked paprika crema in a grilled wrap, served with fries."
-    },
-    "bavarian-pretzel-sticks-and-queso.jpg": {
-      "title": "Bavarian Pretzel Sticks & Hatch Chile Queso ($11.99)",
-      "category": "Food & Drinks",
-      "tag": "Bar Classic",
-      "aspect": "aspect-[16/10]",
-      "caption": "Three warm 7.5\" salted soft Bavarian pretzel sticks served alongside both creamy hatch chile queso and our special blend of whole-grain mustard and honey."
+      "image": "https://images.unsplash.com/photo-1787274026183-722e5ebdeb33?auto=format&fit=crop&w=1200&q=80",
+      "caption": "Fresh mozzarella, house marinara, and basil baked on a crisp artisan crust made for sharing."
     }
-  },
-  "photos": []
+  ]
 }

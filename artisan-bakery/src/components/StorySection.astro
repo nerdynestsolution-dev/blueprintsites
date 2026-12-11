@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
-import heritageStorefrontImg from '../assets/heritage-storefront.jpg';
 import siteConfig from '../data/siteConfig.json';
+
+const storyImageUrl =
+  'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80';
 ---
 
 <section id="story" class="w-full py-14 sm:py-20 bg-cardstock border-y border-hairline">
@@ -11,11 +12,11 @@ import siteConfig from '../data/siteConfig.json';
       <div class="lg:col-span-6">
         <figure class="bg-flour p-3.5 sm:p-4 rounded-lg border border-hairline shadow-[var(--shadow-elevated)]">
           <div class="overflow-hidden rounded aspect-[4/3] bg-cardstock-deep">
-            <Image
-              src={heritageStorefrontImg}
-              alt="Historic brick storefront of Your Company Name at 123 Main Street, St. Louis, MO 63101"
-              width={900}
-              height={675}
+            <img
+              src={storyImageUrl}
+              alt="Freshly baked artisan sourdough loaves and crusty breads at Your Company Name"
+              width="900"
+              height="675"
               loading="lazy"
               class="w-full h-full object-cover"
             />

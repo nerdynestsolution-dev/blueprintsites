@@ -22,52 +22,20 @@ This guide explains how to update pictures, menus, events, and operating/happy h
 ## 1. Adding, Deleting & Replacing Pictures
 
 ### A. Photo Gallery Images
-Gallery photos are stored in:
-📁 `src/assets/images/gallery/`
+Gallery photos and category tags are configured in:
+📁 `src/components/PhotoGallery.astro` (`rawGallerySeed`)
 
-#### ➕ How to Add Standard Bar & Kitchen Photos:
-1. Copy your photo directly into `src/assets/images/gallery/`.
-2. Name the file using lowercase words separated by dashes (`-`).
-3. **That's it!** Astro automatically detects the image, converts it into an optimized `.webp` file, and adds it to the interactive gallery and full-screen lightbox.
-
-#### 🏷️ Smart Automatic Titles & Filter Tabs for General Photos:
-The gallery uses keywords in your file name to assign titles and categories:
-
-| If your filename contains... | Filter Tab | Example Filename | Displays on Site as |
-| :--- | :--- | :--- | :--- |
-| `wing`, `burger`, `fries`, `quesadilla`, `potsticker`, `nugg`, `sandwich`, `bulgogi`, `food`, `korean`, `kitchen` | **Korean Fusion Kitchen** | `korean-cheese-dog.jpg` | **"Korean Cheese Dog"** |
-| `patio`, `outdoor`, `backyard` | **Patio & Game Room** | `back-patio-sunset.jpg` | **"Back Patio Sunset"** |
-| `pool`, `table`, `game`, `billiards` | **Patio & Game Room** | `pool-table-action.jpg` | **"Pool Table Action"** |
-| `bar`, `neon`, `sign`, `interior`, or general names | **The Bar & Atmosphere** | `vintage-beer-signs.jpg` | **"Vintage Beer Signs"** |
+#### ➕ How to Update Bar & Kitchen Photos:
+1. Open `src/components/PhotoGallery.astro` and update any entry's `src` URL in `rawGallerySeed`.
+2. Organize entries by category (`'bar'`, `'kitchen'`, `'patio-games'`, or an event slug like `'tuesday-trivia'` / `'halloween-2026'`).
 
 ---
 
-### B. Creating Categories / Folders for Events & Parties (e.g. Halloween 2026)
+### B. Creating Categories for Events & Parties (e.g. Halloween 2026)
 
-Event and party photos are organized into subfolders under:
-📁 `src/assets/images/gallery/events/<event-folder-name>/`
-
-> 🎃 **Created Example**: `src/assets/images/gallery/events/halloween-2026/` is now live with Halloween bar decor and patio bonfire photos!
-
-#### ➕ How to Create a New Category / Folder for Future Events:
-1. Open the folder:
-   📁 `src/assets/images/gallery/events/`
-2. Create a new subfolder using lowercase words separated by dashes (`-`):
-   - Example: `new-years-eve-2026`
-   - Example: `st-patricks-2027`
-   - Example: `super-bowl-sunday`
-   - Example: `trivia-championship`
-3. Drop your event photos into this new folder (e.g., `champagne-toast.jpg`, `costume-winners.jpg`).
-4. **Automatic Magic**:
-   - The website **automatically detects the new folder name** and creates a dedicated category filter tab on `/gallery` (e.g., `🎃 Halloween 2026 (2)`, `🍾 New Years Eve 2026`, `🍀 St Patricks 2027`).
-   - Photos inside that folder automatically receive custom event badges, lightbox captions, and image count indicators.
-   - If an event folder exists before photos are added, the gallery displays a friendly *"Photos Coming Soon"* empty state until you drop pictures in.
-
-#### 🗑️ How to Delete or Archive an Event:
-- Delete or move the event folder out of `src/assets/images/gallery/events/`. The category tab and its photos will immediately vanish from the site on the next build.
-
-#### 🔄 How to Add or Replace Event Photos:
-- Drop additional pictures into that event's folder, or overwrite an existing file with the same filename.
+Event and party photos use `isEvent: true` and `eventSlug` inside `rawGallerySeed` in `src/components/PhotoGallery.astro`:
+- Set `isEvent: true` and `eventSlug: 'your-event-slug'` with a matching `categoryLabel` and `badge`.
+- The gallery automatically creates a dedicated category filter tab on `/gallery` for every unique `eventSlug`.
 
 ---
 
@@ -78,7 +46,7 @@ All custom titles, captions, and badges can be customized in one centralized fil
 
 #### ✏️ How to Customize Any Photo's Title & Description:
 1. Open `src/data/galleryMetadata.ts`.
-2. Find or add an entry using the photo's filename (without the extension, e.g. `'trivia-tuesday'`):
+2. Find or add an entry using the photo's `id` (e.g. `'trivia-tuesday'`):
 
 ```typescript
 export const GALLERY_METADATA: Record<string, GalleryPhotoMeta> = {
@@ -90,7 +58,7 @@ export const GALLERY_METADATA: Record<string, GalleryPhotoMeta> = {
   },
 
   // Example: Add a new custom photo
-  'your-photo-filename': {
+  'your-photo-id': {
     title: 'Your Custom Title Here',
     caption: 'Your descriptive caption explaining what is happening in the photo.',
     badge: 'Optional Badge',
@@ -102,21 +70,15 @@ export const GALLERY_METADATA: Record<string, GalleryPhotoMeta> = {
 - **`caption`**: The description paragraph displayed on hover and inside the lightbox.
 - **`badge`**: (Optional) The pill tag displayed above the title (e.g. `'🧠 Tuesday Trivia'`).
 
-> 💡 **Quick Filename Shortcut**: If you don't add a photo to `galleryMetadata.ts`, the title is automatically generated from the filename (e.g., `spooky-costume-contest.jpg` automatically becomes `"Spooky Costume Contest"`).
-
 ---
 
 ### D. Hero Background Picture
-The large photo at the top of the homepage is stored in:
-📁 `src/assets/images/hero/hero-bar.jpg`
+The large photo at the top of the homepage is configured in:
+📁 `src/pages/index.astro` (`heroBarImage`) and `src/layouts/Layout.astro` (default `image` prop for OpenGraph/Twitter/Schema).
 
 #### 🔄 How to Replace the Hero Photo:
-1. Optimize your new photo for widescreen (landscape ratio, at least `1920x1080px`).
-2. Replace `src/assets/images/hero/hero-bar.jpg` with your new image.
-3. If using a different file name (e.g., `new-hero.jpg`), open `src/pages/index.astro` and change line 14:
-   ```astro
-   import BarImg from "../assets/images/hero/new-hero.jpg";
-   ```
+1. Choose a widescreen landscape photo (at least `1200px` wide).
+2. Update `heroBarImage` in `src/pages/index.astro` and the default `image` URL in `src/layouts/Layout.astro`.
 
 ---
 

@@ -53,81 +53,53 @@ export const SITE_CONFIG = {
   ],
   /**
    * HOMEPAGE PICTURES:
-   * Drop your own photos into the `public/images/` folder and replace the URLs below
-   * with `/images/your-photo-name.jpg`!
+   * Topic-matched Unsplash placeholder photography (dive bar, neon signs, patio, smashburgers, wings).
    */
   images: {
-    // 1. Main Page Top Hero Background Picture (e.g. '/images/hero-bg.jpg')
+    // 1. Main Page Top Hero Background Picture
     heroBarInterior:
-      '/images/hero-bg.jpg',
+      'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80',
 
-    // 2. "Welcome to Your Company Name" Section Picture (e.g. '/images/welcome-bar.jpg')
+    // 2. "Welcome to Your Company Name" Section Picture
     welcomeBarAtmosphere:
-      '/images/welcome-bar.jpg',
+      'https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1200&q=80',
 
-    // 3. "Enjoy the Patio" Section Picture (e.g. '/images/patio.jpg')
+    // 3. "Enjoy the Patio" Section Picture
     patioFeature:
-      '/images/patio.jpg',
+      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80',
 
     burgerHighlight:
-      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80',
     wingsHighlight:
-      'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1200&q=80',
     meltHighlight:
-      'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1200&q=80',
     drinksHighlight:
-      'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=1200&q=80',
   },
 };
 
 /**
  * Organized Placeholder Gallery Images.
- * Each asset has a descriptive alt tag, category, and placeholder flag so real photography can drop right in.
+ * Each asset uses generic Unsplash placeholder photography with descriptive alt tags.
  */
 export const GALLERY_IMAGES: GalleryImage[] = [
   {
-    id: 'gal-real-bar',
-    title: 'The Bar at Your Company Name',
-    caption: 'Ice-cold draft taps, neon signs, and the classic neighborhood bar mirror.',
-    category: 'Bar & Atmosphere',
-    src: '/images/welcome-bar.jpg',
-    alt: 'Your Company Name bar interior with beer taps and classic mirror',
-    isPlaceholder: false,
-  },
-  {
-    id: 'gal-real-patio',
-    title: 'Sunny Outdoor Patio on Main Street',
-    caption: 'Grab a colorful chair under the umbrellas on our St. Louis outdoor patio.',
-    category: 'Outdoor Patio',
-    src: '/images/patio.jpg',
-    alt: 'Outdoor patio seating with umbrellas and flowers at Your Company Name in St. Louis, MO',
-    isPlaceholder: false,
-  },
-  {
-    id: 'gal-real-interior',
-    title: 'Inside Your Company Name',
-    caption: 'Pull up a stool at the bar or grab a table with friends to catch the game.',
-    category: 'Bar & Atmosphere',
-    src: '/images/hero-bg.jpg',
-    alt: 'Dining room and bar seating inside Your Company Name',
-    isPlaceholder: false,
-  },
-  {
     id: 'gal-1',
-    title: 'Charbroiled House Cheeseburger',
-    caption: 'Charbroiled to order and served hot off the grill with classic pub sides. (Placeholder Photo)',
+    title: 'Charbroiled House Smashburger',
+    caption: 'Seared to order and served hot off the grill with melted cheese and pub sides. (Placeholder Photo)',
     category: 'Food & Drinks',
     src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Charbroiled cheeseburger with melted cheese and fries representing Your Company Name burgers',
+    alt: 'Charbroiled cheeseburger with melted cheese and fries at Your Company Name',
     isPlaceholder: true,
   },
   {
     id: 'gal-2',
-    title: 'Warm Neighborhood Bar Interior',
+    title: 'Warm Neighborhood Dive Bar Interior',
     caption: 'A relaxed, unpretentious neighborhood hangout on Main Street. (Placeholder Photo)',
     category: 'Bar & Atmosphere',
     src: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Warmly lit casual neighborhood bar interior with wood bar top and stools',
+    alt: 'Warmly lit casual neighborhood dive bar interior with wood bar top and stools',
     isPlaceholder: true,
   },
   {

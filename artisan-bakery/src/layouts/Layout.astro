@@ -13,6 +13,8 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://yourcompanyname.com').toString();
+const previewImageUrl =
+  'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=1200&q=80';
 
 const bakerySchema = {
   '@context': 'https://schema.org',
@@ -22,6 +24,7 @@ const bakerySchema = {
   alternateName: siteConfig.business.legalName,
   description: siteConfig.business.description,
   url: canonicalUrl,
+  image: previewImageUrl,
   telephone: siteConfig.business.phone.schema,
   foundingDate: String(siteConfig.business.established),
   priceRange: '$',
@@ -78,11 +81,13 @@ const bakerySchema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={previewImageUrl} />
 
     <!-- Twitter / Social Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={previewImageUrl} />
 
     <!-- Local Business Geo Meta -->
     <meta name="geo.region" content="US-MO" />
